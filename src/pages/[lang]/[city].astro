@@ -1,0 +1,211 @@
+---
+import Base from '../../layouts/Base.astro';
+import cities from '../../data/cities.json';
+import istanbul from '../../data/istanbul.json';
+import { languages, t, loc, url, type Lang } from '../../i18n/ui';
+
+// Yeni şehir eklemek: src/data/<slug>.json dosyasını oluştur, cities.json'da "live": true yap,
+// ve buradaki "guides" listesine ekle.
+const guides: Record<string, typeof istanbul> = { istanbul };
+
+export function getStaticPaths() {
+  const live = cities.filter((c) => c.live);
+  return languages.flatMap((lang) => live.map((c) => ({ params: { lang, city: c.slug } })));
+}
+
+const lang = Astro.params.lang as Lang;
+const slug = Astro.params.city as string;
+const city = cities.find((c) => c.slug === slug)!;
+const g = guides[slug];
+
+// Tarayıcıya giden, seçili dile çevrilmiş küçük veri
+const places = Object.fromEntries(
+  Object.entries(g.places).map(([id, p]) => [
+    id,
+    { name: loc(p.name, lang), info: loc(p.info, lang), lat: p.lat, lng: p.lng },
+  ]),
+);
+const days = g.days.map((d) => d.stops.map((s) => s.id));
+const gmaps = (q: string) => `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(q)}`;
+---
+
+<Base lang={lang} title={`${loc(city.name, lang)} · Wayfarer`} path={`${slug}/`}>
+  <section style="display:flex;flex-direction:column;gap:16px">
+    <a class="muted" href={url(`${lang}/`)}>← {t(lang, 'back')}</a>
+    <span class="label">{loc(city.country, lang)}</span>
+    <h1>{loc(city.name, lang)}</h1>
+  </section>
+
+  <section style="display:flex;flex-direction:column;gap:24px" id="route">
+    <h2>{t(lang, 'route')}</h2>
+    <div class="tabs" role="tablist" id="tabs">
+      {
+        g.days.map((d, i) => (
+          <button type="button" role="tab" class:list={['chip', { on: i === 0 }]} data-day={i}>
+            {t(lang, 'day')} {i + 1} · {loc(d.title, lang)}
+          </button>
+        ))
+      }
+    </div>
+    <div class="route">
+      <div id="map" aria-label="Map"></div>
+      <div>
+        {
+          g.days.map((d, i) => (
+            <ol class:list={['stops', { hidden: i !== 0 }]} data-panel={i}>
+              {d.stops.map((s, j) => (
+                <li>
+                  <button type="button" class="stop" data-id={s.id}>
+                    <span class="n">{j + 1}</span>
+                    {loc(g.places[s.id as keyof typeof g.places].name, lang)}
+                    <span class="time">{s.time}</span>
+                  </button>
+                </li>
+              ))}
+            </ol>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <section style="display:flex;flex-direction:column;gap:24px">
+    <div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(320px,1fr))">
+      <div class="card pad">
+        <div class="label">{t(lang, 'eat')}</div>
+        {
+          g.eat.map((e) => (
+            <div class="item">
+              <b>{loc(e.name, lang)}</b>
+              <span class="muted">{loc(e.note, lang)}</span>
+              <a href={gmaps(`${e.spot} Istanbul`)} target="_blank" rel="noopener">{t(lang, 'famous')}: {e.spot} ↗</a>
+            </div>
+          ))
+        }
+      </div>
+      <div class="card pad">
+        <div class="label">{t(lang, 'buy')}</div>
+        {
+          g.buy.map((e) => (
+            <div class="item">
+              <b>{loc(e.name, lang)}</b>
+              <span class="muted">{loc(e.note, lang)}</span>
+            </div>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <section style="display:flex;flex-direction:column;gap:24px">
+    <h2>{t(lang, 'costs')}</h2>
+    <div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(320px,1fr))">
+      <div class="card dark">
+        <span class="label" style="color:#f2a65a">{t(lang, 'budget')}</span>
+        <div class="big">{t(lang, 'midrange')}</div>
+        <div class="dots">
+          {[0, 1, 2, 3].map((i) => <span class:list={{ f: i < city.budget }}></span>)}
+        </div>
+      </div>
+      <div class="card pad">
+        {
+          ['hotel', 'metro', 'meal', 'coffee'].map((k) => (
+            <div class="fact"><span class="muted">{t(lang, k)}</span><b>[PRICE]</b></div>
+          ))
+        }
+        <div class="fact"><span class="muted">Big Mac</span><b>[PRICE]</b></div>
+      </div>
+    </div>
+    <p class="muted" style="margin:0;font-size:14px">{t(lang, 'priceNote')}</p>
+  </section>
+
+  <section style="display:flex;flex-direction:column;gap:24px">
+    <h2>{t(lang, 'stay')}</h2>
+    <div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(240px,1fr))">
+      {
+        g.areas.map((a) => (
+          <div class="card pad">
+            <h3 style="font-size:1.4rem">{loc(a.name, lang)}</h3>
+            <p class="muted">{loc(a.note, lang)}</p>
+            <b>[PRICE]</b>
+          </div>
+        ))
+      }
+    </div>
+  </section>
+
+  <dialog id="place">
+    <button type="button" class="x" id="closeBtn" aria-label={t(lang, 'close')}>×</button>
+    <div class="in">
+      <h2 id="pName"></h2>
+      <p id="pInfo" style="margin:0;font-size:1.1rem"></p>
+      <a id="pMap" class="btn" target="_blank" rel="noopener" style="align-self:flex-start">{t(lang, 'openMaps')}</a>
+    </div>
+  </dialog>
+
+  <script id="places-data" type="application/json" set:html={JSON.stringify(places)} />
+  <script id="days-data" type="application/json" set:html={JSON.stringify(days)} />
+  <script>
+    import L from 'leaflet';
+    import 'leaflet/dist/leaflet.css';
+    import iconUrl from 'leaflet/dist/images/marker-icon.png';
+    import iconRetinaUrl from 'leaflet/dist/images/marker-icon-2x.png';
+    import shadowUrl from 'leaflet/dist/images/marker-shadow.png';
+
+    // Paketlenmiş Leaflet işaret resimlerini kendisi bulamaz; yollarını açıkça veriyoruz.
+    L.Marker.prototype.options.icon = L.icon({
+      iconUrl: iconUrl.src, iconRetinaUrl: iconRetinaUrl.src, shadowUrl: shadowUrl.src,
+      iconSize: [25, 41], iconAnchor: [12, 41], tooltipAnchor: [16, -28], shadowSize: [41, 41],
+    });
+    const places = JSON.parse(document.getElementById('places-data')!.textContent!);
+    const days: string[][] = JSON.parse(document.getElementById('days-data')!.textContent!);
+
+    const map = L.map('map', { scrollWheelZoom: false }).setView([41.015, 28.97], 13);
+    L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+      attribution: '© OpenStreetMap',
+      maxZoom: 19,
+    }).addTo(map);
+    const layer = L.layerGroup().addTo(map);
+
+    const dlg = document.getElementById('place') as HTMLDialogElement;
+    function openPlace(id: string) {
+      const p = places[id];
+      document.getElementById('pName')!.textContent = p.name;
+      document.getElementById('pInfo')!.textContent = p.info;
+      (document.getElementById('pMap') as HTMLAnchorElement).href =
+        `https://www.google.com/maps/search/?api=1&query=${p.lat},${p.lng}`;
+      dlg.showModal();
+    }
+    document.getElementById('closeBtn')!.addEventListener('click', () => dlg.close());
+    dlg.addEventListener('click', (e) => {
+      if (e.target === dlg) dlg.close();
+    });
+
+    function showDay(i: number) {
+      layer.clearLayers();
+      const pts = days[i].map((id) => places[id]);
+      pts.forEach((p, k) => {
+        L.marker([p.lat, p.lng])
+          .addTo(layer)
+          .bindTooltip(`${k + 1}. ${p.name}`)
+          .on('click', () => openPlace(days[i][k]));
+      });
+      L.polyline(pts.map((p) => [p.lat, p.lng]), { color: '#C2410C', dashArray: '2 10', weight: 4 }).addTo(layer);
+      map.fitBounds(pts.map((p) => [p.lat, p.lng]), { padding: [40, 40] });
+      document.querySelectorAll<HTMLElement>('[data-panel]').forEach((el) =>
+        el.classList.toggle('hidden', Number(el.dataset.panel) !== i),
+      );
+      document.querySelectorAll('#tabs .chip').forEach((c, k) => c.classList.toggle('on', k === i));
+    }
+
+    document.getElementById('tabs')!.addEventListener('click', (e) => {
+      const b = (e.target as HTMLElement).closest<HTMLButtonElement>('button[data-day]');
+      if (b) showDay(Number(b.dataset.day));
+    });
+    document.querySelectorAll<HTMLButtonElement>('.stop').forEach((b) =>
+      b.addEventListener('click', () => openPlace(b.dataset.id!)),
+    );
+
+    showDay(0);
+  </script>
+</Base>

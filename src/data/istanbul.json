@@ -1,0 +1,136 @@
+{
+  "places": {
+    "hagia-sophia": {
+      "name": { "en": "Hagia Sophia", "tr": "Ayasofya", "ru": "Айя-София" },
+      "info": { "en": "A landmark with a huge dome. Go early.", "tr": "Dev kubbesiyle bir simge. Erken git.", "ru": "Знаменитое здание с огромным куполом. Приходите рано." },
+      "lat": 41.0086, "lng": 28.9802
+    },
+    "blue-mosque": {
+      "name": { "en": "Blue Mosque", "tr": "Sultanahmet Camii", "ru": "Голубая мечеть" },
+      "info": { "en": "Famous for its six minarets and blue tiles.", "tr": "Altı minaresi ve mavi çinileriyle ünlü.", "ru": "Известна шестью минаретами и голубой плиткой." },
+      "lat": 41.0054, "lng": 28.9768
+    },
+    "basilica-cistern": {
+      "name": { "en": "Basilica Cistern", "tr": "Yerebatan Sarnıcı", "ru": "Цистерна Базилика" },
+      "info": { "en": "An underground water hall with columns.", "tr": "Sütunlu yeraltı su sarnıcı.", "ru": "Подземное водохранилище с колоннами." },
+      "lat": 41.0084, "lng": 28.9779
+    },
+    "grand-bazaar": {
+      "name": { "en": "Grand Bazaar", "tr": "Kapalıçarşı", "ru": "Гранд-базар" },
+      "info": { "en": "A huge covered market. Bargain politely.", "tr": "Dev kapalı çarşı. Kibarca pazarlık et.", "ru": "Огромный крытый рынок. Торгуйтесь вежливо." },
+      "lat": 41.0107, "lng": 28.9680
+    },
+    "eminonu-pier": {
+      "name": { "en": "Eminönü ferry pier", "tr": "Eminönü İskelesi", "ru": "Пристань Эминёню" },
+      "info": { "en": "Ferries leave from here.", "tr": "Vapurlar buradan kalkar.", "ru": "Отсюда отходят паромы." },
+      "lat": 41.0176, "lng": 28.9737
+    },
+    "galata-tower": {
+      "name": { "en": "Galata Tower", "tr": "Galata Kulesi", "ru": "Галатская башня" },
+      "info": { "en": "Tower with a city view. Go before sunset.", "tr": "Şehir manzaralı kule. Gün batımından önce git.", "ru": "Башня с видом на город. Идите до заката." },
+      "lat": 41.0256, "lng": 28.9741
+    },
+    "karakoy": {
+      "name": { "en": "Karaköy cafés", "tr": "Karaköy kafeleri", "ru": "Кафе Каракёя" },
+      "info": { "en": "Small cafés and street art.", "tr": "Küçük kafeler ve sokak sanatı.", "ru": "Маленькие кафе и стрит-арт." },
+      "lat": 41.0224, "lng": 28.9770
+    },
+    "istiklal": {
+      "name": { "en": "Istiklal Avenue", "tr": "İstiklal Caddesi", "ru": "Улица Истикляль" },
+      "info": { "en": "Long walking street with shops.", "tr": "Mağazalarla dolu uzun yaya caddesi.", "ru": "Длинная пешеходная улица с магазинами." },
+      "lat": 41.0335, "lng": 28.9770
+    },
+    "bosphorus-ferry": {
+      "name": { "en": "Bosphorus ferry", "tr": "Boğaz vapuru", "ru": "Паром по Босфору" },
+      "info": { "en": "Best way to see the Bosphorus.", "tr": "Boğaz'ı görmenin en iyi yolu.", "ru": "Лучший способ увидеть Босфор." },
+      "lat": 41.0180, "lng": 28.9740
+    },
+    "kadikoy-market": {
+      "name": { "en": "Kadıköy market", "tr": "Kadıköy çarşısı", "ru": "Рынок Кадыкёя" },
+      "info": { "en": "Local food market on the Asian side.", "tr": "Anadolu yakasında yerel yemek pazarı.", "ru": "Местный продуктовый рынок на азиатской стороне." },
+      "lat": 40.9906, "lng": 29.0230
+    },
+    "moda": {
+      "name": { "en": "Moda seaside", "tr": "Moda sahili", "ru": "Набережная Моды" },
+      "info": { "en": "Seaside walk and sunset tea.", "tr": "Deniz kenarı yürüyüşü ve gün batımı çayı.", "ru": "Прогулка у моря и чай на закате." },
+      "lat": 40.9866, "lng": 29.0255
+    }
+  },
+  "days": [
+    {
+      "title": { "en": "Old City", "tr": "Eski Şehir", "ru": "Старый город" },
+      "stops": [
+        { "id": "hagia-sophia", "time": "09:00" },
+        { "id": "blue-mosque", "time": "10:30" },
+        { "id": "basilica-cistern", "time": "12:00" },
+        { "id": "grand-bazaar", "time": "14:00" },
+        { "id": "eminonu-pier", "time": "17:30" }
+      ]
+    },
+    {
+      "title": { "en": "Galata & Bosphorus", "tr": "Galata ve Boğaz", "ru": "Галата и Босфор" },
+      "stops": [
+        { "id": "galata-tower", "time": "09:30" },
+        { "id": "karakoy", "time": "11:30" },
+        { "id": "istiklal", "time": "14:00" },
+        { "id": "bosphorus-ferry", "time": "17:00" }
+      ]
+    },
+    {
+      "title": { "en": "Asian Side", "tr": "Anadolu Yakası", "ru": "Азиатская сторона" },
+      "stops": [
+        { "id": "kadikoy-market", "time": "10:00" },
+        { "id": "moda", "time": "16:00" }
+      ]
+    }
+  ],
+  "eat": [
+    {
+      "name": { "en": "Simit", "tr": "Simit", "ru": "Симит" },
+      "note": { "en": "Street bread ring, quick breakfast", "tr": "Sokak simidi, hızlı kahvaltı", "ru": "Бублик с кунжутом, быстрый завтрак" },
+      "spot": "Simit Sarayı"
+    },
+    {
+      "name": { "en": "Turkish breakfast", "tr": "Türk kahvaltısı", "ru": "Турецкий завтрак" },
+      "note": { "en": "Many small plates, share them", "tr": "Birçok küçük tabak, paylaşarak ye", "ru": "Много небольших тарелок, на компанию" },
+      "spot": "Van Kahvaltı Evi"
+    },
+    {
+      "name": { "en": "Baklava", "tr": "Baklava", "ru": "Пахлава" },
+      "note": { "en": "Sweet pastry, with tea", "tr": "Tatlı hamur işi, çayla", "ru": "Сладкая выпечка, к чаю" },
+      "spot": "Karaköy Güllüoğlu"
+    }
+  ],
+  "buy": [
+    {
+      "name": { "en": "Turkish delight", "tr": "Lokum", "ru": "Рахат-лукум" },
+      "note": { "en": "Light gift to carry", "tr": "Taşıması kolay hediye", "ru": "Лёгкий подарок" }
+    },
+    {
+      "name": { "en": "Ceramics", "tr": "Seramik", "ru": "Керамика" },
+      "note": { "en": "Hand-painted tiles and bowls", "tr": "El boyaması çini ve kaseler", "ru": "Расписные плитки и миски" }
+    },
+    {
+      "name": { "en": "Evil eye charms", "tr": "Nazar boncuğu", "ru": "Амулеты от сглаза" },
+      "note": { "en": "Small, cheap, popular", "tr": "Küçük, ucuz, popüler", "ru": "Маленькие, недорогие, популярные" }
+    }
+  ],
+  "areas": [
+    {
+      "name": { "en": "Sultanahmet", "tr": "Sultanahmet", "ru": "Султанахмет" },
+      "note": { "en": "Historic and walkable. Closest to Day 1.", "tr": "Tarihi ve yürünebilir. 1. güne en yakın.", "ru": "Исторический, пешеходный. Ближе всего к 1-му дню." }
+    },
+    {
+      "name": { "en": "Taksim / Beyoğlu", "tr": "Taksim / Beyoğlu", "ru": "Таксим / Бейоглу" },
+      "note": { "en": "Modern, nightlife. Closest to Day 2.", "tr": "Modern, gece hayatı. 2. güne en yakın.", "ru": "Современный, ночная жизнь. Ближе к 2-му дню." }
+    },
+    {
+      "name": { "en": "Karaköy / Galata", "tr": "Karaköy / Galata", "ru": "Каракёй / Галата" },
+      "note": { "en": "Cafés and art, by the water.", "tr": "Kafeler ve sanat, denize yakın.", "ru": "Кафе и искусство, у воды." }
+    },
+    {
+      "name": { "en": "Kadıköy", "tr": "Kadıköy", "ru": "Кадыкёй" },
+      "note": { "en": "Local, Asian side. Closest to Day 3.", "tr": "Yerel, Anadolu yakası. 3. güne en yakın.", "ru": "Местный, азиатская сторона. Ближе к 3-му дню." }
+    }
+  ]
+}

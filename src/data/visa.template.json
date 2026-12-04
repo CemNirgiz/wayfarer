@@ -1,0 +1,9 @@
+{
+  "_readme": "Vize verisi şablonu. Resmi kaynaktan doldur ve her kayda 'checked' (son kontrol tarihi) ekle. Boş bırakılan kayıtlar sitede gösterilmemeli.",
+  "RU": {
+    "TR": { "status": "", "maxDays": null, "checked": "", "url": "" }
+  },
+  "GB": {
+    "TR": { "status": "", "maxDays": null, "checked": "", "url": "" }
+  }
+}

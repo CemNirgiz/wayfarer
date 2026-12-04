@@ -1,0 +1,52 @@
+[
+  {
+    "slug": "istanbul",
+    "live": true,
+    "name": { "en": "Istanbul", "tr": "İstanbul", "ru": "Стамбул" },
+    "country": { "en": "Türkiye", "tr": "Türkiye", "ru": "Турция" },
+    "vibes": ["walkable", "historical", "nightlife"],
+    "days": [3, 5],
+    "budget": 2,
+    "color": "#0B2545"
+  },
+  {
+    "slug": "tbilisi",
+    "live": false,
+    "name": { "en": "Tbilisi", "tr": "Tiflis", "ru": "Тбилиси" },
+    "country": { "en": "Georgia", "tr": "Gürcistan", "ru": "Грузия" },
+    "vibes": ["walkable", "nightlife"],
+    "days": [3, 4],
+    "budget": 1,
+    "color": "#0B7F8C"
+  },
+  {
+    "slug": "dubai",
+    "live": false,
+    "name": { "en": "Dubai", "tr": "Dubai", "ru": "Дубай" },
+    "country": { "en": "UAE", "tr": "BAE", "ru": "ОАЭ" },
+    "vibes": ["modern", "nightlife"],
+    "days": [3, 5],
+    "budget": 4,
+    "color": "#B0306B"
+  },
+  {
+    "slug": "lisbon",
+    "live": false,
+    "name": { "en": "Lisbon", "tr": "Lizbon", "ru": "Лиссабон" },
+    "country": { "en": "Portugal", "tr": "Portekiz", "ru": "Португалия" },
+    "vibes": ["historical", "walkable"],
+    "days": [4, 6],
+    "budget": 3,
+    "color": "#C2410C"
+  },
+  {
+    "slug": "singapore",
+    "live": false,
+    "name": { "en": "Singapore", "tr": "Singapur", "ru": "Сингапур" },
+    "country": { "en": "Singapore", "tr": "Singapur", "ru": "Сингапур" },
+    "vibes": ["modern", "walkable"],
+    "days": [2, 4],
+    "budget": 4,
+    "color": "#1B5E36"
+  }
+]

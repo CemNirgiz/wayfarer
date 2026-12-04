@@ -1,0 +1,116 @@
+---
+import Base from '../../layouts/Base.astro';
+import cities from '../../data/cities.json';
+import { languages, t, loc, url, type Lang } from '../../i18n/ui';
+
+export function getStaticPaths() {
+  return languages.map((lang) => ({ params: { lang } }));
+}
+
+const lang = Astro.params.lang as Lang;
+const vibes = ['walkable', 'historical', 'modern', 'nightlife'];
+const dayOptions = ['1', '2', '3', '4', '5+'];
+---
+
+<Base lang={lang} title={`Wayfarer · ${t(lang, 'heroTitle')}`}>
+  <section style="display:flex;flex-direction:column;gap:28px">
+    <div style="max-width:640px;display:flex;flex-direction:column;gap:14px">
+      <h1>{t(lang, 'heroTitle')}</h1>
+      <p class="muted" style="font-size:1.2rem;margin:0">{t(lang, 'heroSub')}</p>
+    </div>
+
+    <div class="card filters" id="filters">
+      <div>
+        <label class="label" for="passport">1 · {t(lang, 'passport')}</label>
+        <select id="passport">
+          <option>{t(lang, 'choosePassport')}</option>
+          <option value="RU">Russia</option>
+          <option value="TR">Türkiye</option>
+          <option value="GB">United Kingdom</option>
+        </select>
+      </div>
+      <div>
+        <span class="label">2 · {t(lang, 'days')}</span>
+        <div class="row" id="dayChips">
+          {dayOptions.map((d) => <button type="button" class:list={['chip', { on: d === '3' }]} data-day={d === '5+' ? '5' : d}>{d}</button>)}
+        </div>
+      </div>
+      <div>
+        <span class="label">3 · {t(lang, 'vibe')}</span>
+        <div class="row" id="vibeChips">
+          {vibes.map((v) => <button type="button" class="chip" data-vibe={v}>{t(lang, v)}</button>)}
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section style="display:flex;flex-direction:column;gap:24px">
+    <h2><span id="count">{cities.length}</span> {t(lang, 'matches')}</h2>
+    <div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(300px,1fr))">
+      {
+        cities.map((c) => (
+          <a
+            class:list={['card', 'dest', { off: !c.live }]}
+            href={c.live ? url(`${lang}/${c.slug}/`) : undefined}
+            data-vibes={c.vibes.join(' ')}
+            data-min={c.days[0]}
+            data-max={c.days[1]}
+          >
+            <div class="banner" style={`background:${c.color}`}>
+              <strong>{loc(c.name, lang)}</strong>
+              <span>{loc(c.country, lang)}</span>
+            </div>
+            <div class="body">
+              <div class="row">{c.vibes.map((v) => <span class="pill">{t(lang, v)}</span>)}</div>
+              <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap">
+                <span class="muted">{t(lang, 'bestFor')} {c.days[0]}–{c.days[1]} {t(lang, 'daysWord')}</span>
+                <span class="pill">{c.live ? t(lang, 'visaCheck') : t(lang, 'soon')}</span>
+              </div>
+            </div>
+          </a>
+        ))
+      }
+    </div>
+  </section>
+</Base>
+
+<script>
+  const cards = Array.from(document.querySelectorAll<HTMLElement>('.dest'));
+  const count = document.getElementById('count')!;
+  let day = 3;
+  const vibes = new Set<string>();
+
+  function apply() {
+    let n = 0;
+    for (const card of cards) {
+      const min = Number(card.dataset.min);
+      const max = Number(card.dataset.max);
+      const cv = (card.dataset.vibes ?? '').split(' ');
+      const okDay = day >= 5 ? max >= 5 : day >= min - 1 && day <= max;
+      const okVibe = vibes.size === 0 || cv.some((v) => vibes.has(v));
+      const show = okDay && okVibe;
+      card.classList.toggle('hidden', !show);
+      if (show) n++;
+    }
+    count.textContent = String(n);
+  }
+
+  document.getElementById('dayChips')!.addEventListener('click', (e) => {
+    const b = (e.target as HTMLElement).closest<HTMLButtonElement>('button[data-day]');
+    if (!b) return;
+    day = Number(b.dataset.day);
+    document.querySelectorAll('#dayChips .chip').forEach((c) => c.classList.toggle('on', c === b));
+    apply();
+  });
+
+  document.getElementById('vibeChips')!.addEventListener('click', (e) => {
+    const b = (e.target as HTMLElement).closest<HTMLButtonElement>('button[data-vibe]');
+    if (!b) return;
+    const v = b.dataset.vibe!;
+    vibes.has(v) ? vibes.delete(v) : vibes.add(v);
+    b.classList.toggle('on', vibes.has(v));
+    apply();
+  });
+
+  apply();
+</script>

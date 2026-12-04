@@ -1,0 +1,43 @@
+---
+import '../styles/global.css';
+import { languages, t, url, type Lang } from '../i18n/ui';
+
+interface Props {
+  lang: Lang;
+  title: string;
+  path?: string;
+}
+const { lang, title, path = '' } = Astro.props;
+---
+
+<!doctype html>
+<html lang={lang}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;700;800&family=Inter:wght@400;500;600&display=swap"
+    />
+  </head>
+  <body>
+    <header class="top">
+      <a class="logo" href={url(`${lang}/`)}>Wayfarer</a>
+      <nav class="lang" aria-label="Language">
+        {
+          languages.map((l) => (
+            <a class:list={['chip', { on: l === lang }]} href={url(`${l}/${path}`)} hreflang={l}>
+              {l.toUpperCase()}
+            </a>
+          ))
+        }
+      </nav>
+    </header>
+    <main class="wrap">
+      <slot />
+    </main>
+    <footer>© Wayfarer · {t(lang, 'footer')}</footer>
+  </body>
+</html>
