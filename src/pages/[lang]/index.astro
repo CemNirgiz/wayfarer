@@ -1,7 +1,8 @@
 ---
 import Base from '../../layouts/Base.astro';
+import Ph from '../../components/Ph.astro';
 import cities from '../../data/cities.json';
-import { img, passports, visa } from '../../lib/guide';
+import { guides, passports, monthYear } from '../../lib/guide';
 import { languages, t, loc, fmt, url, type Lang } from '../../i18n/ui';
 
 export function getStaticPaths() {
@@ -9,153 +10,168 @@ export function getStaticPaths() {
 }
 
 const lang = Astro.params.lang as Lang;
-const vibes = ['walkable', 'historical', 'modern', 'nightlife'];
-const dayOptions = ['1', '2', '3', '4', '5+'];
-const countries = [...new Map(cities.map((c) => [c.countryCode, loc(c.country, lang)])).entries()];
-const visaText = Object.fromEntries(['visa-free', 'e-visa', 'visa', 'eu', 'home'].map((k) => [k, t(lang, k)]).concat([['check', t(lang, 'visaCheck')]]));
+const live = cities.filter((c) => c.live && guides[c.slug]);
+const first = live[0];
+
+// Sayılar verinin kendisinden gelir; şehir eklendikçe kendiliğinden güncellenir.
+const nRoutes = live.reduce((n, c) => n + guides[c.slug].days.length, 0);
+const nStops = live.reduce((n, c) => n + Object.keys(guides[c.slug].places).length, 0);
+const checked = live.map((c) => guides[c.slug].checked).sort().at(-1)!;
+
+// Her şehrin ilk iki günü, şehirler sırayla karışık.
+const routes = [0, 1].flatMap((i) =>
+  live.map((c) => ({ city: c, n: i + 1, day: guides[c.slug].days[i] })).filter((r) => r.day),
+);
+// Her şehirden üç yemek, şehirler sırayla karışık.
+const tastes = [0, 1, 2].flatMap((i) =>
+  live.map((c) => ({ city: c, e: guides[c.slug].eat[i] })).filter((x) => x.e),
+);
+
+const steps = [1, 2, 3].map((i) => ({ n: i, title: t(lang, `step${i}T`), text: t(lang, `step${i}`) }));
+const trust = [1, 2, 3].map((i) => ({ title: t(lang, `trust${i}T`), text: t(lang, `trust${i}`) }));
 ---
 
-<Base lang={lang} title={`Wayfarer · ${t(lang, 'heroTitle')}`} description={t(lang, 'metaHome')}>
-  <section class="stack">
-    <div class="stack tight" style="max-width:640px">
-      <span class="label">{t(lang, 'startHere')}</span>
-      <h1>{t(lang, 'heroTitle')}</h1>
-      <p class="muted" style="font-size:1.2rem;margin:0">{t(lang, 'heroSub')}</p>
-    </div>
-
-    <div class="card filters" id="filters">
-      <div>
-        <label class="label" for="passport">1 · {t(lang, 'passport')}</label>
-        <select id="passport">
-          <option value="">{t(lang, 'choosePassport')}</option>
-          {passports(lang).map((p) => <option value={p.code}>{p.name}</option>)}
-        </select>
-      </div>
-      <div>
-        <span class="label">2 · {t(lang, 'days')}</span>
-        <div class="row" id="dayChips">
-          {dayOptions.map((d) => <button type="button" class:list={['chip', { on: d === '3' }]} data-day={d === '5+' ? '5' : d}>{d}</button>)}
-        </div>
-      </div>
-      <div>
-        <span class="label">3 · {t(lang, 'vibe')}</span>
-        <div class="row" id="vibeChips">
-          {vibes.map((v) => <button type="button" class="chip" data-vibe={v}>{t(lang, v)}</button>)}
-        </div>
-      </div>
-      <div class="end">
-        <a class="btn wide" href="#results" id="showBtn" data-tpl={t(lang, 'showPlaces')}>{fmt(t(lang, 'showPlaces'), { n: cities.length })}</a>
+<Base lang={lang} title={`Wayfarer · ${t(lang, 'homeTitle')}`} description={t(lang, 'metaHome')}>
+  <section class="home-hero">
+    <div class="stack">
+      <span class="label">{t(lang, 'homeKicker')}</span>
+      <h1>{t(lang, 'homeTitle')}</h1>
+      <p class="lead muted">{t(lang, 'homeSub')}</p>
+      <div class="row">
+        <a class="btn" href={url(`${lang}/destinations/`)}>{t(lang, 'ctaFind')}</a>
+        <a class="chip" href={url(`${lang}/${first.slug}/`)}>{fmt(t(lang, 'ctaGuide'), { city: loc(first.name, lang) })}</a>
       </div>
     </div>
+    <Ph label={t(lang, 'phHero')} ratio="5/4" tone="#0B2545" class="hero-ph" />
   </section>
 
-  <section class="stack" id="results">
-    <div class="row between">
-      <h2><span id="count">{cities.length}</span> {t(lang, 'matches')}</h2>
-      <div class="row" id="countryChips">
-        <button type="button" class="chip on" data-country="">{t(lang, 'allCountries')}</button>
-        {countries.map(([code, nm]) => <button type="button" class="chip" data-country={code}>{nm}</button>)}
+  <form class="card quick" method="get" action={url(`${lang}/destinations/`)}>
+    <strong class="quick-title">{t(lang, 'quickTitle')}</strong>
+    <label class="field">
+      <span class="label">{t(lang, 'passport')}</span>
+      <select name="passport" id="qPassport">
+        <option value="">{t(lang, 'choosePassport')}</option>
+        {passports(lang).map((p) => <option value={p.code}>{p.name}</option>)}
+      </select>
+    </label>
+    <label class="field">
+      <span class="label">{t(lang, 'howManyDays')}</span>
+      <select name="days">
+        {['1', '2', '3', '4', '5'].map((d) => <option value={d} selected={d === '3'}>{d === '5' ? '5+' : d}</option>)}
+      </select>
+    </label>
+    <button class="btn" type="submit">{t(lang, 'showMatches')}</button>
+  </form>
+
+  <section class="numbers">
+    <div><strong>{live.length}</strong><span>{t(lang, 'statCities')}</span></div>
+    <div><strong>{nRoutes}</strong><span>{t(lang, 'statRoutes')}</span></div>
+    <div><strong>{nStops}</strong><span>{t(lang, 'statStops')}</span></div>
+    <div><strong>{monthYear(checked, lang)}</strong><span>{t(lang, 'statChecked')}</span></div>
+  </section>
+
+  <section class="stack">
+    <div class="row between end-y">
+      <div class="stack tight">
+        <h2>{t(lang, 'featured')}</h2>
+        <p class="muted" style="margin:0">{t(lang, 'featuredSub')}</p>
       </div>
+      <a class="link" href={url(`${lang}/destinations/`)}>{t(lang, 'seeAll')}</a>
     </div>
-    <div class="grid cols-300" id="cards" data-visa={JSON.stringify(visa)} data-text={JSON.stringify(visaText)}>
+    <div class="grid cols-300">
       {
-        cities.map((c) => (
-          <a
-            class:list={['card', 'dest', { off: !c.live }]}
-            href={c.live ? url(`${lang}/${c.slug}/`) : undefined}
-            data-vibes={c.vibes.join(' ')}
-            data-min={c.days[0]}
-            data-max={c.days[1]}
-            data-country={c.countryCode}
-          >
-            <img class="cover tall" src={img(c.slug, 'skyline')} alt="" width="560" height="420" />
+        live.map((c) => (
+          <a class="card dest feature" href={url(`${lang}/${c.slug}/`)}>
+            <Ph label={fmt(t(lang, 'phCity'), { city: loc(c.name, lang) })} ratio="16/10" tone={c.color} />
             <div class="banner" style={`background:${c.color}`}>
               <strong>{loc(c.name, lang)}</strong>
               <span>{loc(c.country, lang)}</span>
             </div>
             <div class="body">
               <span>{loc(c.teaser, lang)}</span>
-              <div class="row">{c.vibes.map((v) => <span class="pill">{t(lang, v)}</span>)}</div>
-              <div class="row between">
-                <span class="muted">{t(lang, 'bestFor')} {c.days[0]}–{c.days[1]} {t(lang, 'daysWord')}</span>
-                {c.live ? <span class="pill visa">{t(lang, 'visaCheck')}</span> : <span class="pill">{t(lang, 'soon')}</span>}
+              <div class="row">
+                <span class="pill">{fmt(t(lang, 'stopsN'), { n: Object.keys(guides[c.slug].places).length })}</span>
+                <span class="pill">{c.days[0]}–{c.days[1]} {t(lang, 'daysWord')}</span>
               </div>
-              {c.live && <span class="link">{t(lang, 'openGuide')}</span>}
+              <span class="link">{t(lang, 'openGuide')}</span>
             </div>
           </a>
         ))
       }
     </div>
-    <p class="muted hidden" id="noMatch">{t(lang, 'noMatches')}</p>
+  </section>
+
+  <section class="stack">
+    <h2>{t(lang, 'howTitle')}</h2>
+    <ol class="steps">
+      {
+        steps.map((s) => (
+          <li class="card pad">
+            <span class="step-n">{s.n}</span>
+            <h3>{s.title}</h3>
+            <p class="muted">{s.text}</p>
+          </li>
+        ))
+      }
+    </ol>
+  </section>
+
+  <section class="stack">
+    <h2>{t(lang, 'routesTitle')}</h2>
+    <div class="grid cols-260">
+      {
+        routes.map((r) => (
+          <a class="card routecard" href={url(`${lang}/${r.city.slug}/day-${r.n}/`)}>
+            <Ph label={loc(r.day.title, lang)} ratio="4/3" tone={r.day.color} />
+            <div class="body">
+              <span class="label">{loc(r.city.name, lang)} · {t(lang, 'day')} {r.n}</span>
+              <h3>{loc(r.day.title, lang)}</h3>
+              <span class="muted small">{fmt(t(lang, 'stopsN'), { n: r.day.stops.length })} · {loc(r.day.duration, lang)}</span>
+            </div>
+          </a>
+        ))
+      }
+    </div>
+  </section>
+
+  <section class="stack">
+    <div class="stack tight">
+      <h2>{t(lang, 'tasteTitle')}</h2>
+      <p class="muted" style="margin:0">{t(lang, 'tasteSub')}</p>
+    </div>
+    <div class="grid cols-180">
+      {
+        tastes.map(({ city, e }) => (
+          <a class="card taste" href={url(`${lang}/${city.slug}/#eat`)}>
+            <Ph label={loc(e.name, lang)} ratio="1/1" tone={city.color} />
+            <div class="body">
+              <strong>{loc(e.name, lang)}</strong>
+              <span class="muted small">{loc(city.name, lang)}</span>
+            </div>
+          </a>
+        ))
+      }
+    </div>
+  </section>
+
+  <section class="card stack trust">
+    <h2>{t(lang, 'trustTitle')}</h2>
+    <div class="trust-grid">
+      {
+        trust.map((x) => (
+          <div class="stack tight">
+            <strong>{x.title}</strong>
+            <p>{x.text}</p>
+          </div>
+        ))
+      }
+    </div>
+    <a class="chip" href={url(`${lang}/about/`)}>{t(lang, 'readMore')}</a>
   </section>
 </Base>
 
 <script>
-  const cards = Array.from(document.querySelectorAll<HTMLElement>('.dest'));
-  const count = document.getElementById('count')!;
-  const showBtn = document.getElementById('showBtn')!;
-  const wrap = document.getElementById('cards')!;
-  const visa = JSON.parse(wrap.dataset.visa!) as Record<string, Record<string, { status: string }>>;
-  const tx = JSON.parse(wrap.dataset.text!) as Record<string, string>;
-  const pp = document.getElementById('passport') as HTMLSelectElement;
-  let day = 3;
-  let country = '';
-  const vibes = new Set<string>();
-
-  function apply() {
-    let n = 0;
-    for (const card of cards) {
-      const max = Number(card.dataset.max);
-      const cv = (card.dataset.vibes ?? '').split(' ');
-      const okDay = day <= max; // kısa gezi her yerde olur; çok uzunsa en uygun süreyi aşmasın
-      const okVibe = vibes.size === 0 || cv.some((v) => vibes.has(v));
-      const okCountry = !country || card.dataset.country === country;
-      const show = okDay && okVibe && okCountry;
-      card.classList.toggle('hidden', !show);
-      if (show) n++;
-    }
-    count.textContent = String(n);
-    document.getElementById('noMatch')!.classList.toggle('hidden', n > 0);
-    showBtn.textContent = showBtn.dataset.tpl!.replace('{n}', String(n));
-  }
-
-  function applyVisa() {
-    for (const card of cards) {
-      const badge = card.querySelector<HTMLElement>('.visa');
-      if (!badge) continue;
-      const s = visa[pp.value]?.[card.dataset.country!]?.status;
-      badge.textContent = s ? tx[s] ?? s : tx.check;
-      badge.classList.toggle('ok', !!s && s !== 'visa');
-      badge.classList.toggle('no', s === 'visa');
-    }
-  }
-
-  const pick = (id: string, attr: string, fn: (b: HTMLButtonElement) => void) =>
-    document.getElementById(id)!.addEventListener('click', (e) => {
-      const b = (e.target as HTMLElement).closest<HTMLButtonElement>(`button[${attr}]`);
-      if (b) { fn(b); apply(); }
-    });
-
-  pick('dayChips', 'data-day', (b) => {
-    day = Number(b.dataset.day);
-    document.querySelectorAll('#dayChips .chip').forEach((c) => c.classList.toggle('on', c === b));
-  });
-  pick('vibeChips', 'data-vibe', (b) => {
-    const v = b.dataset.vibe!;
-    vibes.has(v) ? vibes.delete(v) : vibes.add(v);
-    b.classList.toggle('on', vibes.has(v));
-  });
-  pick('countryChips', 'data-country', (b) => {
-    country = b.dataset.country!;
-    document.querySelectorAll('#countryChips .chip').forEach((c) => c.classList.toggle('on', c === b));
-  });
-
+  // Daha önce seçilen pasaportu hatırla (şehir ve liste sayfalarıyla aynı anahtar).
+  const pp = document.getElementById('qPassport') as HTMLSelectElement;
   try { pp.value = localStorage.getItem('passport') ?? ''; } catch {}
-  pp.addEventListener('change', () => {
-    try { localStorage.setItem('passport', pp.value); } catch {}
-    applyVisa();
-  });
-
-  apply();
-  applyVisa();
 </script>

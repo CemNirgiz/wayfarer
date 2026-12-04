@@ -1,0 +1,18 @@
+---
+// Geçici fotoğraf alanı. Gerçek fotoğraf gelince <img> ile değiştirilecek.
+// `label` hangi fotoğrafın konacağını anlatır (sitede küçük yazı olarak da görünür).
+interface Props {
+  label: string;
+  ratio?: string; // ör. "4/3", "16/9", "1/1"
+  tone?: string; // ana renk
+  class?: string;
+}
+const { label, ratio = '4/3', tone = '#0B2545', class: cls } = Astro.props;
+---
+
+<div class:list={['ph', cls]} style={`aspect-ratio:${ratio};--tone:${tone}`} role="img" aria-label={label}>
+  <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+    <rect x="3" y="6" width="18" height="14" rx="3" /><circle cx="12" cy="13" r="3.5" /><path d="M8.5 6l1.5-2h4l1.5 2" />
+  </svg>
+  <span>{label}</span>
+</div>

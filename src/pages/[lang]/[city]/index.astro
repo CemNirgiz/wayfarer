@@ -38,7 +38,7 @@ const description = fmt(t(lang, 'metaCity'), { city: name, n: g.days.length });
 ---
 
 <Base lang={lang} title={`${name} · ${t(lang, 'cityGuide')} · Wayfarer`} description={description} path={`${slug}/`} image={`og-${slug}.png`}>
-  <a class="muted" href={url(`${lang}/`)}>← {t(lang, 'back')}</a>
+  <a class="muted" href={url(`${lang}/destinations/`)}>← {t(lang, 'back')}</a>
 
   <section class="hero">
     <div class="stack">
@@ -163,7 +163,7 @@ const description = fmt(t(lang, 'metaCity'), { city: name, n: g.days.length });
     </div>
   </section>
 
-  <section class="stack">
+  <section class="stack" id="eat">
     <h2>{t(lang, 'eatBuy')}</h2>
     <div class="grid">
       {
