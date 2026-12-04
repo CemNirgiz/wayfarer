@@ -9,6 +9,7 @@ interface Place { name: T; info: T; lat: number; lng: number; tips: T[] }
 interface Day { title: T; color: string; duration: T; stops: { id: string; time: string }[] }
 interface Item { id: string; name: T; note: T; spot: string }
 interface Row { k: T; v: T }
+interface Link { name: string; url: string }
 
 export interface Guide {
   checked: string;
@@ -18,7 +19,10 @@ export interface Guide {
   stats: { value: T; label: T }[];
   budget: { level: number; title: T; note: T };
   costs: Row[];
-  transport: { airports: { icon: string; name: T; detail: T }[]; card: { name: string; note: T; rows: Row[] } };
+  transport: {
+    airports: { icon: string; name: T; detail: T; more: T; links: Link[] }[];
+    card: { name: string; note: T; rows: Row[]; more: T; links: Link[] };
+  };
   longStay: T;
   eat: Item[];
   buy: Item[];

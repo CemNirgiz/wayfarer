@@ -68,7 +68,7 @@ DATA = {
   {"value": L("Apr–Jun","Nis–Haz","Апр–Июн"), "label": L("Best season (also Sep–Oct)","En iyi mevsim (Eyl–Eki de)","Лучший сезон (и сен–окт)")},
  ],
  "budget": {"level": 3, "title": L("Expensive","Pahalı","Дорого"),
-   "note": L("Hotels are the biggest cost: the median double room was €192 a night in July 2026.","En büyük gider otel: Temmuz 2026'da ortalama çift kişilik oda gecelik 192 €.","Главная статья расходов — отель: медианная цена двухместного номера в июле 2026 — 192 €.")},
+   "note": L("Hotels are the biggest cost: the median double room was €192 a night in July 2026.","En büyük gider otel: Temmuz 2026'da ortalama çift kişilik oda gecelik 192 €.","Главная статья расходов: отель: медианная цена двухместного номера в июле 2026: 192 €.")},
  "costs": [
   {"k": L("Hotel, median double room","Otel, ortalama çift kişilik oda","Отель, медианный двухместный номер"), "v": "≈ €190"},
   {"k": L("Metro or RER ride (in Paris)","Metro veya RER (Paris içi)","Поездка на метро или RER (в Париже)"), "v": "€2.55"},
@@ -80,15 +80,15 @@ DATA = {
  "transport": {
   "airports": [
    {"icon":"CDG","name":L("Charles de Gaulle: RER B","Charles de Gaulle: RER B","Шарль-де-Голль: RER B"),
-    "detail":L("To the centre · ≈ 35 min · €14","Merkeze · ≈ 35 dk · 14 €","До центра · ≈ 35 мин · 14 €")},
+    "detail":L("To the centre · ≈ 35 min · €14","Merkeze · ≈ 35 dk · 14 €","До центра · ≈ 35 мин · 14 €"),"more":L("Trains every 10 to 15 minutes to Gare du Nord, Châtelet and Saint-Michel. Keep your bags close on board.","Trenler 10-15 dakikada bir Gare du Nord, Châtelet ve Saint-Michel'e gider. Trende çantana dikkat et.","Поезда каждые 10-15 минут до Gare du Nord, Châtelet и Saint-Michel. Следите за сумками в вагоне."),"links":[{"name":"RATP","url":"https://www.ratp.fr/en"},{"name":"Paris Aéroport","url":"https://www.parisaeroport.fr/en"}]},
    {"icon":"ORY","name":L("Orly: metro line 14","Orly: 14 numaralı metro","Орли: метро линии 14"),
-    "detail":L("Direct to the centre · ≈ 30 min · €14","Merkeze direkt · ≈ 30 dk · 14 €","Прямо в центр · ≈ 30 мин · 14 €")},
+    "detail":L("Direct to the centre · ≈ 30 min · €14","Merkeze direkt · ≈ 30 dk · 14 €","Прямо в центр · ≈ 30 мин · 14 €"),"more":L("Line 14 has reached Orly since 2024 and runs straight to Châtelet and Saint-Lazare.","14 numaralı hat 2024'ten beri Orly'ye gidiyor; Châtelet ve Saint-Lazare'a direkt ulaşır.","С 2024 года линия 14 доходит до Орли и идёт прямо до Châtelet и Saint-Lazare."),"links":[{"name":"RATP","url":"https://www.ratp.fr/en"},{"name":"Paris Aéroport","url":"https://www.parisaeroport.fr/en"}]},
    {"icon":"TAXI","name":L("Taxi from CDG (fixed)","CDG'den taksi (sabit)","Такси из CDG (фикс.)"),
-    "detail":L("€56 Right Bank · €65 Left Bank","Sağ yaka 56 € · Sol yaka 65 €","Правый берег 56 € · Левый 65 €")},
+    "detail":L("€56 Right Bank · €65 Left Bank","Sağ yaka 56 € · Sol yaka 65 €","Правый берег 56 € · Левый 65 €"),"more":L("Take only official taxis from the marked rank. The fixed fare includes luggage. You can also book with the G7 app.","Sadece işaretli duraktaki resmî taksilere bin. Sabit ücrete bagaj dahil. G7 uygulamasıyla da çağırabilirsin.","Садитесь только в официальное такси на стоянке. Фиксированная цена включает багаж. Можно заказать через приложение G7."),"links":[{"name":"G7","url":"https://www.g7.fr/en"},{"name":"Paris Aéroport","url":"https://www.parisaeroport.fr/en"}]},
    {"icon":"TAXI","name":L("Taxi from Orly (fixed)","Orly'den taksi (sabit)","Такси из Орли (фикс.)"),
-    "detail":L("€45 Right Bank · €36 Left Bank","Sağ yaka 45 € · Sol yaka 36 €","Правый берег 45 € · Левый 36 €")},
+    "detail":L("€45 Right Bank · €36 Left Bank","Sağ yaka 45 € · Sol yaka 36 €","Правый берег 45 € · Левый 36 €"),"more":L("Take only official taxis from the marked rank. The fixed fare includes luggage. You can also book with the G7 app.","Sadece işaretli duraktaki resmî taksilere bin. Sabit ücrete bagaj dahil. G7 uygulamasıyla da çağırabilirsin.","Садитесь только в официальное такси на стоянке. Фиксированная цена включает багаж. Можно заказать через приложение G7."),"links":[{"name":"G7","url":"https://www.g7.fr/en"},{"name":"Paris Aéroport","url":"https://www.parisaeroport.fr/en"}]},
   ],
-  "card": {"name": "Navigo Easy",
+  "card": {"more":L("You can also buy and use tickets on your phone with the official Île-de-France Mobilités app.","Biletleri resmî Île-de-France Mobilités uygulamasıyla telefondan da alıp kullanabilirsin.","Билеты можно купить и использовать в телефоне через официальное приложение Île-de-France Mobilités."),"links":[{"name":"Île-de-France Mobilités","url":"https://www.iledefrance-mobilites.fr/en"},{"name":"RATP","url":"https://www.ratp.fr/en"}],"name": "Navigo Easy",
    "note": L("Paper tickets are gone. Load rides on this card or use the official app.","Kâğıt bilet kalktı. Biniş hakkını bu karta yükle ya da resmî uygulamayı kullan.","Бумажных билетов больше нет. Загружайте поездки на карту или в официальное приложение."),
    "rows": [
     {"k": L("Where to buy","Nereden alınır","Где купить"), "v": L("Station machines and desks","İstasyon makineleri ve gişeler","Автоматы и кассы на станциях")},
@@ -102,7 +102,7 @@ DATA = {
                "Больше 5 дней? Добавьте поездку в Версаль, Живерни или замки Луары."),
  "eat": [
   {"id":"croissant","name":L("Croissant","Kruvasan","Круассан"),"note":L("Buttery breakfast from any good boulangerie.","İyi bir fırından tereyağlı kahvaltı.","Масляный завтрак из любой хорошей булочной."),"spot":"Du Pain et des Idées"},
-  {"id":"baguette","name":L("Jambon-beurre","Jambon-beurre","Жамбон-бёр"),"note":L("Ham and butter baguette: the cheapest good lunch.","Jambonlu ve tereyağlı baget: en ucuz iyi öğle yemeği.","Багет с ветчиной и маслом — самый дешёвый вкусный обед."),"spot":"boulangerie"},
+  {"id":"baguette","name":L("Jambon-beurre","Jambon-beurre","Жамбон-бёр"),"note":L("Ham and butter baguette: the cheapest good lunch.","Jambonlu ve tereyağlı baget: en ucuz iyi öğle yemeği.","Багет с ветчиной и маслом: самый дешёвый вкусный обед."),"spot":"boulangerie"},
   {"id":"crepe","name":L("Crêpe","Krep","Блин (крêpe)"),"note":L("Sweet crêpes and savoury buckwheat galettes.","Tatlı krepler ve tuzlu karabuğday galetleri.","Сладкие блины и солёные гречневые галеты."),"spot":"Breizh Café"},
   {"id":"steak-frites","name":L("Steak-frites","Steak-frites","Стейк с картошкой фри"),"note":L("Bistro classic: steak with fries and sauce.","Bistro klasiği: patates kızartmalı ve soslu biftek.","Классика бистро: стейк с картофелем фри и соусом."),"spot":"Le Relais de l'Entrecôte"},
   {"id":"macarons","name":L("Macarons","Makaron","Макаруны"),"note":L("Colourful almond cookies with a soft filling.","Yumuşak dolgulu, renkli bademli kurabiyeler.","Яркое миндальное печенье с нежной начинкой."),"spot":"Pierre Hermé"},
@@ -114,7 +114,7 @@ DATA = {
   {"id":"prints","name":L("Prints and old books","Baskılar ve eski kitaplar","Гравюры и старые книги"),"note":L("From the green bookstalls along the Seine.","Sen kıyısındaki yeşil kitap tezgâhlarından.","С зелёных книжных лотков вдоль Сены."),"spot":"Bouquinistes de Paris"},
  ],
  "safety": {"level": 3, "title": L("Mostly safe","Genel olarak güvenli","В целом безопасно"),
-  "note": L("Pickpockets are the main risk, especially in the metro and at big sights.","Asıl risk yankesiciler; özellikle metroda ve büyük turistik yerlerde.","Главный риск — карманники, особенно в метро и у достопримечательностей."),
+  "note": L("Pickpockets are the main risk, especially in the metro and at big sights.","Asıl risk yankesiciler; özellikle metroda ve büyük turistik yerlerde.","Главный риск: карманники, особенно в метро и у достопримечательностей."),
   "traps": [
    {"icon":"P","name":L("Pickpockets","Yankesiciler","Карманники"),"note":L("Metro line 1, Eiffel Tower, Louvre: keep bags closed","Metro 1. hat, Eyfel, Louvre: çantanı kapalı tut","Линия метро 1, Эйфелева башня, Лувр: держите сумку закрытой"),"tag":"common"},
    {"icon":"C","name":L("Clipboard petition","İmza kampanyası","Сбор подписей"),"note":L("A 'charity' signature, then a demand for money","'Yardım' imzası, ardından para talebi","«Благотворительная» подпись, потом требуют деньги"),"tag":"common"},
@@ -152,7 +152,7 @@ DATA = {
    "tags":[L("Artsy","Sanatsal","Богемно"),L("Views","Manzara","Виды"),L("Hilly","Yokuşlu","Холмы")],
    "note":L("Often cheaper; 20 min by metro to the centre.","Genelde daha ucuz; merkeze metroyla 20 dk.","Обычно дешевле; 20 минут на метро до центра."),"link":booking("Montmartre, Paris")},
  ],
- "areasNote": L("€ = price level. The city median was €192 a night in July 2026.","€ = fiyat seviyesi. Şehir ortalaması Temmuz 2026'da gecelik 192 € idi.","€ — уровень цен. Медиана по городу в июле 2026 — 192 € за ночь."),
+ "areasNote": L("Pick the area first, then the hotel.","Önce bölgeyi, sonra oteli seç.","Сначала выберите район, потом отель."),
  "tours": [
   {"img":"trocadero","tag":L("Most popular","En popüler","Самое популярное"),"name":L("Seine river cruise","Sen nehri turu","Круиз по Сене"),"chips":[L("Boat","Tekne","Лодка"),L("Views","Manzara","Виды")],"fits":L("Fits Day 2 evening","2. gün akşamına uyar","Ко 2-му вечеру"),"duration":L("≈ 1 h","≈ 1 sa","≈ 1 ч"),"link":gyg("Seine river cruise Paris")},
   {"img":"louvre","tag":L("Museum","Müze","Музей"),"name":L("Louvre guided tour","Rehberli Louvre turu","Экскурсия по Лувру"),"chips":[L("Guide","Rehberli","С гидом"),L("Timed entry","Saatli giriş","Вход по времени")],"fits":L("Fits Day 1","1. güne uyar","К 1-му дню"),"duration":L("≈ 2–3 h","≈ 2–3 sa","≈ 2–3 ч"),"link":gyg("Louvre guided tour")},
@@ -162,7 +162,7 @@ DATA = {
  "car": {"need": 1, "title": L("Not in the city","Şehir içinde hayır","Не в городе"),
   "note": L("The metro is faster and parking is very expensive. A car helps for Normandy or the Loire Valley.","Metro daha hızlı, park çok pahalı. Araba Normandiya ya da Loire Vadisi için işe yarar.","Метро быстрее, парковка очень дорогая. Машина нужна для Нормандии или долины Луары."),
   "rows": [
-   {"k":L("Licence","Ehliyet","Права"),"v":L("EU licence OK; IDP recommended for others","AB ehliyeti geçerli; diğerlerine uluslararası ehliyet önerilir","Права ЕС подходят; остальным — международные")},
+   {"k":L("Licence","Ehliyet","Права"),"v":L("EU licence OK; IDP recommended for others","AB ehliyeti geçerli; diğerlerine uluslararası ehliyet önerilir","Права ЕС подходят; остальным: международные")},
    {"k":L("Minimum age","Asgari yaş","Минимальный возраст"),"v":L("Usually 21+ (young-driver fee)","Genelde 21+ (genç sürücü ücreti)","Обычно 21+ (доплата для молодых)")},
    {"k":L("Economy car","Ekonomik araç","Эконом-класс"),"v":L("≈ $35–60 / day","≈ 35–60 $ / gün","≈ 35–60 $ / день")},
    {"k":L("Pick-up","Teslim alma","Получение"),"v":L("CDG · Orly · train stations","CDG · Orly · tren garları","CDG · Орли · вокзалы")},

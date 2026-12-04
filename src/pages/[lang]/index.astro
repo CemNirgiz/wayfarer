@@ -33,49 +33,37 @@ const tones = ['#0B2545', '#0B7F8C', '#C2410C', '#B0306B'];
     <div class="stack">
       <h1>{t(lang, 'homeTitle')}</h1>
       <p class="lead muted">{t(lang, 'homeSub')}</p>
-      <form class="quick" method="get" action={url(`${lang}/destinations/`)}>
-        <label class="field">
-          <span class="label">{t(lang, 'passport')}</span>
-          <select name="passport" id="qPassport">
-            <option value="">{t(lang, 'choosePassport')}</option>
-            {passports(lang).map((p) => <option value={p.code}>{p.name}</option>)}
-          </select>
+      <form class="searchbar" method="get" action={url(`${lang}/destinations/`)}>
+        <label class="seg seg-pp">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="2" /><circle cx="12" cy="10" r="3" /><path d="M9 16h6" /></svg>
+          <span class="seg-text">
+            <span class="seg-label">{t(lang, 'passport')}</span>
+            <select name="passport" id="qPassport">
+              <option value="">{t(lang, 'choosePassport')}</option>
+              {passports(lang).map((p) => <option value={p.code}>{p.name}</option>)}
+            </select>
+          </span>
         </label>
-        <label class="field narrow">
-          <span class="label">{t(lang, 'days')}</span>
-          <select name="days">
-            {['1', '2', '3', '4', '5'].map((d) => <option value={d} selected={d === '3'}>{d === '5' ? '5+' : d}</option>)}
-          </select>
-        </label>
-        <button class="btn" type="submit">{t(lang, 'showMatches')}</button>
+        <fieldset class="seg seg-days">
+          <legend class="seg-label">{t(lang, 'days')}</legend>
+          <div class="daypick">
+            {
+              ['1', '2', '3', '4', '5'].map((d) => (
+                <label>
+                  <input type="radio" name="days" value={d} checked={d === '3'} />
+                  <span>{d === '5' ? '5+' : d}</span>
+                </label>
+              ))
+            }
+          </div>
+        </fieldset>
+        <button class="go" type="submit">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><circle cx="11" cy="11" r="7" /><path d="M20 20l-4-4" /></svg>
+          <span>{t(lang, 'showMatches')}</span>
+        </button>
       </form>
     </div>
     <Ph label={t(lang, 'phHero')} ratio="5/4" tone="#0B2545" class="hero-ph" />
-  </section>
-
-  <section class="stack">
-    <h2>{t(lang, 'featured')}</h2>
-    <div class="grid cols-300">
-      {
-        live.map((c) => (
-          <a class="card dest feature" href={url(`${lang}/${c.slug}/`)}>
-            <Ph label={fmt(t(lang, 'phCity'), { city: loc(c.name, lang) })} ratio="16/10" tone={c.color} />
-            <div class="banner" style={`background:${c.color}`}>
-              <strong>{loc(c.name, lang)}</strong>
-              <span>{loc(c.country, lang)}</span>
-            </div>
-            <div class="body">
-              <span>{loc(c.teaser, lang)}</span>
-              <div class="row">
-                <span class="pill">{fmt(t(lang, 'stopsN'), { n: Object.keys(guides[c.slug].places).length })}</span>
-                <span class="pill">{c.days[0]}–{c.days[1]} {t(lang, 'daysWord')}</span>
-              </div>
-              <span class="link">{t(lang, 'openGuide')}</span>
-            </div>
-          </a>
-        ))
-      }
-    </div>
   </section>
 
   <section class="stack">
@@ -83,7 +71,7 @@ const tones = ['#0B2545', '#0B7F8C', '#C2410C', '#B0306B'];
       <h2>{t(lang, 'topTitle')}</h2>
       <p class="muted small" style="margin:0">{fmt(t(lang, 'topNote'), { y: top.year })}</p>
     </div>
-    <ol class="top10">
+    <ol class="top10 hs narrow">
       {
         top.cities.map((c, i) => {
           const ready = !!c.slug && liveSlugs.has(c.slug);
@@ -109,7 +97,7 @@ const tones = ['#0B2545', '#0B7F8C', '#C2410C', '#B0306B'];
 
   <section class="stack">
     <h2>{t(lang, 'routesTitle')}</h2>
-    <div class="grid cols-260">
+    <div class="grid cols-260 hs">
       {
         routes.map((r) => (
           <a class="card routecard" href={url(`${lang}/${r.city.slug}/day-${r.n}/`)}>
@@ -127,7 +115,7 @@ const tones = ['#0B2545', '#0B7F8C', '#C2410C', '#B0306B'];
 
   <section class="stack">
     <h2>{t(lang, 'tasteTitle')}</h2>
-    <div class="grid cols-180">
+    <div class="grid cols-180 hs narrow">
       {
         tastes.map(({ city, e }) => (
           <a class="card taste" href={url(`${lang}/${city.slug}/#eat`)}>

@@ -22,7 +22,8 @@ const days = localDays(g, lang);
 const gmaps = g.days.map((_, i) => gmapsRoute(g, i));
 const stopCount = g.days.reduce((n, d) => n + d.stops.length, 0);
 const checked = monthYear(g.checked, lang);
-const stayOptions = [1, 2, 3, 4, 5];
+const stayOptions = g.days.map((_, i) => i + 1);
+const defaultStay = Math.min(3, g.days.length);
 
 // Vize kartı: pasaport -> bu ülke
 const visaFor = Object.fromEntries(
@@ -92,11 +93,23 @@ const description = fmt(t(lang, 'metaCity'), { city: name, n: g.days.length });
       <div class="card pad">
         <div class="label">{t(lang, 'fromAirport')}</div>
         {
-          g.transport.airports.map((a) => (
-            <div class="line">
+          g.transport.airports.map((a, i) => (
+            <>
+            <button type="button" class="line tap" data-pop={`pop-air-${i}`}>
               <span class="ico">{a.icon}</span>
-              <div><b>{tx(a.name)}</b><div class="muted small">{tx(a.detail)}</div></div>
+              <span class="grow"><b>{tx(a.name)}</b><span class="muted small">{tx(a.detail)}</span></span>
+              <span class="chev" aria-hidden="true">›</span>
+            </button>
+            <div hidden class="tpl" id={`pop-air-${i}`}>
+              <div class="in">
+                <span class="label">{t(lang, 'fromAirport')}</span>
+                <h2>{tx(a.name)}</h2>
+                <p class="strong-p">{tx(a.detail)}</p>
+                <p>{tx(a.more)}</p>
+                <div class="row">{a.links.map((l) => <a class="btn" href={l.url} target="_blank" rel="noopener">{l.name} ↗</a>)}</div>
+              </div>
             </div>
+            </>
           ))
         }
       </div>
@@ -105,6 +118,16 @@ const description = fmt(t(lang, 'metaCity'), { city: name, n: g.days.length });
         <div class="big navy-text">{g.transport.card.name}</div>
         <p>{tx(g.transport.card.note)}</p>
         {g.transport.card.rows.map((r) => <div class="fact"><span class="muted">{tx(r.k)}</span><b>{tx(r.v)}</b></div>)}
+        <button type="button" class="chip push-top" data-pop="pop-card">{t(lang, 'appsLinks')} ›</button>
+        <div hidden class="tpl" id="pop-card">
+          <div class="in">
+            <span class="label">{t(lang, 'transportCard')}</span>
+            <h2>{g.transport.card.name}</h2>
+            <p class="strong-p">{tx(g.transport.card.note)}</p>
+            <p>{tx(g.transport.card.more)}</p>
+            <div class="row">{g.transport.card.links.map((l) => <a class="btn" href={l.url} target="_blank" rel="noopener">{l.name} ↗</a>)}</div>
+          </div>
+        </div>
       </div>
     </div>
   </section>
@@ -115,14 +138,14 @@ const description = fmt(t(lang, 'metaCity'), { city: name, n: g.days.length });
       <div class="row" role="group" aria-label={t(lang, 'howLong')}>
         {
           stayOptions.map((n) => (
-            <button type="button" class:list={['chip', { on: n === 3 }]} data-n={n}>
-              {n === 5 ? `5+ ${daysLabel(lang, 5).split(' ')[1]}` : daysLabel(lang, n)}
+            <button type="button" class:list={['chip', { on: n === defaultStay }]} data-n={n}>
+              {daysLabel(lang, n)}
             </button>
           ))
         }
       </div>
       <div class="stack tight">
-        <span class="label">{t(lang, 'yourPlan')} · <span id="planN">{daysLabel(lang, 3)}</span></span>
+        <span class="label">{t(lang, 'yourPlan')} · <span id="planN">{daysLabel(lang, defaultStay)}</span></span>
         <div class="row">
           {
             days.map((d, i) => (
@@ -133,34 +156,12 @@ const description = fmt(t(lang, 'metaCity'), { city: name, n: g.days.length });
           }
         </div>
       </div>
-      <div class="dashed hidden" id="longStay">{tx(g.longStay)}</div>
     </div>
   </section>
 
   <section class="stack" id="route">
     <h2>{t(lang, 'route')}</h2>
     <RouteMap lang={lang} places={places} days={days} gmaps={gmaps} center={g.center} />
-  </section>
-
-  <section class="stack">
-    <h2>{t(lang, 'allRoutes')}</h2>
-    <div class="grid cols-260">
-      {
-        g.days.map((d, i) => (
-          <a class="card routecard" href={url(`${lang}/${slug}/day-${i + 1}/`)}>
-            <img class="cover" src={img(slug, d.stops[0].id)} alt="" width="600" height="400" loading="lazy" />
-            <div class="banner" style={`background:${d.color}`}>
-              <span class="label light">{t(lang, 'day')} {i + 1}</span>
-              <strong>{tx(d.title)}</strong>
-            </div>
-            <div class="body">
-              {d.stops.map((s) => <span>{places[s.id].name}</span>)}
-              <span class="muted">{tx(d.duration)}</span>
-            </div>
-          </a>
-        ))
-      }
-    </div>
   </section>
 
   <section class="stack" id="eat">
@@ -174,18 +175,27 @@ const description = fmt(t(lang, 'metaCity'), { city: name, n: g.days.length });
           <div class="card pad">
             <div class="label">{col.label}</div>
             {col.items.map((e) => (
-              <div class="line">
-                <img class="food" src={img(slug, e.id)} alt={tx(e.name)} width="96" height="64" loading="lazy" />
-                <div>
-                  <b>{tx(e.name)}</b>
-                  <div class="muted small">{tx(e.note)}</div>
-                  {e.spot && (
-                    <a class="link" href={gsearch(`${e.spot} ${name}`)} target="_blank" rel="noopener">
-                      {col.famous ? `${t(lang, 'famous')}: ` : ''}{e.spot} ↗
-                    </a>
-                  )}
+              <>
+                <button type="button" class="line tap" data-pop={`pop-${e.id}`}>
+                  <img class="food" src={img(slug, e.id)} alt="" width="96" height="64" loading="lazy" />
+                  <span class="grow"><b>{tx(e.name)}</b><span class="muted small">{tx(e.note)}</span></span>
+                  <span class="chev" aria-hidden="true">›</span>
+                </button>
+                <div hidden class="tpl" id={`pop-${e.id}`}>
+                  <img class="hero-img" src={img(slug, e.id)} alt="" width="600" height="400" loading="lazy" />
+                  <div class="in">
+                    <span class="label">{col.label}</span>
+                    <h2>{tx(e.name)}</h2>
+                    <p class="strong-p">{tx(e.note)}</p>
+                    {e.spot && (
+                      <>
+                        <p><span class="muted">{t(lang, col.famous ? 'famous' : 'whereBuy')}:</span> <b>{e.spot}</b></p>
+                        <div class="row"><a class="btn" href={gsearch(`${e.spot} ${name}`)} target="_blank" rel="noopener">{t(lang, 'openMaps')} ↗</a></div>
+                      </>
+                    )}
+                  </div>
                 </div>
-              </div>
+              </>
             ))}
           </div>
         ))
@@ -240,7 +250,7 @@ const description = fmt(t(lang, 'metaCity'), { city: name, n: g.days.length });
       <span class="muted">→</span>
       <input type="date" id="evTo" aria-label={t(lang, 'yourDates')} />
     </div>
-    <div class="grid">
+    <div class="grid hs">
       {
         g.events.map((e) => (
           <div class="card pad event" data-month={e.month}>
@@ -263,21 +273,33 @@ const description = fmt(t(lang, 'metaCity'), { city: name, n: g.days.length });
 
   <section class="stack">
     <h2>{t(lang, 'stay')}</h2>
-    <div class="grid cols-260">
+    <div class="grid cols-260 hs">
       {
-        g.areas.map((a) => (
-          <a class="card routecard" href={a.link} target="_blank" rel="sponsored nofollow noopener">
-            <div class="banner" style={`background:${a.color}`}>
-              <strong>{tx(a.name)}</strong>
-              <span>{tx(a.sub)}</span>
+        g.areas.map((a, i) => (
+          <>
+            <button type="button" class="card routecard tap-card" data-pop={`pop-area-${i}`}>
+              <span class="banner" style={`background:${a.color}`}>
+                <strong>{tx(a.name)}</strong>
+                <span>{tx(a.sub)}</span>
+              </span>
+              <span class="body">
+                <span class="row">{a.tags.map((x) => <span class="pill">{tx(x)}</span>)}</span>
+                <span class="muted">{tx(a.note)}</span>
+                <span class="link push">{t(lang, 'details')} ›</span>
+              </span>
+            </button>
+            <div hidden class="tpl" id={`pop-area-${i}`}>
+              <div class="pop-band" style={`background:${a.color}`}><span class="label light">{tx(a.sub)}</span><strong>{tx(a.name)}</strong></div>
+              <div class="in">
+                <div class="row">{a.tags.map((x) => <span class="pill">{tx(x)}</span>)}</div>
+                <p class="strong-p">{tx(a.note)}</p>
+                <div class="row">
+                  <a class="btn" href={a.link} target="_blank" rel="sponsored nofollow noopener">{t(lang, 'seeHotels')}</a>
+                  <a class="chip" href={gsearch(`${tx(a.name)} ${name}`)} target="_blank" rel="noopener">{t(lang, 'openMaps')} ↗</a>
+                </div>
+              </div>
             </div>
-            <div class="body">
-              <div class="row">{a.tags.map((x) => <span class="pill">{tx(x)}</span>)}</div>
-              <span class="muted">{tx(a.note)}</span>
-              <b class="push">{tx(a.price)}</b>
-              <span class="link">{t(lang, 'seeHotels')}</span>
-            </div>
-          </a>
+          </>
         ))
       }
     </div>
@@ -286,7 +308,7 @@ const description = fmt(t(lang, 'metaCity'), { city: name, n: g.days.length });
 
   <section class="stack">
     <h2>{t(lang, 'tours')}</h2>
-    <div class="grid cols-260">
+    <div class="grid cols-260 hs">
       {
         g.tours.map((x) => (
           <a class="card routecard" href={x.link} target="_blank" rel="sponsored nofollow noopener">
@@ -329,9 +351,28 @@ const description = fmt(t(lang, 'metaCity'), { city: name, n: g.days.length });
       {g.sources.map((s) => <li><a href={s.url} target="_blank" rel="noopener">{s.name}</a></li>)}
     </ul>
   </section>
+  <dialog class="info" id="info">
+    <button type="button" class="x" data-close aria-label={t(lang, 'close')}>×</button>
+    <div class="info-body"></div>
+  </dialog>
 </Base>
 
 <script>
+  // Bilgi pencereleri: data-pop="<template id>" olan her öğe açılır pencere gösterir.
+  const info = document.getElementById('info') as HTMLDialogElement;
+  const infoBody = info.querySelector('.info-body')!;
+  document.addEventListener('click', (e) => {
+    const el = (e.target as HTMLElement).closest<HTMLElement>('[data-pop]');
+    if (!el) return;
+    const tpl = document.getElementById(el.dataset.pop!);
+    if (!tpl) return;
+    infoBody.innerHTML = tpl.innerHTML;
+    info.showModal();
+  });
+  info.addEventListener('click', (e) => {
+    if (e.target === info || (e.target as HTMLElement).closest('[data-close]')) info.close();
+  });
+
   // Pasaport kartı: seçim tarayıcıda hatırlanır ve ana sayfayla paylaşılır.
   const card = document.getElementById('visaCard')!;
   const data = JSON.parse(card.dataset.visa!) as Record<string, { status: string; maxDays: number | null; checked: string; url: string } | null>;
@@ -367,7 +408,6 @@ const description = fmt(t(lang, 'metaCity'), { city: name, n: g.days.length });
   const planN = document.getElementById('planN')!;
   const setPlan = (n: number) => {
     stay.querySelectorAll<HTMLElement>('[data-plan]').forEach((p) => p.classList.toggle('hidden', Number(p.dataset.plan) > n));
-    document.getElementById('longStay')!.classList.toggle('hidden', n < 5);
   };
   stay.addEventListener('click', (e) => {
     const b = (e.target as HTMLElement).closest<HTMLButtonElement>('button[data-n]');
@@ -376,7 +416,7 @@ const description = fmt(t(lang, 'metaCity'), { city: name, n: g.days.length });
     planN.textContent = b.textContent!.trim();
     setPlan(Number(b.dataset.n));
   });
-  setPlan(3);
+  setPlan(Number(stay.querySelector<HTMLElement>('button.on')!.dataset.n));
   stay.querySelectorAll<HTMLAnchorElement>('[data-goto]').forEach((a) =>
     a.addEventListener('click', () => {
       document.querySelector('.routemap')!.dispatchEvent(new CustomEvent('showday', { detail: Number(a.dataset.goto) }));

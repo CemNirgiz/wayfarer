@@ -52,7 +52,7 @@ DATA = {
   "bosphorus-ferry": P(L("Bosphorus ferry","Boğaz vapuru","Паром по Босфору"),
     L("City ferries cross between Europe and Asia: the cheapest way to see the Bosphorus.",
       "Şehir hatları vapurları Avrupa ile Asya arasında gidip gelir: Boğaz'ı görmenin en ucuz yolu.",
-      "Городские паромы ходят между Европой и Азией — самый дешёвый способ увидеть Босфор."),
+      "Городские паромы ходят между Европой и Азией: самый дешёвый способ увидеть Босфор."),
     41.0180, 28.9740, [CARD, L("Sit outside on deck","Dışarıda güvertede otur","Садитесь на открытой палубе")]),
   "kadikoy-market": P(L("Kadıköy market","Kadıköy Çarşısı","Рынок Кадыкёя"),
     L("Lively market streets on the Asian side: fish, olives, pickles and street food.",
@@ -94,7 +94,7 @@ DATA = {
  "budget": {"level": 2, "title": L("Mid-range","Orta seviye","Средний"),
    "note": L("A mid-range day, including a boutique hotel, meals and transport, is about $130.",
              "Butik otel, yemek ve ulaşım dahil orta seviye bir gün yaklaşık 130 $.",
-             "Средний день с бутик-отелем, едой и транспортом — около 130 $.")},
+             "Средний день с бутик-отелем, едой и транспортом: около 130 $.")},
  "costs": [
   {"k": L("Hotel, mid-range, per night","Otel, orta seviye, gecelik","Отель среднего уровня, ночь"), "v": "≈ $95–160"},
   {"k": L("Metro, tram or bus ride","Metro, tramvay veya otobüs","Поездка на метро, трамвае, автобусе"), "v": "46.20 TL"},
@@ -106,15 +106,15 @@ DATA = {
  "transport": {
   "airports": [
    {"icon":"IST","name":L("Istanbul Airport: Havaist bus","İstanbul Havalimanı: Havaist","Аэропорт Стамбул: автобус Havaist"),
-    "detail":L("To Taksim or Aksaray (then tram to Sultanahmet) · ≈ 1–1.5 h · 470 TL","Taksim veya Aksaray'a (sonra tramvayla Sultanahmet) · ≈ 1–1,5 sa · 470 TL","До Таксима или Аксарая (далее трамвай до Султанахмета) · ≈ 1–1,5 ч · 470 TL")},
+    "detail":L("To Taksim or Aksaray (then tram to Sultanahmet) · ≈ 1–1.5 h · 470 TL","Taksim veya Aksaray'a (sonra tramvayla Sultanahmet) · ≈ 1–1,5 sa · 470 TL","До Таксима или Аксарая (далее трамвай до Султанахмета) · ≈ 1–1,5 ч · 470 TL"),"more":L("Buses leave from outside arrivals, day and night. Pay on board by bank card or with Istanbulkart.","Otobüsler gelen yolcu çıkışının önünden gece gündüz kalkar. Araçta banka kartı veya İstanbulkart ile ödenir.","Автобусы отходят от зоны прилёта круглосуточно. Оплата в салоне банковской картой или Istanbulkart."),"links":[{"name":"Havaist","url":"https://www.havaist.com/"},{"name":"Istanbul Airport","url":"https://www.istairport.com/en"}]},
    {"icon":"M11","name":L("Istanbul Airport: M11 metro","İstanbul Havalimanı: M11 metro","Аэропорт Стамбул: метро M11"),
-    "detail":L("Cheapest; needs transfers to the centre · Istanbulkart fare","En ucuzu; merkeze aktarma gerekir · İstanbulkart ücreti","Дешевле всего; нужны пересадки · по Istanbulkart")},
+    "detail":L("Cheapest; needs transfers to the centre · Istanbulkart fare","En ucuzu; merkeze aktarma gerekir · İstanbulkart ücreti","Дешевле всего; нужны пересадки · по Istanbulkart"),"more":L("M11 runs from the airport to Gayrettepe, where you change to M2 for Taksim. Pay with Istanbulkart or a bank card.","M11 havalimanından Gayrettepe'ye gider; Taksim için orada M2'ye aktarma yapılır. İstanbulkart veya banka kartıyla ödenir.","M11 идёт от аэропорта до Гайреттепе, там пересадка на M2 до Таксима. Оплата Istanbulkart или банковской картой."),"links":[{"name":"Metro Istanbul","url":"https://www.metro.istanbul/en"}]},
    {"icon":"SAW","name":L("Sabiha Gökçen: M4 metro","Sabiha Gökçen: M4 metro","Сабиха Гёкчен: метро M4"),
-    "detail":L("To Kadıköy on the Asian side · ≈ 1 h · Istanbulkart fare","Anadolu yakasında Kadıköy'e · ≈ 1 sa · İstanbulkart ücreti","До Кадыкёя на азиатской стороне · ≈ 1 ч · по Istanbulkart")},
+    "detail":L("To Kadıköy on the Asian side · ≈ 1 h · Istanbulkart fare","Anadolu yakasında Kadıköy'e · ≈ 1 sa · İstanbulkart ücreti","До Кадыкёя на азиатской стороне · ≈ 1 ч · по Istanbulkart"),"more":L("M4 goes from the airport to Kadıköy. Havabus buses also run to Kadıköy and Taksim.","M4 havalimanından Kadıköy'e gider. Havabus otobüsleri de Kadıköy ve Taksim'e gider.","M4 идёт от аэропорта до Кадыкёя. Автобусы Havabus также ходят до Кадыкёя и Таксима."),"links":[{"name":"Havabus","url":"https://www.havabus.com/"},{"name":"Metro Istanbul","url":"https://www.metro.istanbul/en"},{"name":"Sabiha Gökçen","url":"https://www.sabihagokcen.aero/"}]},
    {"icon":"TAXI","name":L("Taxi","Taksi","Такси"),
-    "detail":L("Metered. Check the BiTaksi app for an estimate first.","Taksimetreli. Önce BiTaksi uygulamasından tahmini fiyata bak.","По счётчику. Сначала узнайте цену в приложении BiTaksi.")},
+    "detail":L("Metered. Check the BiTaksi app for an estimate first.","Taksimetreli. Önce BiTaksi uygulamasından tahmini fiyata bak.","По счётчику. Сначала узнайте цену в приложении BiTaksi."),"more":L("Call a taxi with BiTaksi or Uber to see an estimate before the ride and avoid detours.","BiTaksi veya Uber ile taksi çağırırsan yolculuktan önce tahmini fiyatı görürsün, yol uzatılmaz.","Вызывайте такси через BiTaksi или Uber: цена видна заранее, и водитель не повезёт в объезд."),"links":[{"name":"BiTaksi","url":"https://www.bitaksi.com/"},{"name":"Uber","url":"https://www.uber.com/"}]},
   ],
-  "card": {"name": "Istanbulkart",
+  "card": {"more":L("The official Istanbulkart app shows your balance and lets you top up online. One card can pay for several people.","Resmî İstanbulkart uygulamasında bakiyeni görür, internetten yükleme yaparsın. Tek kartla birden fazla kişi ödeyebilir.","В официальном приложении Istanbulkart виден баланс и можно пополнить карту онлайн. Одной картой можно платить за нескольких человек."),"links":[{"name":"Istanbulkart","url":"https://www.istanbulkart.istanbul/"},{"name":"Metro Istanbul","url":"https://www.metro.istanbul/en"}],"name": "Istanbulkart",
    "note": L("One card for metro, tram, bus, ferry and funicular.","Metro, tramvay, otobüs, vapur ve füniküler için tek kart.","Одна карта для метро, трамвая, автобуса, парома и фуникулёра."),
    "rows": [
     {"k": L("Where to buy","Nereden alınır","Где купить"), "v": L("Yellow Biletmatik machines","Sarı Biletmatik makineleri","Жёлтые автоматы Biletmatik")},
@@ -127,7 +127,7 @@ DATA = {
                "5 günden fazla mı? Bir gezi ekle: örneğin uçakla Kapadokya ya da feribotla Bursa.",
                "Больше 5 дней? Добавьте поездку: например, самолётом в Каппадокию или паромом в Бурсу."),
  "eat": [
-  {"id":"simit","name":L("Simit","Simit","Симит"),"note":L("Sesame bread ring, the classic street breakfast. ≈ 30 TL.","Susamlı halka; klasik sokak kahvaltısı. ≈ 30 TL.","Кунжутный бублик — классический уличный завтрак. ≈ 30 TL."),"spot":"Simit Sarayı"},
+  {"id":"simit","name":L("Simit","Simit","Симит"),"note":L("Sesame bread ring, the classic street breakfast. ≈ 30 TL.","Susamlı halka; klasik sokak kahvaltısı. ≈ 30 TL.","Кунжутный бублик: классический уличный завтрак. ≈ 30 TL."),"spot":"Simit Sarayı"},
   {"id":"turkish-breakfast","name":L("Turkish breakfast","Türk kahvaltısı","Турецкий завтрак"),"note":L("Many small plates to share: cheese, olives, eggs, honey.","Paylaşmalık küçük tabaklar: peynir, zeytin, yumurta, bal.","Много маленьких тарелок: сыр, оливки, яйца, мёд."),"spot":"Van Kahvaltı Evi"},
   {"id":"baklava","name":L("Baklava","Baklava","Баклава"),"note":L("Thin pastry with pistachios, best with tea.","Fıstıklı ince hamur tatlısı; çayla harika.","Тонкое тесто с фисташками, лучше всего с чаем."),"spot":"Karaköy Güllüoğlu"},
   {"id":"balik-ekmek","name":L("Fish sandwich","Balık ekmek","Рыбный сэндвич"),"note":L("Grilled fish in bread, sold from boats by the pier.","İskele yanındaki teknelerden satılan ızgara balık ekmek.","Жареная рыба в хлебе, продаётся с лодок у причала."),"spot":"Eminönü balık ekmek"},
@@ -178,7 +178,7 @@ DATA = {
    "tags":[L("Local","Yerel","Местное"),L("Food","Yemek","Еда"),L("Better value","Daha uygun","Выгоднее")],
    "note":L("Closest to Day 3. Ferries to the Old City.","3. güne en yakın. Eski Şehir'e vapur var.","Ближе всего к 3-му дню. Паромы в Старый город."),"link":booking("Kadikoy, Istanbul")},
  ],
- "areasNote": L("Typical mid-range nightly prices (2026). Pick the area first, then the hotel.","Tipik orta seviye gecelik fiyatlar (2026). Önce bölgeyi, sonra oteli seç.","Типичные цены среднего уровня за ночь (2026). Сначала район, потом отель."),
+ "areasNote": L("Pick the area first, then the hotel.","Önce bölgeyi, sonra oteli seç.","Сначала выберите район, потом отель."),
  "tours": [
   {"img":"bosphorus-ferry","tag":L("Most popular","En popüler","Самое популярное"),"name":L("Bosphorus cruise","Boğaz turu","Круиз по Босфору"),"chips":[L("Boat","Tekne","Лодка"),L("Views","Manzara","Виды")],"fits":L("Fits Day 2","2. güne uyar","Ко 2-му дню"),"duration":L("≈ 1.5–2 h","≈ 1,5–2 sa","≈ 1,5–2 ч"),"link":gyg("Bosphorus cruise Istanbul")},
   {"img":"hagia-sophia","tag":L("Old City","Eski Şehir","Старый город"),"name":L("Old City guided tour","Rehberli Eski Şehir turu","Экскурсия по Старому городу"),"chips":[L("Guide","Rehberli","С гидом"),L("Skip lines","Sırasız giriş","Без очереди")],"fits":L("Fits Day 1","1. güne uyar","К 1-му дню"),"duration":L("≈ 3–4 h","≈ 3–4 sa","≈ 3–4 ч"),"link":gyg("Hagia Sophia Blue Mosque guided tour")},
@@ -193,7 +193,7 @@ DATA = {
    {"k":L("Minimum age","Asgari yaş","Минимальный возраст"),"v":L("Usually 21+","Genelde 21+","Обычно 21+")},
    {"k":L("Economy car","Ekonomik araç","Эконом-класс"),"v":L("≈ $40–70 / day","≈ 40–70 $ / gün","≈ 40–70 $ / день")},
    {"k":L("Pick-up","Teslim alma","Получение"),"v":L("IST · SAW · city offices","IST · SAW · şehir ofisleri","IST · SAW · офисы в городе")},
-   {"k":L("Tolls and bridges","Otoyol ve köprü","Платные дороги и мосты"),"v":L("HGS tag — ask the company","HGS etiketi — firmaya sor","Метка HGS — уточните у прокатчика")},
+   {"k":L("Tolls and bridges","Otoyol ve köprü","Платные дороги и мосты"),"v":L("HGS tag: ask the company","HGS etiketi: firmaya sor","Метка HGS: уточните у прокатчика")},
   ],
   "link": "https://www.discovercars.com/turkey/istanbul"},
  "sources": [

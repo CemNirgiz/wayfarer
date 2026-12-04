@@ -534,7 +534,7 @@
     "note": {
       "en": "Hotels are the biggest cost: the median double room was €192 a night in July 2026.",
       "tr": "En büyük gider otel: Temmuz 2026'da ortalama çift kişilik oda gecelik 192 €.",
-      "ru": "Главная статья расходов — отель: медианная цена двухместного номера в июле 2026 — 192 €."
+      "ru": "Главная статья расходов: отель: медианная цена двухместного номера в июле 2026: 192 €."
     }
   },
   "costs": [
@@ -600,7 +600,22 @@
           "en": "To the centre · ≈ 35 min · €14",
           "tr": "Merkeze · ≈ 35 dk · 14 €",
           "ru": "До центра · ≈ 35 мин · 14 €"
-        }
+        },
+        "more": {
+          "en": "Trains every 10 to 15 minutes to Gare du Nord, Châtelet and Saint-Michel. Keep your bags close on board.",
+          "tr": "Trenler 10-15 dakikada bir Gare du Nord, Châtelet ve Saint-Michel'e gider. Trende çantana dikkat et.",
+          "ru": "Поезда каждые 10-15 минут до Gare du Nord, Châtelet и Saint-Michel. Следите за сумками в вагоне."
+        },
+        "links": [
+          {
+            "name": "RATP",
+            "url": "https://www.ratp.fr/en"
+          },
+          {
+            "name": "Paris Aéroport",
+            "url": "https://www.parisaeroport.fr/en"
+          }
+        ]
       },
       {
         "icon": "ORY",
@@ -613,7 +628,22 @@
           "en": "Direct to the centre · ≈ 30 min · €14",
           "tr": "Merkeze direkt · ≈ 30 dk · 14 €",
           "ru": "Прямо в центр · ≈ 30 мин · 14 €"
-        }
+        },
+        "more": {
+          "en": "Line 14 has reached Orly since 2024 and runs straight to Châtelet and Saint-Lazare.",
+          "tr": "14 numaralı hat 2024'ten beri Orly'ye gidiyor; Châtelet ve Saint-Lazare'a direkt ulaşır.",
+          "ru": "С 2024 года линия 14 доходит до Орли и идёт прямо до Châtelet и Saint-Lazare."
+        },
+        "links": [
+          {
+            "name": "RATP",
+            "url": "https://www.ratp.fr/en"
+          },
+          {
+            "name": "Paris Aéroport",
+            "url": "https://www.parisaeroport.fr/en"
+          }
+        ]
       },
       {
         "icon": "TAXI",
@@ -626,7 +656,22 @@
           "en": "€56 Right Bank · €65 Left Bank",
           "tr": "Sağ yaka 56 € · Sol yaka 65 €",
           "ru": "Правый берег 56 € · Левый 65 €"
-        }
+        },
+        "more": {
+          "en": "Take only official taxis from the marked rank. The fixed fare includes luggage. You can also book with the G7 app.",
+          "tr": "Sadece işaretli duraktaki resmî taksilere bin. Sabit ücrete bagaj dahil. G7 uygulamasıyla da çağırabilirsin.",
+          "ru": "Садитесь только в официальное такси на стоянке. Фиксированная цена включает багаж. Можно заказать через приложение G7."
+        },
+        "links": [
+          {
+            "name": "G7",
+            "url": "https://www.g7.fr/en"
+          },
+          {
+            "name": "Paris Aéroport",
+            "url": "https://www.parisaeroport.fr/en"
+          }
+        ]
       },
       {
         "icon": "TAXI",
@@ -639,10 +684,40 @@
           "en": "€45 Right Bank · €36 Left Bank",
           "tr": "Sağ yaka 45 € · Sol yaka 36 €",
           "ru": "Правый берег 45 € · Левый 36 €"
-        }
+        },
+        "more": {
+          "en": "Take only official taxis from the marked rank. The fixed fare includes luggage. You can also book with the G7 app.",
+          "tr": "Sadece işaretli duraktaki resmî taksilere bin. Sabit ücrete bagaj dahil. G7 uygulamasıyla da çağırabilirsin.",
+          "ru": "Садитесь только в официальное такси на стоянке. Фиксированная цена включает багаж. Можно заказать через приложение G7."
+        },
+        "links": [
+          {
+            "name": "G7",
+            "url": "https://www.g7.fr/en"
+          },
+          {
+            "name": "Paris Aéroport",
+            "url": "https://www.parisaeroport.fr/en"
+          }
+        ]
       }
     ],
     "card": {
+      "more": {
+        "en": "You can also buy and use tickets on your phone with the official Île-de-France Mobilités app.",
+        "tr": "Biletleri resmî Île-de-France Mobilités uygulamasıyla telefondan da alıp kullanabilirsin.",
+        "ru": "Билеты можно купить и использовать в телефоне через официальное приложение Île-de-France Mobilités."
+      },
+      "links": [
+        {
+          "name": "Île-de-France Mobilités",
+          "url": "https://www.iledefrance-mobilites.fr/en"
+        },
+        {
+          "name": "RATP",
+          "url": "https://www.ratp.fr/en"
+        }
+      ],
       "name": "Navigo Easy",
       "note": {
         "en": "Paper tickets are gone. Load rides on this card or use the official app.",
@@ -719,7 +794,7 @@
       "note": {
         "en": "Ham and butter baguette: the cheapest good lunch.",
         "tr": "Jambonlu ve tereyağlı baget: en ucuz iyi öğle yemeği.",
-        "ru": "Багет с ветчиной и маслом — самый дешёвый вкусный обед."
+        "ru": "Багет с ветчиной и маслом: самый дешёвый вкусный обед."
       },
       "spot": "boulangerie"
     },
@@ -834,7 +909,7 @@
     "note": {
       "en": "Pickpockets are the main risk, especially in the metro and at big sights.",
       "tr": "Asıl risk yankesiciler; özellikle metroda ve büyük turistik yerlerde.",
-      "ru": "Главный риск — карманники, особенно в метро и у достопримечательностей."
+      "ru": "Главный риск: карманники, особенно в метро и у достопримечательностей."
     },
     "traps": [
       {
@@ -1251,9 +1326,9 @@
     }
   ],
   "areasNote": {
-    "en": "€ = price level. The city median was €192 a night in July 2026.",
-    "tr": "€ = fiyat seviyesi. Şehir ortalaması Temmuz 2026'da gecelik 192 € idi.",
-    "ru": "€ — уровень цен. Медиана по городу в июле 2026 — 192 € за ночь."
+    "en": "Pick the area first, then the hotel.",
+    "tr": "Önce bölgeyi, sonra oteli seç.",
+    "ru": "Сначала выберите район, потом отель."
   },
   "tours": [
     {
@@ -1423,7 +1498,7 @@
         "v": {
           "en": "EU licence OK; IDP recommended for others",
           "tr": "AB ehliyeti geçerli; diğerlerine uluslararası ehliyet önerilir",
-          "ru": "Права ЕС подходят; остальным — международные"
+          "ru": "Права ЕС подходят; остальным: международные"
         }
       },
       {

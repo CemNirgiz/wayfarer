@@ -227,7 +227,7 @@
       "info": {
         "en": "City ferries cross between Europe and Asia: the cheapest way to see the Bosphorus.",
         "tr": "Şehir hatları vapurları Avrupa ile Asya arasında gidip gelir: Boğaz'ı görmenin en ucuz yolu.",
-        "ru": "Городские паромы ходят между Европой и Азией — самый дешёвый способ увидеть Босфор."
+        "ru": "Городские паромы ходят между Европой и Азией: самый дешёвый способ увидеть Босфор."
       },
       "lat": 41.018,
       "lng": 28.974,
@@ -514,7 +514,7 @@
     "note": {
       "en": "A mid-range day, including a boutique hotel, meals and transport, is about $130.",
       "tr": "Butik otel, yemek ve ulaşım dahil orta seviye bir gün yaklaşık 130 $.",
-      "ru": "Средний день с бутик-отелем, едой и транспортом — около 130 $."
+      "ru": "Средний день с бутик-отелем, едой и транспортом: около 130 $."
     }
   },
   "costs": [
@@ -580,7 +580,22 @@
           "en": "To Taksim or Aksaray (then tram to Sultanahmet) · ≈ 1–1.5 h · 470 TL",
           "tr": "Taksim veya Aksaray'a (sonra tramvayla Sultanahmet) · ≈ 1–1,5 sa · 470 TL",
           "ru": "До Таксима или Аксарая (далее трамвай до Султанахмета) · ≈ 1–1,5 ч · 470 TL"
-        }
+        },
+        "more": {
+          "en": "Buses leave from outside arrivals, day and night. Pay on board by bank card or with Istanbulkart.",
+          "tr": "Otobüsler gelen yolcu çıkışının önünden gece gündüz kalkar. Araçta banka kartı veya İstanbulkart ile ödenir.",
+          "ru": "Автобусы отходят от зоны прилёта круглосуточно. Оплата в салоне банковской картой или Istanbulkart."
+        },
+        "links": [
+          {
+            "name": "Havaist",
+            "url": "https://www.havaist.com/"
+          },
+          {
+            "name": "Istanbul Airport",
+            "url": "https://www.istairport.com/en"
+          }
+        ]
       },
       {
         "icon": "M11",
@@ -593,7 +608,18 @@
           "en": "Cheapest; needs transfers to the centre · Istanbulkart fare",
           "tr": "En ucuzu; merkeze aktarma gerekir · İstanbulkart ücreti",
           "ru": "Дешевле всего; нужны пересадки · по Istanbulkart"
-        }
+        },
+        "more": {
+          "en": "M11 runs from the airport to Gayrettepe, where you change to M2 for Taksim. Pay with Istanbulkart or a bank card.",
+          "tr": "M11 havalimanından Gayrettepe'ye gider; Taksim için orada M2'ye aktarma yapılır. İstanbulkart veya banka kartıyla ödenir.",
+          "ru": "M11 идёт от аэропорта до Гайреттепе, там пересадка на M2 до Таксима. Оплата Istanbulkart или банковской картой."
+        },
+        "links": [
+          {
+            "name": "Metro Istanbul",
+            "url": "https://www.metro.istanbul/en"
+          }
+        ]
       },
       {
         "icon": "SAW",
@@ -606,7 +632,26 @@
           "en": "To Kadıköy on the Asian side · ≈ 1 h · Istanbulkart fare",
           "tr": "Anadolu yakasında Kadıköy'e · ≈ 1 sa · İstanbulkart ücreti",
           "ru": "До Кадыкёя на азиатской стороне · ≈ 1 ч · по Istanbulkart"
-        }
+        },
+        "more": {
+          "en": "M4 goes from the airport to Kadıköy. Havabus buses also run to Kadıköy and Taksim.",
+          "tr": "M4 havalimanından Kadıköy'e gider. Havabus otobüsleri de Kadıköy ve Taksim'e gider.",
+          "ru": "M4 идёт от аэропорта до Кадыкёя. Автобусы Havabus также ходят до Кадыкёя и Таксима."
+        },
+        "links": [
+          {
+            "name": "Havabus",
+            "url": "https://www.havabus.com/"
+          },
+          {
+            "name": "Metro Istanbul",
+            "url": "https://www.metro.istanbul/en"
+          },
+          {
+            "name": "Sabiha Gökçen",
+            "url": "https://www.sabihagokcen.aero/"
+          }
+        ]
       },
       {
         "icon": "TAXI",
@@ -619,10 +664,40 @@
           "en": "Metered. Check the BiTaksi app for an estimate first.",
           "tr": "Taksimetreli. Önce BiTaksi uygulamasından tahmini fiyata bak.",
           "ru": "По счётчику. Сначала узнайте цену в приложении BiTaksi."
-        }
+        },
+        "more": {
+          "en": "Call a taxi with BiTaksi or Uber to see an estimate before the ride and avoid detours.",
+          "tr": "BiTaksi veya Uber ile taksi çağırırsan yolculuktan önce tahmini fiyatı görürsün, yol uzatılmaz.",
+          "ru": "Вызывайте такси через BiTaksi или Uber: цена видна заранее, и водитель не повезёт в объезд."
+        },
+        "links": [
+          {
+            "name": "BiTaksi",
+            "url": "https://www.bitaksi.com/"
+          },
+          {
+            "name": "Uber",
+            "url": "https://www.uber.com/"
+          }
+        ]
       }
     ],
     "card": {
+      "more": {
+        "en": "The official Istanbulkart app shows your balance and lets you top up online. One card can pay for several people.",
+        "tr": "Resmî İstanbulkart uygulamasında bakiyeni görür, internetten yükleme yaparsın. Tek kartla birden fazla kişi ödeyebilir.",
+        "ru": "В официальном приложении Istanbulkart виден баланс и можно пополнить карту онлайн. Одной картой можно платить за нескольких человек."
+      },
+      "links": [
+        {
+          "name": "Istanbulkart",
+          "url": "https://www.istanbulkart.istanbul/"
+        },
+        {
+          "name": "Metro Istanbul",
+          "url": "https://www.metro.istanbul/en"
+        }
+      ],
       "name": "Istanbulkart",
       "note": {
         "en": "One card for metro, tram, bus, ferry and funicular.",
@@ -693,7 +768,7 @@
       "note": {
         "en": "Sesame bread ring, the classic street breakfast. ≈ 30 TL.",
         "tr": "Susamlı halka; klasik sokak kahvaltısı. ≈ 30 TL.",
-        "ru": "Кунжутный бублик — классический уличный завтрак. ≈ 30 TL."
+        "ru": "Кунжутный бублик: классический уличный завтрак. ≈ 30 TL."
       },
       "spot": "Simit Sarayı"
     },
@@ -1238,9 +1313,9 @@
     }
   ],
   "areasNote": {
-    "en": "Typical mid-range nightly prices (2026). Pick the area first, then the hotel.",
-    "tr": "Tipik orta seviye gecelik fiyatlar (2026). Önce bölgeyi, sonra oteli seç.",
-    "ru": "Типичные цены среднего уровня за ночь (2026). Сначала район, потом отель."
+    "en": "Pick the area first, then the hotel.",
+    "tr": "Önce bölgeyi, sonra oteli seç.",
+    "ru": "Сначала выберите район, потом отель."
   },
   "tours": [
     {
@@ -1468,9 +1543,9 @@
           "ru": "Платные дороги и мосты"
         },
         "v": {
-          "en": "HGS tag — ask the company",
-          "tr": "HGS etiketi — firmaya sor",
-          "ru": "Метка HGS — уточните у прокатчика"
+          "en": "HGS tag: ask the company",
+          "tr": "HGS etiketi: firmaya sor",
+          "ru": "Метка HGS: уточните у прокатчика"
         }
       }
     ],
