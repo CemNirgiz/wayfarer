@@ -1,0 +1,27 @@
+{
+  "_readme": "Vize verisi: pasaport ülkesi -> gidilen ülke kodu. Resmî kaynaktan doldur. status: 'visa-free' | 'e-visa' | 'visa'. maxDays: sayı. checked: son kontrol tarihi (YYYY-AA-GG). url: resmî kaynak. status boş olan kayıtlar sitede 'Henüz kontrol edilmedi' olarak görünür.",
+  "RU": {
+    "TR": {
+      "status": "",
+      "maxDays": null,
+      "checked": "",
+      "url": ""
+    }
+  },
+  "GB": {
+    "TR": {
+      "status": "",
+      "maxDays": null,
+      "checked": "",
+      "url": ""
+    }
+  },
+  "TR": {
+    "TR": {
+      "status": "",
+      "maxDays": null,
+      "checked": "",
+      "url": ""
+    }
+  }
+}

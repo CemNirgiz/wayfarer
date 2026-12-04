@@ -1,0 +1,23 @@
+---
+import site from '../data/site.json';
+import { t, type Lang } from '../i18n/ui';
+const { lang } = Astro.props as { lang: Lang };
+---
+
+<section class="follow">
+  <div>
+    <h2>{t(lang, 'followTitle')}</h2>
+    <p>{t(lang, 'followSub')}</p>
+  </div>
+  <div class="row">
+    {
+      site.social.map((s) =>
+        s.url ? (
+          <a class="chip" href={s.url} target="_blank" rel="noopener">{s.name}</a>
+        ) : (
+          <span class="chip" title={t(lang, 'soon')}>{s.name}</span>
+        ),
+      )
+    }
+  </div>
+</section>

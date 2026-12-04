@@ -1,0 +1,46 @@
+---
+import Base from '../../../layouts/Base.astro';
+import RouteMap from '../../../components/RouteMap.astro';
+import cities from '../../../data/cities.json';
+import { guides, localPlaces, localDays, gmapsRoute } from '../../../lib/guide';
+import { languages, t, loc, url, type Lang } from '../../../i18n/ui';
+
+export function getStaticPaths() {
+  return languages.flatMap((lang) =>
+    cities
+      .filter((c) => c.live)
+      .flatMap((c) => guides[c.slug].days.map((_, i) => ({ params: { lang, city: c.slug, n: String(i + 1) } }))),
+  );
+}
+
+const lang = Astro.params.lang as Lang;
+const slug = Astro.params.city as string;
+const i = Number(Astro.params.n) - 1;
+const city = cities.find((c) => c.slug === slug)!;
+const g = guides[slug];
+const name = loc(city.name, lang);
+const days = localDays(g, lang);
+const day = days[i];
+const title = `${t(lang, 'day')} ${i + 1} · ${day.title}`;
+const total = g.days.length;
+---
+
+<Base lang={lang} title={`${title} · ${name} · Wayfarer`} path={`${slug}/day-${i + 1}/`}>
+  <nav class="crumbs muted" aria-label="Breadcrumb">
+    <a href={url(`${lang}/`)}>Wayfarer</a><span>›</span>
+    <a href={url(`${lang}/${slug}/`)}>{name}</a><span>›</span>
+    <span class="here">{title}</span>
+  </nav>
+
+  <section class="stack">
+    <span class="label">{loc(g.days[i].duration, lang)}</span>
+    <h1>{title}</h1>
+    <RouteMap lang={lang} places={localPlaces(g, lang)} days={[day]} tabs={false} gmaps={[gmapsRoute(g, i)]} />
+  </section>
+
+  <nav class="row" aria-label={t(lang, 'allRoutes')}>
+    {i > 0 && <a class="chip" href={url(`${lang}/${slug}/day-${i}/`)}>← {t(lang, 'day')} {i}</a>}
+    {i < total - 1 && <a class="chip" href={url(`${lang}/${slug}/day-${i + 2}/`)}>{t(lang, 'day')} {i + 2} →</a>}
+    <a class="chip on" href={url(`${lang}/${slug}/`)}>{t(lang, 'moreInGuide')}</a>
+  </nav>
+</Base>

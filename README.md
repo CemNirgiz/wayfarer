@@ -37,31 +37,35 @@ npm run build
 ## Klasörler
 
 ```
-src/data/cities.json      Ana sayfadaki şehir kartları ve filtre verisi
-src/data/istanbul.json    İstanbul: duraklar, günler, yemek, alışveriş, bölgeler
-src/data/visa.template.json  Vize verisi şablonu (henüz kullanılmıyor)
+src/data/cities.json      Ana sayfadaki şehir kartları (countryCode vize için kullanılır)
+src/data/istanbul.json    İstanbul: duraklar, günler, maliyet, ulaşım, güvenlik, etkinlikler,
+                          kalacak yerler, turlar, araç kiralama
+src/data/visa.json        Vize verisi (pasaport -> ülke). Boşsa "Henüz kontrol edilmedi" görünür
+src/data/site.json        Sosyal medya linkleri
+src/lib/guide.ts          Rehber listesi ve yardımcılar (yeni şehir buraya eklenir)
 src/i18n/ui.ts            Arayüz metinleri (en, tr, ru)
-src/pages/[lang]/         Ana sayfa ve şehir sayfası şablonu
-src/layouts/Base.astro    Ortak üst ve alt kısım, dil değiştirici
-src/styles/global.css     Renkler ve ortak stiller
+src/components/           Harita/rota, sosyal medya bandı, şehir çizimi
+src/pages/[lang]/         Ana sayfa, şehir sayfası ve gün sayfaları (/tr/istanbul/day-1/)
 ```
-
-## Notlar
-
-- Sayfa içi linkleri her zaman `url()` yardımcısıyla yaz (`src/i18n/ui.ts`), yoksa alt klasörde kırılır.
-- Harita kütüphanesi (Leaflet) npm paketi olarak projeye dahil; dış CDN'e bağımlı değil.
-- `npm run dev` sırasında altta görünen koyu bar Astro geliştirme araç çubuğudur, yayında görünmez.
 
 ## Yeni şehir eklemek
 
 1. `src/data/<sehir>.json` oluştur (istanbul.json ile aynı yapı).
-2. `cities.json` içinde şehri `"live": true` yap.
-3. `src/pages/[lang]/[city].astro` içindeki `guides` listesine ekle.
+2. `src/lib/guide.ts` içindeki `guides` listesine ekle.
+3. `cities.json` içinde şehri `"live": true` yap.
+
+## Affiliate linkleri
+
+`istanbul.json` içinde `areas[].link`, `tours[].link` ve `car.link` alanları boş.
+Link eklendiğinde kart tıklanabilir olur ve link `rel="sponsored"` ile işaretlenir.
+Link yoksa "Rezervasyon linkleri yakında" yazar.
 
 ## Henüz yapılmayanlar
 
-- Pasaport seçimi filtreyi etkilemiyor (vize verisi yok).
-- Fiyatlar `[PRICE]` yer tutucu. Gerçek, tarihli veri ekle.
-- Tur, araç kiralama, vize ve güvenlik bölümleri tasarımda var, kodda henüz yok.
+- `[PRICE]`, `[TIME]`, `[WHERE]` gibi yer tutucular: gerçek ve tarihli verilerle doldur.
+- Vize verisi boş: resmî kaynaklardan doldur ve kontrol tarihini yaz.
+- Güvenlik, etkinlik ve "bilmekte fayda var" bilgilerini yayından önce doğrula.
 - Rusça ve Türkçe metinleri ana dili konuşan biri kontrol etmeli.
 - Koordinatlar yaklaşıktır, yayından önce haritada kontrol et.
+- Tasarımdaki KidZania kartı eklenmedi (açık olup olmadığı doğrulanamadı).
+- Durak penceresindeki fotoğraf alanı eklenmedi (gerçek fotoğraf yok).

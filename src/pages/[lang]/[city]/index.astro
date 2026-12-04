@@ -1,0 +1,432 @@
+---
+import Base from '../../../layouts/Base.astro';
+import RouteMap from '../../../components/RouteMap.astro';
+import Skyline from '../../../components/Skyline.astro';
+import cities from '../../../data/cities.json';
+import { guides, localPlaces, localDays, gmapsRoute, passports, visa } from '../../../lib/guide';
+import { languages, t, loc, fmt, daysLabel, url, type Lang } from '../../../i18n/ui';
+
+export function getStaticPaths() {
+  const live = cities.filter((c) => c.live);
+  return languages.flatMap((lang) => live.map((c) => ({ params: { lang, city: c.slug } })));
+}
+
+const lang = Astro.params.lang as Lang;
+const slug = Astro.params.city as string;
+const city = cities.find((c) => c.slug === slug)!;
+const g = guides[slug];
+const name = loc(city.name, lang);
+
+const places = localPlaces(g, lang);
+const days = localDays(g, lang);
+const gmaps = g.days.map((_, i) => gmapsRoute(g, i));
+const stopCount = g.days.reduce((n, d) => n + d.stops.length, 0);
+const gsearch = (q: string) => `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(q)}`;
+
+// "Kaç gün kalıyorsun?" seçenekleri: n gün için ilk n rota
+const stayOptions = [1, 2, 3, 4, 5];
+
+// Vize kartı için: pasaport -> bu ülke
+const visaFor = Object.fromEntries(
+  Object.entries(visa)
+    .filter(([k]) => !k.startsWith('_'))
+    .map(([pp, dest]) => [pp, (dest as Record<string, unknown>)[city.countryCode] ?? null]),
+);
+const visaText = {
+  unknown: t(lang, 'visaUnknown'),
+  unknownNote: t(lang, 'visaUnknownNote'),
+  'visa-free': t(lang, 'visa-free'),
+  'e-visa': t(lang, 'e-visa'),
+  visa: t(lang, 'visa'),
+  stayUpTo: t(lang, 'stayUpTo'),
+  lastChecked: t(lang, 'lastChecked'),
+};
+const monthName = (m: number) => new Intl.DateTimeFormat(lang, { month: 'short' }).format(new Date(2026, m - 1, 1));
+---
+
+<Base lang={lang} title={`${name} · Wayfarer`} path={`${slug}/`}>
+  <a class="muted" href={url(`${lang}/`)}>← {t(lang, 'back')}</a>
+
+  <!-- Giriş: şehir adı, pasaport kartı, çizim -->
+  <section class="hero">
+    <div class="stack">
+      <span class="label">{t(lang, 'cityGuide')} · {loc(city.country, lang)}</span>
+      <h1>{name}</h1>
+      <div class="card dark" id="visaCard" data-visa={JSON.stringify(visaFor)} data-text={JSON.stringify(visaText)}>
+        <label class="label light" for="ppSelect">{t(lang, 'yourPassport')}</label>
+        <select id="ppSelect" class="on-dark">
+          <option value="">{t(lang, 'noPassport')}</option>
+          {passports(lang).map((p) => <option value={p.code}>{p.name}</option>)}
+        </select>
+        <span class="badge" id="visaStatus">{t(lang, 'visaUnknown')}</span>
+        <p class="soft" id="visaNote">{t(lang, 'visaUnknownNote')}</p>
+        <a class="chip ghost hidden" id="visaLink" target="_blank" rel="noopener">{t(lang, 'officialSource')}</a>
+      </div>
+    </div>
+    <Skyline label={name} />
+  </section>
+
+  <section class="stats">
+    {
+      g.stats.map((s) => (
+        <div class="stat">
+          <b>{s.value === 'stops' ? fmt(t(lang, 'stopsN'), { n: stopCount }) : loc(s.value, lang)}</b>
+          <span class="muted">{loc(s.label, lang)}</span>
+        </div>
+      ))
+    }
+  </section>
+
+  <!-- Maliyetler -->
+  <section class="stack">
+    <h2>{t(lang, 'costs')}</h2>
+    <div class="grid">
+      <div class="card dark">
+        <span class="label light">{t(lang, 'budget')}</span>
+        <div class="big">{t(lang, 'midrange')}</div>
+        <div class="dots">{[0, 1, 2, 3].map((i) => <span class:list={{ f: i < city.budget }} />)}</div>
+        <p class="soft">{loc(g.budgetNote, lang)}</p>
+      </div>
+      <div class="card pad">
+        <div class="label">{t(lang, 'everyday')}</div>
+        {g.costs.map((k) => <div class="fact"><span class="muted">{t(lang, k)}</span><b>[PRICE]</b></div>)}
+      </div>
+    </div>
+    <p class="muted small">{t(lang, 'priceNote')}</p>
+  </section>
+
+  <!-- Ulaşım -->
+  <section class="stack">
+    <h2>{t(lang, 'gettingAround')}</h2>
+    <div class="grid">
+      <div class="card pad">
+        <div class="label">{t(lang, 'fromAirport')}</div>
+        {
+          g.transport.airports.map((a) => (
+            <div class="line">
+              <span class="ico">{a.icon}</span>
+              <div><b>{loc(a.name, lang)}</b><div class="muted small">{loc(a.detail, lang)}</div></div>
+            </div>
+          ))
+        }
+      </div>
+      <div class="card pad">
+        <div class="label">{t(lang, 'transportCard')}</div>
+        <div class="big navy-text">{g.transport.card.name}</div>
+        <p>{loc(g.transport.card.note, lang)}</p>
+        {g.transport.card.rows.map((r) => <div class="fact"><span class="muted">{loc(r.k, lang)}</span><b>{r.v}</b></div>)}
+      </div>
+    </div>
+  </section>
+
+  <!-- Kaç gün kalıyorsun? -->
+  <section class="stack">
+    <h2>{t(lang, 'howLong')}</h2>
+    <div class="card pad stack" id="stay">
+      <div class="row" role="group" aria-label={t(lang, 'howLong')}>
+        {
+          stayOptions.map((n) => (
+            <button type="button" class:list={['chip', { on: n === 3 }]} data-n={n}>
+              {n === 5 ? `5+ ${daysLabel(lang, 5).split(' ')[1]}` : daysLabel(lang, n)}
+            </button>
+          ))
+        }
+      </div>
+      <div class="stack tight">
+        <span class="label">{t(lang, 'yourPlan')} · <span id="planN">{daysLabel(lang, 3)}</span></span>
+        <div class="row">
+          {
+            days.map((d, i) => (
+              <a class="pill" href="#route" data-plan={i + 1} data-goto={i}>
+                {t(lang, 'day')} {i + 1} · {d.title}
+              </a>
+            ))
+          }
+        </div>
+      </div>
+      <div class="dashed hidden" id="longStay">{t(lang, 'longStay')}</div>
+    </div>
+  </section>
+
+  <!-- Rota -->
+  <section class="stack" id="route">
+    <h2>{t(lang, 'route')}</h2>
+    <RouteMap lang={lang} places={places} days={days} gmaps={gmaps} />
+  </section>
+
+  <section class="stack">
+    <h2>{t(lang, 'allRoutes')}</h2>
+    <div class="grid cols-260">
+      {
+        g.days.map((d, i) => (
+          <a class="card routecard" href={url(`${lang}/${slug}/day-${i + 1}/`)}>
+            <div class="banner" style={`background:${d.color}`}>
+              <span class="label light">{t(lang, 'day')} {i + 1}</span>
+              <strong>{loc(d.title, lang)}</strong>
+            </div>
+            <div class="body">
+              {d.stops.map((s) => <span>{places[s.id].name}</span>)}
+              <span class="muted">{loc(d.duration, lang)}</span>
+            </div>
+          </a>
+        ))
+      }
+    </div>
+  </section>
+
+  <!-- Ne yenir, ne alınır -->
+  <section class="stack">
+    <h2>{t(lang, 'eatBuy')}</h2>
+    <div class="grid">
+      <div class="card pad">
+        <div class="label">{t(lang, 'eat')}</div>
+        {
+          g.eat.map((e) => (
+            <div class="line">
+              <span class="ico">{e.icon}</span>
+              <div>
+                <b>{loc(e.name, lang)}</b>
+                <div class="muted small">{loc(e.note, lang)}</div>
+                <a class="link" href={gsearch(`${e.spot} ${name}`)} target="_blank" rel="noopener">{t(lang, 'famous')}: {e.spot} ↗</a>
+              </div>
+            </div>
+          ))
+        }
+      </div>
+      <div class="card pad">
+        <div class="label">{t(lang, 'buy')}</div>
+        {
+          g.buy.map((e) => (
+            <div class="line">
+              <span class="ico">{e.icon}</span>
+              <div><b>{loc(e.name, lang)}</b><div class="muted small">{loc(e.note, lang)}</div></div>
+            </div>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <!-- Güvenlik -->
+  <section class="stack">
+    <h2>{t(lang, 'safety')}</h2>
+    <div class="grid">
+      <div class="card dark">
+        <span class="label light">{t(lang, 'safetyLevel')}</span>
+        <div class="big">{loc(g.safety.title, lang)}</div>
+        <div class="dots">{[0, 1, 2, 3].map((i) => <span class:list={{ f: i < g.safety.level }} />)}</div>
+        <p class="soft">{loc(g.safety.note, lang)}</p>
+      </div>
+      <div class="card pad">
+        <div class="label">{t(lang, 'traps')}</div>
+        {
+          g.safety.traps.map((x) => (
+            <div class="line">
+              <span class="ico">{x.icon}</span>
+              <div class="grow"><b>{loc(x.name, lang)}</b><div class="muted small">{loc(x.note, lang)}</div></div>
+              <span class="warn">{t(lang, x.tag)}</span>
+            </div>
+          ))
+        }
+      </div>
+    </div>
+    <p class="muted small">{t(lang, 'verifyNote')}</p>
+  </section>
+
+  <!-- Bilmekte fayda var -->
+  <section class="stack">
+    <h2>{t(lang, 'goodToKnow')}</h2>
+    <div class="grid cols-200">
+      {
+        g.facts.map((f) => (
+          <div class="card pad fact-card">
+            <span class="label">{loc(f.label, lang)}</span>
+            <b class="big navy-text">{f.value}</b>
+            <span class="muted small">{loc(f.note, lang)}</span>
+          </div>
+        ))
+      }
+    </div>
+  </section>
+
+  <!-- Etkinlikler -->
+  <section class="stack" id="events">
+    <h2>{t(lang, 'whatsOn')}</h2>
+    <div class="row center">
+      <span class="muted"><b>{t(lang, 'yourDates')}</b></span>
+      <input type="date" id="evFrom" aria-label={t(lang, 'yourDates')} />
+      <span class="muted">→</span>
+      <input type="date" id="evTo" aria-label={t(lang, 'yourDates')} />
+    </div>
+    <div class="grid">
+      {
+        g.events.map((e) => (
+          <div class="card pad event" data-month={e.month}>
+            <div class="date">
+              <b>{(e as { day?: number }).day ?? monthName(e.month)}</b>
+              <span>{(e as { day?: number }).day ? monthName(e.month) : ''}</span>
+            </div>
+            <div class="stack tight">
+              <b>{loc(e.name, lang)}</b>
+              <span class="muted small">{loc(e.note, lang)}</span>
+              <span class="pill" style="align-self:flex-start">{loc(e.tag, lang)}</span>
+            </div>
+          </div>
+        ))
+      }
+    </div>
+    <p class="muted hidden" id="noEvents">{t(lang, 'noEvents')}</p>
+    <p class="muted small">{t(lang, 'eventsNote')}</p>
+  </section>
+
+  <!-- Nerede kalınır -->
+  <section class="stack">
+    <h2>{t(lang, 'stay')}</h2>
+    <div class="grid cols-260">
+      {
+        g.areas.map((a) => {
+          const Tag = a.link ? 'a' : 'div';
+          return (
+            <Tag class="card routecard" href={a.link || undefined} target={a.link ? '_blank' : undefined} rel={a.link ? 'sponsored noopener' : undefined}>
+              <div class="banner" style={`background:${a.color}`}>
+                <strong>{loc(a.name, lang)}</strong>
+                <span>{loc(a.sub, lang)}</span>
+              </div>
+              <div class="body">
+                <div class="row">{a.tags.map((x) => <span class="pill">{loc(x, lang)}</span>)}</div>
+                <span class="muted">{loc(a.note, lang)}</span>
+                <b>{fmt(t(lang, 'hotelsFrom'), { p: '[PRICE]' })}</b>
+              </div>
+            </Tag>
+          );
+        })
+      }
+    </div>
+    <p class="muted small">{t(lang, 'pickArea')}</p>
+  </section>
+
+  <!-- Turlar -->
+  <section class="stack">
+    <h2>{t(lang, 'tours')}</h2>
+    <div class="grid cols-260">
+      {
+        g.tours.map((x) => (
+          <div class="card routecard">
+            <div class="banner" style={`background:${x.color}`}>
+              <span class="label light">{loc(x.tag, lang)}</span>
+              <strong>{loc(x.name, lang)}</strong>
+            </div>
+            <div class="body">
+              <div class="row">{x.chips.map((c) => <span class="pill">{loc(c, lang)}</span>)}</div>
+              <span class="muted">{loc(x.fits, lang)}</span>
+              <b class="push">{t(lang, 'fromPrice')}</b>
+              {x.link ? (
+                <a class="link" href={x.link} target="_blank" rel="sponsored noopener">{t(lang, 'seeTours')}</a>
+              ) : (
+                <span class="muted small">{t(lang, 'linkSoon')}</span>
+              )}
+            </div>
+          </div>
+        ))
+      }
+    </div>
+    <p class="muted small">{t(lang, 'toursNote')}</p>
+  </section>
+
+  <!-- Araç kiralama -->
+  <section class="stack">
+    <h2>{t(lang, 'rentCar')}</h2>
+    <div class="grid">
+      <div class="card dark">
+        <span class="label light">{t(lang, 'needCar')}</span>
+        <div class="big">{loc(g.car.title, lang)}</div>
+        <div class="dots">{[0, 1, 2, 3].map((i) => <span class:list={{ f: i < g.car.need }} />)}</div>
+        <p class="soft">{loc(g.car.note, lang)}</p>
+      </div>
+      <div class="card pad">
+        <div class="label">{t(lang, 'goodToKnow')}</div>
+        {g.car.rows.map((r) => <div class="fact"><span class="muted">{loc(r.k, lang)}</span><b>{loc(r.v, lang)}</b></div>)}
+        {
+          g.car.link ? (
+            <a class="btn" style="margin-top:16px" href={g.car.link} target="_blank" rel="sponsored noopener">{t(lang, 'compareCars')}</a>
+          ) : (
+            <p class="muted small" style="margin:16px 0 0">{t(lang, 'linkSoon')}</p>
+          )
+        }
+      </div>
+    </div>
+    <p class="muted small">{t(lang, 'carNote')}</p>
+  </section>
+</Base>
+
+<script>
+  // Pasaport kartı: seçim tarayıcıda hatırlanır ve ana sayfayla paylaşılır.
+  const card = document.getElementById('visaCard')!;
+  const data = JSON.parse(card.dataset.visa!) as Record<string, { status: string; maxDays: number | null; checked: string; url: string } | null>;
+  const tx = JSON.parse(card.dataset.text!) as Record<string, string>;
+  const sel = document.getElementById('ppSelect') as HTMLSelectElement;
+  const status = document.getElementById('visaStatus')!;
+  const note = document.getElementById('visaNote')!;
+  const link = document.getElementById('visaLink') as HTMLAnchorElement;
+
+  function renderVisa() {
+    const v = data[sel.value];
+    const known = !!(v && v.status);
+    status.textContent = known ? tx[v!.status] ?? v!.status : tx.unknown;
+    status.classList.toggle('ok', known);
+    note.textContent = known
+      ? [v!.maxDays ? tx.stayUpTo.replace('{n}', String(v!.maxDays)) : '', v!.checked ? `${tx.lastChecked}: ${v!.checked}` : ''].filter(Boolean).join(' · ')
+      : tx.unknownNote;
+    link.classList.toggle('hidden', !(known && v!.url));
+    if (known && v!.url) link.href = v!.url;
+  }
+  try { sel.value = localStorage.getItem('passport') ?? ''; } catch {}
+  sel.addEventListener('change', () => {
+    try { localStorage.setItem('passport', sel.value); } catch {}
+    renderVisa();
+  });
+  renderVisa();
+
+  // Kaç gün kalıyorsun?
+  const stay = document.getElementById('stay')!;
+  const planN = document.getElementById('planN')!;
+  stay.addEventListener('click', (e) => {
+    const b = (e.target as HTMLElement).closest<HTMLButtonElement>('button[data-n]');
+    if (!b) return;
+    const n = Number(b.dataset.n);
+    stay.querySelectorAll('button[data-n]').forEach((c) => c.classList.toggle('on', c === b));
+    planN.textContent = b.textContent!.trim();
+    stay.querySelectorAll<HTMLElement>('[data-plan]').forEach((p) => p.classList.toggle('hidden', Number(p.dataset.plan) > n));
+    document.getElementById('longStay')!.classList.toggle('hidden', n < 5);
+  });
+  stay.querySelectorAll<HTMLElement>('[data-plan]').forEach((p) => p.classList.toggle('hidden', Number(p.dataset.plan) > 3));
+  stay.querySelectorAll<HTMLAnchorElement>('[data-goto]').forEach((a) =>
+    a.addEventListener('click', () => {
+      document.querySelector('.routemap')!.dispatchEvent(new CustomEvent('showday', { detail: Number(a.dataset.goto) }));
+    }),
+  );
+
+  // Etkinlikler: seçilen tarih aralığına düşen ayları göster
+  const from = document.getElementById('evFrom') as HTMLInputElement;
+  const to = document.getElementById('evTo') as HTMLInputElement;
+  function months(): Set<number> | null {
+    if (!from.value || !to.value || to.value < from.value) return null;
+    const out = new Set<number>();
+    const d = new Date(from.value.slice(0, 7) + '-01');
+    const end = new Date(to.value.slice(0, 7) + '-01');
+    for (let i = 0; d <= end && i < 12; i++, d.setMonth(d.getMonth() + 1)) out.add(d.getMonth() + 1);
+    return out;
+  }
+  function renderEvents() {
+    const m = months();
+    let shown = 0;
+    document.querySelectorAll<HTMLElement>('.event').forEach((el) => {
+      const ok = !m || m.has(Number(el.dataset.month));
+      el.classList.toggle('hidden', !ok);
+      if (ok) shown++;
+    });
+    document.getElementById('noEvents')!.classList.toggle('hidden', shown > 0);
+  }
+  from.addEventListener('change', renderEvents);
+  to.addEventListener('change', renderEvents);
+</script>

@@ -1,5 +1,6 @@
 ---
 import '../styles/global.css';
+import Follow from '../components/Follow.astro';
 import { languages, t, url, type Lang } from '../i18n/ui';
 
 interface Props {
@@ -24,7 +25,10 @@ const { lang, title, path = '' } = Astro.props;
   </head>
   <body>
     <header class="top">
-      <a class="logo" href={url(`${lang}/`)}>Wayfarer</a>
+      <a class="logo" href={url(`${lang}/`)}>
+        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#C2410C" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9" /><path d="M15.5 8.5l-2 5-5 2 2-5z" /></svg>
+        Wayfarer
+      </a>
       <nav class="lang" aria-label="Language">
         {
           languages.map((l) => (
@@ -37,6 +41,7 @@ const { lang, title, path = '' } = Astro.props;
     </header>
     <main class="wrap">
       <slot />
+      <Follow lang={lang} />
     </main>
     <footer>© Wayfarer · {t(lang, 'footer')}</footer>
   </body>

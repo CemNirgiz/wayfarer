@@ -1,136 +1,1042 @@
 {
   "places": {
     "hagia-sophia": {
-      "name": { "en": "Hagia Sophia", "tr": "Ayasofya", "ru": "Айя-София" },
-      "info": { "en": "A landmark with a huge dome. Go early.", "tr": "Dev kubbesiyle bir simge. Erken git.", "ru": "Знаменитое здание с огромным куполом. Приходите рано." },
-      "lat": 41.0086, "lng": 28.9802
+      "name": {
+        "en": "Hagia Sophia",
+        "tr": "Ayasofya",
+        "ru": "Айя-София"
+      },
+      "info": {
+        "en": "A landmark with a huge dome. Go early.",
+        "tr": "Dev kubbesiyle bir simge. Erken git.",
+        "ru": "Знаменитое здание с огромным куполом. Приходите рано."
+      },
+      "lat": 41.0086,
+      "lng": 28.9802,
+      "tips": [
+        {
+          "en": "Go early",
+          "tr": "Erken git",
+          "ru": "Приходите рано"
+        },
+        {
+          "en": "Cover shoulders",
+          "tr": "Omuzları kapat",
+          "ru": "Закройте плечи"
+        }
+      ]
     },
     "blue-mosque": {
-      "name": { "en": "Blue Mosque", "tr": "Sultanahmet Camii", "ru": "Голубая мечеть" },
-      "info": { "en": "Famous for its six minarets and blue tiles.", "tr": "Altı minaresi ve mavi çinileriyle ünlü.", "ru": "Известна шестью минаретами и голубой плиткой." },
-      "lat": 41.0054, "lng": 28.9768
+      "name": {
+        "en": "Blue Mosque",
+        "tr": "Sultanahmet Camii",
+        "ru": "Голубая мечеть"
+      },
+      "info": {
+        "en": "Famous for its six minarets and blue tiles.",
+        "tr": "Altı minaresi ve mavi çinileriyle ünlü.",
+        "ru": "Известна шестью минаретами и голубой плиткой."
+      },
+      "lat": 41.0054,
+      "lng": 28.9768,
+      "tips": [
+        {
+          "en": "Closed at prayer times",
+          "tr": "Namaz vakitlerinde kapalı",
+          "ru": "Закрыто во время молитвы"
+        },
+        {
+          "en": "Cover shoulders",
+          "tr": "Omuzları kapat",
+          "ru": "Закройте плечи"
+        }
+      ]
     },
     "basilica-cistern": {
-      "name": { "en": "Basilica Cistern", "tr": "Yerebatan Sarnıcı", "ru": "Цистерна Базилика" },
-      "info": { "en": "An underground water hall with columns.", "tr": "Sütunlu yeraltı su sarnıcı.", "ru": "Подземное водохранилище с колоннами." },
-      "lat": 41.0084, "lng": 28.9779
+      "name": {
+        "en": "Basilica Cistern",
+        "tr": "Yerebatan Sarnıcı",
+        "ru": "Цистерна Базилика"
+      },
+      "info": {
+        "en": "An underground water hall with columns.",
+        "tr": "Sütunlu yeraltı su sarnıcı.",
+        "ru": "Подземное водохранилище с колоннами."
+      },
+      "lat": 41.0084,
+      "lng": 28.9779
     },
     "grand-bazaar": {
-      "name": { "en": "Grand Bazaar", "tr": "Kapalıçarşı", "ru": "Гранд-базар" },
-      "info": { "en": "A huge covered market. Bargain politely.", "tr": "Dev kapalı çarşı. Kibarca pazarlık et.", "ru": "Огромный крытый рынок. Торгуйтесь вежливо." },
-      "lat": 41.0107, "lng": 28.9680
+      "name": {
+        "en": "Grand Bazaar",
+        "tr": "Kapalıçarşı",
+        "ru": "Гранд-базар"
+      },
+      "info": {
+        "en": "A huge covered market. Bargain politely.",
+        "tr": "Dev kapalı çarşı. Kibarca pazarlık et.",
+        "ru": "Огромный крытый рынок. Торгуйтесь вежливо."
+      },
+      "lat": 41.0107,
+      "lng": 28.968
     },
     "eminonu-pier": {
-      "name": { "en": "Eminönü ferry pier", "tr": "Eminönü İskelesi", "ru": "Пристань Эминёню" },
-      "info": { "en": "Ferries leave from here.", "tr": "Vapurlar buradan kalkar.", "ru": "Отсюда отходят паромы." },
-      "lat": 41.0176, "lng": 28.9737
+      "name": {
+        "en": "Eminönü ferry pier",
+        "tr": "Eminönü İskelesi",
+        "ru": "Пристань Эминёню"
+      },
+      "info": {
+        "en": "Ferries leave from here.",
+        "tr": "Vapurlar buradan kalkar.",
+        "ru": "Отсюда отходят паромы."
+      },
+      "lat": 41.0176,
+      "lng": 28.9737
     },
     "galata-tower": {
-      "name": { "en": "Galata Tower", "tr": "Galata Kulesi", "ru": "Галатская башня" },
-      "info": { "en": "Tower with a city view. Go before sunset.", "tr": "Şehir manzaralı kule. Gün batımından önce git.", "ru": "Башня с видом на город. Идите до заката." },
-      "lat": 41.0256, "lng": 28.9741
+      "name": {
+        "en": "Galata Tower",
+        "tr": "Galata Kulesi",
+        "ru": "Галатская башня"
+      },
+      "info": {
+        "en": "Tower with a city view. Go before sunset.",
+        "tr": "Şehir manzaralı kule. Gün batımından önce git.",
+        "ru": "Башня с видом на город. Идите до заката."
+      },
+      "lat": 41.0256,
+      "lng": 28.9741
     },
     "karakoy": {
-      "name": { "en": "Karaköy cafés", "tr": "Karaköy kafeleri", "ru": "Кафе Каракёя" },
-      "info": { "en": "Small cafés and street art.", "tr": "Küçük kafeler ve sokak sanatı.", "ru": "Маленькие кафе и стрит-арт." },
-      "lat": 41.0224, "lng": 28.9770
+      "name": {
+        "en": "Karaköy cafés",
+        "tr": "Karaköy kafeleri",
+        "ru": "Кафе Каракёя"
+      },
+      "info": {
+        "en": "Small cafés and street art.",
+        "tr": "Küçük kafeler ve sokak sanatı.",
+        "ru": "Маленькие кафе и стрит-арт."
+      },
+      "lat": 41.0224,
+      "lng": 28.977
     },
     "istiklal": {
-      "name": { "en": "Istiklal Avenue", "tr": "İstiklal Caddesi", "ru": "Улица Истикляль" },
-      "info": { "en": "Long walking street with shops.", "tr": "Mağazalarla dolu uzun yaya caddesi.", "ru": "Длинная пешеходная улица с магазинами." },
-      "lat": 41.0335, "lng": 28.9770
+      "name": {
+        "en": "Istiklal Avenue",
+        "tr": "İstiklal Caddesi",
+        "ru": "Улица Истикляль"
+      },
+      "info": {
+        "en": "Long walking street with shops.",
+        "tr": "Mağazalarla dolu uzun yaya caddesi.",
+        "ru": "Длинная пешеходная улица с магазинами."
+      },
+      "lat": 41.0335,
+      "lng": 28.977
     },
     "bosphorus-ferry": {
-      "name": { "en": "Bosphorus ferry", "tr": "Boğaz vapuru", "ru": "Паром по Босфору" },
-      "info": { "en": "Best way to see the Bosphorus.", "tr": "Boğaz'ı görmenin en iyi yolu.", "ru": "Лучший способ увидеть Босфор." },
-      "lat": 41.0180, "lng": 28.9740
+      "name": {
+        "en": "Bosphorus ferry",
+        "tr": "Boğaz vapuru",
+        "ru": "Паром по Босфору"
+      },
+      "info": {
+        "en": "Best way to see the Bosphorus.",
+        "tr": "Boğaz'ı görmenin en iyi yolu.",
+        "ru": "Лучший способ увидеть Босфор."
+      },
+      "lat": 41.018,
+      "lng": 28.974
     },
     "kadikoy-market": {
-      "name": { "en": "Kadıköy market", "tr": "Kadıköy çarşısı", "ru": "Рынок Кадыкёя" },
-      "info": { "en": "Local food market on the Asian side.", "tr": "Anadolu yakasında yerel yemek pazarı.", "ru": "Местный продуктовый рынок на азиатской стороне." },
-      "lat": 40.9906, "lng": 29.0230
+      "name": {
+        "en": "Kadıköy market",
+        "tr": "Kadıköy çarşısı",
+        "ru": "Рынок Кадыкёя"
+      },
+      "info": {
+        "en": "Local food market on the Asian side.",
+        "tr": "Anadolu yakasında yerel yemek pazarı.",
+        "ru": "Местный продуктовый рынок на азиатской стороне."
+      },
+      "lat": 40.9906,
+      "lng": 29.023
     },
     "moda": {
-      "name": { "en": "Moda seaside", "tr": "Moda sahili", "ru": "Набережная Моды" },
-      "info": { "en": "Seaside walk and sunset tea.", "tr": "Deniz kenarı yürüyüşü ve gün batımı çayı.", "ru": "Прогулка у моря и чай на закате." },
-      "lat": 40.9866, "lng": 29.0255
+      "name": {
+        "en": "Moda seaside",
+        "tr": "Moda sahili",
+        "ru": "Набережная Моды"
+      },
+      "info": {
+        "en": "Seaside walk and sunset tea.",
+        "tr": "Deniz kenarı yürüyüşü ve gün batımı çayı.",
+        "ru": "Прогулка у моря и чай на закате."
+      },
+      "lat": 40.9866,
+      "lng": 29.0255
+    },
+    "kabatas-pier": {
+      "name": {
+        "en": "Kabataş ferry pier",
+        "tr": "Kabataş İskelesi",
+        "ru": "Причал Кабаташ"
+      },
+      "info": {
+        "en": "Take the ferry to the islands.",
+        "tr": "Adalara vapura buradan bin.",
+        "ru": "Отсюда паром на острова."
+      },
+      "lat": 41.0337,
+      "lng": 28.9935
+    },
+    "buyukada": {
+      "name": {
+        "en": "Büyükada",
+        "tr": "Büyükada",
+        "ru": "Бююкада"
+      },
+      "info": {
+        "en": "The largest island. Walk, cycle and have a seafood lunch.",
+        "tr": "En büyük ada. Yürü, bisiklet sür, deniz ürünleriyle öğle yemeği ye.",
+        "ru": "Самый большой остров. Прогулка, велосипед и обед из морепродуктов."
+      },
+      "lat": 40.876,
+      "lng": 29.1285
     }
   },
   "days": [
     {
-      "title": { "en": "Old City", "tr": "Eski Şehir", "ru": "Старый город" },
+      "title": {
+        "en": "Old City",
+        "tr": "Eski Şehir",
+        "ru": "Старый город"
+      },
       "stops": [
-        { "id": "hagia-sophia", "time": "09:00" },
-        { "id": "blue-mosque", "time": "10:30" },
-        { "id": "basilica-cistern", "time": "12:00" },
-        { "id": "grand-bazaar", "time": "14:00" },
-        { "id": "eminonu-pier", "time": "17:30" }
-      ]
+        {
+          "id": "hagia-sophia",
+          "time": "09:00"
+        },
+        {
+          "id": "blue-mosque",
+          "time": "10:30"
+        },
+        {
+          "id": "basilica-cistern",
+          "time": "12:00"
+        },
+        {
+          "id": "grand-bazaar",
+          "time": "14:00"
+        },
+        {
+          "id": "eminonu-pier",
+          "time": "17:30"
+        }
+      ],
+      "color": "#0B2545",
+      "duration": {
+        "en": "≈ 6 h · walking",
+        "tr": "≈ 6 sa · yürüyüş",
+        "ru": "≈ 6 ч · пешком"
+      }
     },
     {
-      "title": { "en": "Galata & Bosphorus", "tr": "Galata ve Boğaz", "ru": "Галата и Босфор" },
+      "title": {
+        "en": "Galata & Bosphorus",
+        "tr": "Galata ve Boğaz",
+        "ru": "Галата и Босфор"
+      },
       "stops": [
-        { "id": "galata-tower", "time": "09:30" },
-        { "id": "karakoy", "time": "11:30" },
-        { "id": "istiklal", "time": "14:00" },
-        { "id": "bosphorus-ferry", "time": "17:00" }
-      ]
+        {
+          "id": "galata-tower",
+          "time": "09:30"
+        },
+        {
+          "id": "karakoy",
+          "time": "11:30"
+        },
+        {
+          "id": "istiklal",
+          "time": "14:00"
+        },
+        {
+          "id": "bosphorus-ferry",
+          "time": "17:00"
+        }
+      ],
+      "color": "#C2410C",
+      "duration": {
+        "en": "≈ 5 h · walk + ferry",
+        "tr": "≈ 5 sa · yürüyüş + vapur",
+        "ru": "≈ 5 ч · пешком + паром"
+      }
     },
     {
-      "title": { "en": "Asian Side", "tr": "Anadolu Yakası", "ru": "Азиатская сторона" },
+      "title": {
+        "en": "Asian Side",
+        "tr": "Anadolu Yakası",
+        "ru": "Азиатская сторона"
+      },
       "stops": [
-        { "id": "kadikoy-market", "time": "10:00" },
-        { "id": "moda", "time": "16:00" }
-      ]
+        {
+          "id": "kadikoy-market",
+          "time": "10:00"
+        },
+        {
+          "id": "moda",
+          "time": "16:00"
+        }
+      ],
+      "color": "#0B7F8C",
+      "duration": {
+        "en": "≈ 4 h · relaxed",
+        "tr": "≈ 4 sa · sakin",
+        "ru": "≈ 4 ч · спокойно"
+      }
+    },
+    {
+      "title": {
+        "en": "Princes' Islands",
+        "tr": "Adalar",
+        "ru": "Принцевы острова"
+      },
+      "stops": [
+        {
+          "id": "kabatas-pier",
+          "time": "09:00"
+        },
+        {
+          "id": "buyukada",
+          "time": "10:30"
+        }
+      ],
+      "color": "#B0306B",
+      "duration": {
+        "en": "≈ 7 h · ferry day",
+        "tr": "≈ 7 sa · vapur günü",
+        "ru": "≈ 7 ч · день на пароме"
+      }
     }
   ],
   "eat": [
     {
-      "name": { "en": "Simit", "tr": "Simit", "ru": "Симит" },
-      "note": { "en": "Street bread ring, quick breakfast", "tr": "Sokak simidi, hızlı kahvaltı", "ru": "Бублик с кунжутом, быстрый завтрак" },
-      "spot": "Simit Sarayı"
+      "name": {
+        "en": "Simit",
+        "tr": "Simit",
+        "ru": "Симит"
+      },
+      "note": {
+        "en": "Street bread ring, quick breakfast",
+        "tr": "Sokak simidi, hızlı kahvaltı",
+        "ru": "Бублик с кунжутом, быстрый завтрак"
+      },
+      "spot": "Simit Sarayı",
+      "icon": "S"
     },
     {
-      "name": { "en": "Turkish breakfast", "tr": "Türk kahvaltısı", "ru": "Турецкий завтрак" },
-      "note": { "en": "Many small plates, share them", "tr": "Birçok küçük tabak, paylaşarak ye", "ru": "Много небольших тарелок, на компанию" },
-      "spot": "Van Kahvaltı Evi"
+      "name": {
+        "en": "Turkish breakfast",
+        "tr": "Türk kahvaltısı",
+        "ru": "Турецкий завтрак"
+      },
+      "note": {
+        "en": "Many small plates, share them",
+        "tr": "Birçok küçük tabak, paylaşarak ye",
+        "ru": "Много небольших тарелок, на компанию"
+      },
+      "spot": "Van Kahvaltı Evi",
+      "icon": "T"
     },
     {
-      "name": { "en": "Baklava", "tr": "Baklava", "ru": "Пахлава" },
-      "note": { "en": "Sweet pastry, with tea", "tr": "Tatlı hamur işi, çayla", "ru": "Сладкая выпечка, к чаю" },
-      "spot": "Karaköy Güllüoğlu"
+      "name": {
+        "en": "Baklava",
+        "tr": "Baklava",
+        "ru": "Пахлава"
+      },
+      "note": {
+        "en": "Sweet pastry, with tea",
+        "tr": "Tatlı hamur işi, çayla",
+        "ru": "Сладкая выпечка, к чаю"
+      },
+      "spot": "Karaköy Güllüoğlu",
+      "icon": "B"
     }
   ],
   "buy": [
     {
-      "name": { "en": "Turkish delight", "tr": "Lokum", "ru": "Рахат-лукум" },
-      "note": { "en": "Light gift to carry", "tr": "Taşıması kolay hediye", "ru": "Лёгкий подарок" }
+      "name": {
+        "en": "Turkish delight",
+        "tr": "Lokum",
+        "ru": "Рахат-лукум"
+      },
+      "note": {
+        "en": "Light gift to carry",
+        "tr": "Taşıması kolay hediye",
+        "ru": "Лёгкий подарок"
+      },
+      "icon": "T"
     },
     {
-      "name": { "en": "Ceramics", "tr": "Seramik", "ru": "Керамика" },
-      "note": { "en": "Hand-painted tiles and bowls", "tr": "El boyaması çini ve kaseler", "ru": "Расписные плитки и миски" }
+      "name": {
+        "en": "Ceramics",
+        "tr": "Seramik",
+        "ru": "Керамика"
+      },
+      "note": {
+        "en": "Hand-painted tiles and bowls",
+        "tr": "El boyaması çini ve kaseler",
+        "ru": "Расписные плитки и миски"
+      },
+      "icon": "C"
     },
     {
-      "name": { "en": "Evil eye charms", "tr": "Nazar boncuğu", "ru": "Амулеты от сглаза" },
-      "note": { "en": "Small, cheap, popular", "tr": "Küçük, ucuz, popüler", "ru": "Маленькие, недорогие, популярные" }
+      "name": {
+        "en": "Evil eye charms",
+        "tr": "Nazar boncuğu",
+        "ru": "Амулеты от сглаза"
+      },
+      "note": {
+        "en": "Small, cheap, popular",
+        "tr": "Küçük, ucuz, popüler",
+        "ru": "Маленькие, недорогие, популярные"
+      },
+      "icon": "E"
     }
   ],
   "areas": [
     {
-      "name": { "en": "Sultanahmet", "tr": "Sultanahmet", "ru": "Султанахмет" },
-      "note": { "en": "Historic and walkable. Closest to Day 1.", "tr": "Tarihi ve yürünebilir. 1. güne en yakın.", "ru": "Исторический, пешеходный. Ближе всего к 1-му дню." }
+      "name": {
+        "en": "Sultanahmet",
+        "tr": "Sultanahmet",
+        "ru": "Султанахмет"
+      },
+      "note": {
+        "en": "Historic and walkable. Closest to Day 1.",
+        "tr": "Tarihi ve yürünebilir. 1. güne en yakın.",
+        "ru": "Исторический, пешеходный. Ближе всего к 1-му дню."
+      },
+      "sub": {
+        "en": "Old City",
+        "tr": "Eski Şehir",
+        "ru": "Старый город"
+      },
+      "tags": [
+        {
+          "en": "Historical",
+          "tr": "Tarihi",
+          "ru": "Историческое"
+        },
+        {
+          "en": "Walkable",
+          "tr": "Yürünebilir",
+          "ru": "Пешком"
+        },
+        {
+          "en": "Quiet at night",
+          "tr": "Geceleri sakin",
+          "ru": "Тихо ночью"
+        }
+      ],
+      "color": "#0B2545",
+      "link": ""
     },
     {
-      "name": { "en": "Taksim / Beyoğlu", "tr": "Taksim / Beyoğlu", "ru": "Таксим / Бейоглу" },
-      "note": { "en": "Modern, nightlife. Closest to Day 2.", "tr": "Modern, gece hayatı. 2. güne en yakın.", "ru": "Современный, ночная жизнь. Ближе к 2-му дню." }
+      "name": {
+        "en": "Taksim / Beyoğlu",
+        "tr": "Taksim / Beyoğlu",
+        "ru": "Таксим / Бейоглу"
+      },
+      "note": {
+        "en": "Modern, nightlife. Closest to Day 2.",
+        "tr": "Modern, gece hayatı. 2. güne en yakın.",
+        "ru": "Современный, ночная жизнь. Ближе к 2-му дню."
+      },
+      "sub": {
+        "en": "Modern centre",
+        "tr": "Modern merkez",
+        "ru": "Современный центр"
+      },
+      "tags": [
+        {
+          "en": "Nightlife",
+          "tr": "Gece hayatı",
+          "ru": "Ночная жизнь"
+        },
+        {
+          "en": "Shops",
+          "tr": "Mağazalar",
+          "ru": "Магазины"
+        },
+        {
+          "en": "Busy",
+          "tr": "Kalabalık",
+          "ru": "Оживлённо"
+        }
+      ],
+      "color": "#C2410C",
+      "link": ""
     },
     {
-      "name": { "en": "Karaköy / Galata", "tr": "Karaköy / Galata", "ru": "Каракёй / Галата" },
-      "note": { "en": "Cafés and art, by the water.", "tr": "Kafeler ve sanat, denize yakın.", "ru": "Кафе и искусство, у воды." }
+      "name": {
+        "en": "Karaköy / Galata",
+        "tr": "Karaköy / Galata",
+        "ru": "Каракёй / Галата"
+      },
+      "note": {
+        "en": "Cafés and art, by the water.",
+        "tr": "Kafeler ve sanat, denize yakın.",
+        "ru": "Кафе и искусство, у воды."
+      },
+      "sub": {
+        "en": "By the water",
+        "tr": "Deniz kenarı",
+        "ru": "У воды"
+      },
+      "tags": [
+        {
+          "en": "Cafés",
+          "tr": "Kafeler",
+          "ru": "Кафе"
+        },
+        {
+          "en": "Art",
+          "tr": "Sanat",
+          "ru": "Искусство"
+        },
+        {
+          "en": "Hilly",
+          "tr": "Yokuşlu",
+          "ru": "Холмы"
+        }
+      ],
+      "color": "#0B7F8C",
+      "link": ""
     },
     {
-      "name": { "en": "Kadıköy", "tr": "Kadıköy", "ru": "Кадыкёй" },
-      "note": { "en": "Local, Asian side. Closest to Day 3.", "tr": "Yerel, Anadolu yakası. 3. güne en yakın.", "ru": "Местный, азиатская сторона. Ближе к 3-му дню." }
+      "name": {
+        "en": "Kadıköy",
+        "tr": "Kadıköy",
+        "ru": "Кадыкёй"
+      },
+      "note": {
+        "en": "Local, Asian side. Closest to Day 3.",
+        "tr": "Yerel, Anadolu yakası. 3. güne en yakın.",
+        "ru": "Местный, азиатская сторона. Ближе к 3-му дню."
+      },
+      "sub": {
+        "en": "Asian side",
+        "tr": "Anadolu yakası",
+        "ru": "Азиатская сторона"
+      },
+      "tags": [
+        {
+          "en": "Local",
+          "tr": "Yerel",
+          "ru": "Местное"
+        },
+        {
+          "en": "Food",
+          "tr": "Yemek",
+          "ru": "Еда"
+        },
+        {
+          "en": "Relaxed",
+          "tr": "Sakin",
+          "ru": "Спокойно"
+        }
+      ],
+      "color": "#B0306B",
+      "link": ""
     }
-  ]
+  ],
+  "center": [
+    41.015,
+    28.97
+  ],
+  "country": {
+    "en": "Türkiye",
+    "tr": "Türkiye",
+    "ru": "Турция"
+  },
+  "stats": [
+    {
+      "value": {
+        "en": "3 days",
+        "tr": "3 gün",
+        "ru": "3 дня"
+      },
+      "label": {
+        "en": "Easy pace",
+        "tr": "Rahat tempo",
+        "ru": "Спокойный темп"
+      }
+    },
+    {
+      "value": "stops",
+      "label": {
+        "en": "Hand-picked",
+        "tr": "Özenle seçildi",
+        "ru": "Тщательно отобраны"
+      }
+    },
+    {
+      "value": {
+        "en": "On foot",
+        "tr": "Yürüyerek",
+        "ru": "Пешком"
+      },
+      "label": {
+        "en": "Plus one ferry",
+        "tr": "Bir de vapur",
+        "ru": "И один паром"
+      }
+    },
+    {
+      "value": {
+        "en": "Apr–Jun",
+        "tr": "Nis–Haz",
+        "ru": "Апр–Июн"
+      },
+      "label": {
+        "en": "Best season",
+        "tr": "En iyi mevsim",
+        "ru": "Лучший сезон"
+      }
+    }
+  ],
+  "budgetNote": {
+    "en": "Cheaper than most of Western Europe. [SAMPLE LEVEL]",
+    "tr": "Batı Avrupa'nın çoğundan daha ucuz. [ÖRNEK SEVİYE]",
+    "ru": "Дешевле большей части Западной Европы. [ПРИМЕР]"
+  },
+  "costs": [
+    "hotel",
+    "metro",
+    "meal",
+    "coffee",
+    "bigmac",
+    "water"
+  ],
+  "transport": {
+    "airports": [
+      {
+        "icon": "A",
+        "name": {
+          "en": "Istanbul Airport (IST)",
+          "tr": "İstanbul Havalimanı (IST)",
+          "ru": "Аэропорт Стамбул (IST)"
+        },
+        "detail": "[BEST WAY] · [TIME] · [PRICE]"
+      },
+      {
+        "icon": "S",
+        "name": {
+          "en": "Sabiha Gökçen (SAW)",
+          "tr": "Sabiha Gökçen (SAW)",
+          "ru": "Сабиха Гёкчен (SAW)"
+        },
+        "detail": "[BEST WAY] · [TIME] · [PRICE]"
+      },
+      {
+        "icon": "T",
+        "name": {
+          "en": "Taxi to Old City",
+          "tr": "Eski Şehir'e taksi",
+          "ru": "Такси до Старого города"
+        },
+        "detail": {
+          "en": "[TIME] · [PRICE] · use the meter",
+          "tr": "[TIME] · [PRICE] · taksimetre kullan",
+          "ru": "[TIME] · [PRICE] · по счётчику"
+        }
+      }
+    ],
+    "card": {
+      "name": "Istanbulkart",
+      "note": {
+        "en": "One card for metro, tram, bus and ferry.",
+        "tr": "Metro, tramvay, otobüs ve vapur için tek kart.",
+        "ru": "Одна карта для метро, трамвая, автобуса и парома."
+      },
+      "rows": [
+        {
+          "k": {
+            "en": "Where to buy",
+            "tr": "Nereden alınır",
+            "ru": "Где купить"
+          },
+          "v": "[WHERE]"
+        },
+        {
+          "k": {
+            "en": "Card price",
+            "tr": "Kart fiyatı",
+            "ru": "Цена карты"
+          },
+          "v": "[PRICE]"
+        },
+        {
+          "k": {
+            "en": "Top-up",
+            "tr": "Bakiye yükleme",
+            "ru": "Пополнение"
+          },
+          "v": "[HOW]"
+        }
+      ]
+    }
+  },
+  "safety": {
+    "level": 3,
+    "title": {
+      "en": "Mostly safe",
+      "tr": "Genel olarak güvenli",
+      "ru": "В целом безопасно"
+    },
+    "note": {
+      "en": "Normal city care: watch your bag in crowds.",
+      "tr": "Normal şehir dikkati: kalabalıkta çantana dikkat et.",
+      "ru": "Обычная осторожность: следите за сумкой в толпе."
+    },
+    "traps": [
+      {
+        "icon": "S",
+        "name": {
+          "en": "Shoe-shine brush drop",
+          "tr": "Yere düşen boya fırçası",
+          "ru": "Упавшая щётка чистильщика"
+        },
+        "note": {
+          "en": "A friendly shine, then a big bill",
+          "tr": "Önce dostça boya, sonra yüklü hesap",
+          "ru": "Дружеская чистка, потом большой счёт"
+        },
+        "tag": "common"
+      },
+      {
+        "icon": "T",
+        "name": {
+          "en": "Taxi without meter",
+          "tr": "Taksimetresiz taksi",
+          "ru": "Такси без счётчика"
+        },
+        "note": {
+          "en": "Insist on the meter or use an app",
+          "tr": "Taksimetrede ısrar et ya da uygulama kullan",
+          "ru": "Настаивайте на счётчике или используйте приложение"
+        },
+        "tag": "common"
+      },
+      {
+        "icon": "M",
+        "name": {
+          "en": "Menu without prices",
+          "tr": "Fiyatsız menü",
+          "ru": "Меню без цен"
+        },
+        "note": {
+          "en": "Ask the price before you order",
+          "tr": "Sipariş vermeden fiyatı sor",
+          "ru": "Спросите цену до заказа"
+        },
+        "tag": "watch"
+      },
+      {
+        "icon": "“",
+        "name": {
+          "en": "\"Free\" carpet shop tea",
+          "tr": "Halı dükkanında \"bedava\" çay",
+          "ru": "«Бесплатный» чай в ковровой лавке"
+        },
+        "note": {
+          "en": "A polite no is fine",
+          "tr": "Kibarca hayır demek yeterli",
+          "ru": "Вежливо отказаться — нормально"
+        },
+        "tag": "watch"
+      }
+    ]
+  },
+  "facts": [
+    {
+      "label": {
+        "en": "Power plug",
+        "tr": "Priz",
+        "ru": "Розетка"
+      },
+      "value": "Type C / F",
+      "note": {
+        "en": "Two round pins. Bring an adapter.",
+        "tr": "İki yuvarlak uçlu. Gerekirse adaptör getir.",
+        "ru": "Два круглых штырька. Возьмите адаптер."
+      }
+    },
+    {
+      "label": {
+        "en": "Voltage",
+        "tr": "Voltaj",
+        "ru": "Напряжение"
+      },
+      "value": "230 V",
+      "note": "50 Hz"
+    },
+    {
+      "label": {
+        "en": "Emergency",
+        "tr": "Acil durum",
+        "ru": "Экстренный номер"
+      },
+      "value": "112",
+      "note": {
+        "en": "From any phone",
+        "tr": "Her telefondan",
+        "ru": "С любого телефона"
+      }
+    },
+    {
+      "label": {
+        "en": "SIM / eSIM",
+        "tr": "SIM / eSIM",
+        "ru": "SIM / eSIM"
+      },
+      "value": "[OPTION]",
+      "note": "[PRICE]"
+    }
+  ],
+  "events": [
+    {
+      "month": 4,
+      "name": {
+        "en": "Tulip Festival",
+        "tr": "Lale Festivali",
+        "ru": "Фестиваль тюльпанов"
+      },
+      "note": {
+        "en": "Parks full of tulips in April",
+        "tr": "Nisan'da parklar lale dolu",
+        "ru": "В апреле парки полны тюльпанов"
+      },
+      "tag": {
+        "en": "Festival",
+        "tr": "Festival",
+        "ru": "Фестиваль"
+      }
+    },
+    {
+      "month": 10,
+      "day": 29,
+      "name": {
+        "en": "Republic Day",
+        "tr": "Cumhuriyet Bayramı",
+        "ru": "День Республики"
+      },
+      "note": {
+        "en": "Public holiday. Some places close; plan ahead.",
+        "tr": "Resmî tatil. Bazı yerler kapalı olabilir, önceden planla.",
+        "ru": "Государственный праздник. Некоторые места закрыты, планируйте заранее."
+      },
+      "tag": {
+        "en": "Public holiday",
+        "tr": "Resmî tatil",
+        "ru": "Праздник"
+      }
+    }
+  ],
+  "tours": [
+    {
+      "tag": {
+        "en": "Most popular",
+        "tr": "En popüler",
+        "ru": "Самое популярное"
+      },
+      "name": {
+        "en": "Bosphorus cruise",
+        "tr": "Boğaz turu",
+        "ru": "Круиз по Босфору"
+      },
+      "chips": [
+        {
+          "en": "Boat",
+          "tr": "Tekne",
+          "ru": "Лодка"
+        },
+        {
+          "en": "Views",
+          "tr": "Manzara",
+          "ru": "Виды"
+        }
+      ],
+      "fits": {
+        "en": "Fits Day 2 or Day 3",
+        "tr": "2. veya 3. güne uyar",
+        "ru": "Подходит ко 2-му или 3-му дню"
+      },
+      "color": "#0B2545",
+      "link": ""
+    },
+    {
+      "tag": {
+        "en": "Old City",
+        "tr": "Eski Şehir",
+        "ru": "Старый город"
+      },
+      "name": {
+        "en": "Old City walking tour",
+        "tr": "Eski Şehir yürüyüş turu",
+        "ru": "Пешеходная экскурсия по Старому городу"
+      },
+      "chips": [
+        {
+          "en": "Guide",
+          "tr": "Rehberli",
+          "ru": "С гидом"
+        },
+        {
+          "en": "Walkable",
+          "tr": "Yürünebilir",
+          "ru": "Пешком"
+        }
+      ],
+      "fits": {
+        "en": "Fits Day 1",
+        "tr": "1. güne uyar",
+        "ru": "Подходит к 1-му дню"
+      },
+      "color": "#C2410C",
+      "link": ""
+    },
+    {
+      "tag": {
+        "en": "Day trip",
+        "tr": "Günübirlik",
+        "ru": "Однодневная поездка"
+      },
+      "name": {
+        "en": "Princes' Islands",
+        "tr": "Adalar",
+        "ru": "Принцевы острова"
+      },
+      "chips": [
+        {
+          "en": "Ferry",
+          "tr": "Vapur",
+          "ru": "Паром"
+        },
+        {
+          "en": "Relaxed",
+          "tr": "Sakin",
+          "ru": "Спокойно"
+        }
+      ],
+      "fits": {
+        "en": "Fits Day 4",
+        "tr": "4. güne uyar",
+        "ru": "Подходит к 4-му дню"
+      },
+      "color": "#0B7F8C",
+      "link": ""
+    },
+    {
+      "tag": {
+        "en": "Long trip",
+        "tr": "Uzun gezi",
+        "ru": "Дальняя поездка"
+      },
+      "name": {
+        "en": "Cappadocia from Istanbul",
+        "tr": "İstanbul'dan Kapadokya",
+        "ru": "Каппадокия из Стамбула"
+      },
+      "chips": [
+        {
+          "en": "Flight",
+          "tr": "Uçak",
+          "ru": "Перелёт"
+        },
+        {
+          "en": "Balloons",
+          "tr": "Balon",
+          "ru": "Воздушные шары"
+        }
+      ],
+      "fits": {
+        "en": "Needs 2 extra days",
+        "tr": "2 gün daha gerekir",
+        "ru": "Нужно ещё 2 дня"
+      },
+      "color": "#B0306B",
+      "link": ""
+    }
+  ],
+  "car": {
+    "need": 1,
+    "title": {
+      "en": "Not in the city",
+      "tr": "Şehir içinde hayır",
+      "ru": "Не в городе"
+    },
+    "note": {
+      "en": "Traffic is heavy and parking is hard. Use tram, metro and ferry. A car helps for trips outside Istanbul.",
+      "tr": "Trafik yoğun, park yeri bulmak zor. Tramvay, metro ve vapur kullan. Araba İstanbul dışı geziler için işe yarar.",
+      "ru": "Пробки и сложная парковка. Пользуйтесь трамваем, метро и паромом. Машина пригодится для поездок за город."
+    },
+    "rows": [
+      {
+        "k": {
+          "en": "Driving licence",
+          "tr": "Ehliyet",
+          "ru": "Водительские права"
+        },
+        "v": "[REQUIREMENTS]"
+      },
+      {
+        "k": {
+          "en": "International permit",
+          "tr": "Uluslararası ehliyet",
+          "ru": "Международные права"
+        },
+        "v": "[IF REQUIRED]"
+      },
+      {
+        "k": {
+          "en": "Minimum age and deposit",
+          "tr": "Asgari yaş ve depozito",
+          "ru": "Мин. возраст и депозит"
+        },
+        "v": "[AGE] · [DEPOSIT]"
+      },
+      {
+        "k": {
+          "en": "Price per day",
+          "tr": "Günlük fiyat",
+          "ru": "Цена в день"
+        },
+        "v": "[PRICE]"
+      },
+      {
+        "k": {
+          "en": "Pick-up",
+          "tr": "Teslim alma",
+          "ru": "Получение"
+        },
+        "v": {
+          "en": "Airport · City office",
+          "tr": "Havalimanı · Şehir ofisi",
+          "ru": "Аэропорт · Офис в городе"
+        }
+      },
+      {
+        "k": {
+          "en": "Tolls and bridges",
+          "tr": "Otoyol ve köprü geçişleri",
+          "ru": "Платные дороги и мосты"
+        },
+        "v": "[HOW THEY WORK]"
+      }
+    ],
+    "link": ""
+  }
 }

@@ -1,0 +1,8 @@
+{
+  "_readme": "Sosyal medya linklerini buraya ekle. Boş bırakılan link sitede tıklanamaz görünür.",
+  "social": [
+    { "name": "Instagram", "url": "" },
+    { "name": "TikTok", "url": "" },
+    { "name": "YouTube", "url": "" }
+  ]
+}

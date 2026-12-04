@@ -1,0 +1,145 @@
+---
+// Leaflet haritası + gün sekmeleri + durak listesi + durak penceresi.
+// Şehir sayfasında tüm günlerle (sekmeli), gün sayfasında tek günle kullanılır.
+import { t, fmt, type Lang } from '../i18n/ui';
+
+export interface Place { name: string; info: string; lat: number; lng: number; tips: string[] }
+interface Props {
+  lang: Lang;
+  places: Record<string, Place>;
+  days: { title: string; stops: { id: string; time: string }[] }[];
+  tabs?: boolean;
+  gmaps?: string[];
+}
+const { lang, places, days, tabs = true, gmaps = [] } = Astro.props;
+const data = {
+  places,
+  days: days.map((d) => d.stops.map((s) => s.id)),
+  text: { next: t(lang, 'nextStop'), last: t(lang, 'lastStop') },
+};
+---
+
+<div class="routemap" data-route={JSON.stringify(data)}>
+  {
+    tabs && days.length > 1 && (
+      <div class="tabs" role="tablist">
+        {days.map((d, i) => (
+          <button type="button" role="tab" class:list={['chip', { on: i === 0 }]} data-day={i}>
+            {t(lang, 'day')} {i + 1} · {d.title}
+          </button>
+        ))}
+      </div>
+    )
+  }
+  <div class="route">
+    <div class="map" aria-label="Map"></div>
+    <div>
+      {
+        days.map((d, i) => (
+          <div class:list={['panel', { hidden: i !== 0 }]} data-panel={i}>
+          <ol class="stops">
+            {d.stops.map((s, j) => (
+              <li>
+                <button type="button" class="stop" data-id={s.id} data-day={i} data-idx={j}>
+                  <span class="n">{j + 1}</span>
+                  {places[s.id].name}
+                  <span class="time">{s.time}</span>
+                </button>
+              </li>
+            ))}
+          </ol>
+          {gmaps[i] && (
+            <a class="btn navy" href={gmaps[i]} target="_blank" rel="noopener">{t(lang, 'openGmaps')} ↗</a>
+          )}
+          </div>
+        ))
+      }
+    </div>
+  </div>
+
+  <dialog class="place">
+    <button type="button" class="x" data-close aria-label={t(lang, 'close')}>×</button>
+    <div class="in">
+      <span class="label" data-f="label"></span>
+      <h2 data-f="name"></h2>
+      <p data-f="info" style="margin:0;font-size:1.1rem"></p>
+      <div class="row" data-f="tips"></div>
+      <div class="row" style="margin-top:4px">
+        <button type="button" class="btn" data-f="next"></button>
+        <a class="chip" data-f="map" target="_blank" rel="noopener">{t(lang, 'openMaps')}</a>
+      </div>
+    </div>
+  </dialog>
+</div>
+
+<script>
+  import L from 'leaflet';
+  import 'leaflet/dist/leaflet.css';
+  import iconUrl from 'leaflet/dist/images/marker-icon.png';
+  import iconRetinaUrl from 'leaflet/dist/images/marker-icon-2x.png';
+  import shadowUrl from 'leaflet/dist/images/marker-shadow.png';
+
+  // Paketlenmiş Leaflet işaret resimlerini kendisi bulamaz; yollarını açıkça veriyoruz.
+  L.Marker.prototype.options.icon = L.icon({
+    iconUrl: iconUrl.src, iconRetinaUrl: iconRetinaUrl.src, shadowUrl: shadowUrl.src,
+    iconSize: [25, 41], iconAnchor: [12, 41], tooltipAnchor: [16, -28], shadowSize: [41, 41],
+  });
+
+  type P = { name: string; info: string; lat: number; lng: number; tips: string[] };
+  const fill = (s: string, v: string) => s.replace('{s}', v);
+
+  document.querySelectorAll<HTMLElement>('.routemap').forEach((root) => {
+    const { places, days, text } = JSON.parse(root.dataset.route!) as {
+      places: Record<string, P>; days: string[][]; text: { next: string; last: string };
+    };
+    const map = L.map(root.querySelector<HTMLElement>('.map')!, { scrollWheelZoom: false }).setView([41.015, 28.97], 13);
+    L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', { attribution: '© OpenStreetMap', maxZoom: 19 }).addTo(map);
+    const layer = L.layerGroup().addTo(map);
+
+    const dlg = root.querySelector<HTMLDialogElement>('dialog')!;
+    const f = (k: string) => dlg.querySelector<HTMLElement>(`[data-f="${k}"]`)!;
+    let cur = { day: 0, idx: 0 };
+
+    function openStop(day: number, idx: number) {
+      cur = { day, idx };
+      const p = places[days[day][idx]];
+      f('label').textContent = `${idx + 1} / ${days[day].length}`;
+      f('name').textContent = p.name;
+      f('info').textContent = p.info;
+      f('tips').replaceChildren(...p.tips.map((tip) => Object.assign(document.createElement('span'), { className: 'pill', textContent: tip })));
+      (f('map') as HTMLAnchorElement).href = `https://www.google.com/maps/search/?api=1&query=${p.lat},${p.lng}`;
+      const nextId = days[day][idx + 1];
+      const next = f('next') as HTMLButtonElement;
+      next.textContent = nextId ? fill(text.next, places[nextId].name) : text.last;
+      next.disabled = !nextId;
+      if (!dlg.open) dlg.showModal();
+    }
+    f('next').addEventListener('click', () => openStop(cur.day, cur.idx + 1));
+    dlg.querySelector('[data-close]')!.addEventListener('click', () => dlg.close());
+    dlg.addEventListener('click', (e) => { if (e.target === dlg) dlg.close(); });
+
+    function showDay(i: number) {
+      layer.clearLayers();
+      const pts = days[i].map((id) => places[id]);
+      pts.forEach((p, k) => {
+        L.marker([p.lat, p.lng]).addTo(layer).bindTooltip(`${k + 1}. ${p.name}`).on('click', () => openStop(i, k));
+      });
+      L.polyline(pts.map((p) => [p.lat, p.lng]), { color: '#C2410C', dashArray: '2 10', weight: 4 }).addTo(layer);
+      map.fitBounds(pts.map((p) => [p.lat, p.lng]), { padding: [40, 40], maxZoom: 15 });
+      root.querySelectorAll<HTMLElement>('[data-panel]').forEach((el) => el.classList.toggle('hidden', Number(el.dataset.panel) !== i));
+      root.querySelectorAll('.tabs .chip').forEach((c, k) => c.classList.toggle('on', k === i));
+    }
+
+    root.querySelector('.tabs')?.addEventListener('click', (e) => {
+      const b = (e.target as HTMLElement).closest<HTMLButtonElement>('button[data-day]');
+      if (b) showDay(Number(b.dataset.day));
+    });
+    root.querySelectorAll<HTMLButtonElement>('.stop').forEach((b) =>
+      b.addEventListener('click', () => openStop(Number(b.dataset.day), Number(b.dataset.idx))),
+    );
+    // Sayfadaki "Kaç gün kalıyorsun?" gibi başka yerlerden gün seçmek için
+    root.addEventListener('showday', (e) => showDay((e as CustomEvent<number>).detail));
+
+    showDay(0);
+  });
+</script>

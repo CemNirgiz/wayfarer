@@ -1,7 +1,8 @@
 ---
 import Base from '../../layouts/Base.astro';
 import cities from '../../data/cities.json';
-import { languages, t, loc, url, type Lang } from '../../i18n/ui';
+import { passports, visa } from '../../lib/guide';
+import { languages, t, loc, fmt, url, type Lang } from '../../i18n/ui';
 
 export function getStaticPaths() {
   return languages.map((lang) => ({ params: { lang } }));
@@ -10,11 +11,14 @@ export function getStaticPaths() {
 const lang = Astro.params.lang as Lang;
 const vibes = ['walkable', 'historical', 'modern', 'nightlife'];
 const dayOptions = ['1', '2', '3', '4', '5+'];
+const countries = [...new Map(cities.map((c) => [c.countryCode, loc(c.country, lang)])).entries()];
+const visaText = { 'visa-free': t(lang, 'visa-free'), 'e-visa': t(lang, 'e-visa'), visa: t(lang, 'visa'), check: t(lang, 'visaCheck') };
 ---
 
 <Base lang={lang} title={`Wayfarer · ${t(lang, 'heroTitle')}`}>
-  <section style="display:flex;flex-direction:column;gap:28px">
-    <div style="max-width:640px;display:flex;flex-direction:column;gap:14px">
+  <section class="stack">
+    <div class="stack tight" style="max-width:640px">
+      <span class="label">{t(lang, 'startHere')}</span>
       <h1>{t(lang, 'heroTitle')}</h1>
       <p class="muted" style="font-size:1.2rem;margin:0">{t(lang, 'heroSub')}</p>
     </div>
@@ -23,10 +27,8 @@ const dayOptions = ['1', '2', '3', '4', '5+'];
       <div>
         <label class="label" for="passport">1 · {t(lang, 'passport')}</label>
         <select id="passport">
-          <option>{t(lang, 'choosePassport')}</option>
-          <option value="RU">Russia</option>
-          <option value="TR">Türkiye</option>
-          <option value="GB">United Kingdom</option>
+          <option value="">{t(lang, 'choosePassport')}</option>
+          {passports(lang).map((p) => <option value={p.code}>{p.name}</option>)}
         </select>
       </div>
       <div>
@@ -41,12 +43,21 @@ const dayOptions = ['1', '2', '3', '4', '5+'];
           {vibes.map((v) => <button type="button" class="chip" data-vibe={v}>{t(lang, v)}</button>)}
         </div>
       </div>
+      <div class="end">
+        <a class="btn wide" href="#results" id="showBtn" data-tpl={t(lang, 'showPlaces')}>{fmt(t(lang, 'showPlaces'), { n: cities.length })}</a>
+      </div>
     </div>
   </section>
 
-  <section style="display:flex;flex-direction:column;gap:24px">
-    <h2><span id="count">{cities.length}</span> {t(lang, 'matches')}</h2>
-    <div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(300px,1fr))">
+  <section class="stack" id="results">
+    <div class="row between">
+      <h2><span id="count">{cities.length}</span> {t(lang, 'matches')}</h2>
+      <div class="row" id="countryChips">
+        <button type="button" class="chip on" data-country="">{t(lang, 'allCountries')}</button>
+        {countries.map(([code, nm]) => <button type="button" class="chip" data-country={code}>{nm}</button>)}
+      </div>
+    </div>
+    <div class="grid cols-300" id="cards" data-visa={JSON.stringify(visa)} data-text={JSON.stringify(visaText)}>
       {
         cities.map((c) => (
           <a
@@ -55,6 +66,7 @@ const dayOptions = ['1', '2', '3', '4', '5+'];
             data-vibes={c.vibes.join(' ')}
             data-min={c.days[0]}
             data-max={c.days[1]}
+            data-country={c.countryCode}
           >
             <div class="banner" style={`background:${c.color}`}>
               <strong>{loc(c.name, lang)}</strong>
@@ -62,9 +74,9 @@ const dayOptions = ['1', '2', '3', '4', '5+'];
             </div>
             <div class="body">
               <div class="row">{c.vibes.map((v) => <span class="pill">{t(lang, v)}</span>)}</div>
-              <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap">
+              <div class="row between">
                 <span class="muted">{t(lang, 'bestFor')} {c.days[0]}–{c.days[1]} {t(lang, 'daysWord')}</span>
-                <span class="pill">{c.live ? t(lang, 'visaCheck') : t(lang, 'soon')}</span>
+                {c.live ? <span class="pill visa">{t(lang, 'visaCheck')}</span> : <span class="pill">{t(lang, 'soon')}</span>}
               </div>
             </div>
           </a>
@@ -77,7 +89,13 @@ const dayOptions = ['1', '2', '3', '4', '5+'];
 <script>
   const cards = Array.from(document.querySelectorAll<HTMLElement>('.dest'));
   const count = document.getElementById('count')!;
+  const showBtn = document.getElementById('showBtn')!;
+  const wrap = document.getElementById('cards')!;
+  const visa = JSON.parse(wrap.dataset.visa!) as Record<string, Record<string, { status: string }>>;
+  const tx = JSON.parse(wrap.dataset.text!) as Record<string, string>;
+  const pp = document.getElementById('passport') as HTMLSelectElement;
   let day = 3;
+  let country = '';
   const vibes = new Set<string>();
 
   function apply() {
@@ -88,29 +106,51 @@ const dayOptions = ['1', '2', '3', '4', '5+'];
       const cv = (card.dataset.vibes ?? '').split(' ');
       const okDay = day >= 5 ? max >= 5 : day >= min - 1 && day <= max;
       const okVibe = vibes.size === 0 || cv.some((v) => vibes.has(v));
-      const show = okDay && okVibe;
+      const okCountry = !country || card.dataset.country === country;
+      const show = okDay && okVibe && okCountry;
       card.classList.toggle('hidden', !show);
       if (show) n++;
     }
     count.textContent = String(n);
+    showBtn.textContent = showBtn.dataset.tpl!.replace('{n}', String(n));
   }
 
-  document.getElementById('dayChips')!.addEventListener('click', (e) => {
-    const b = (e.target as HTMLElement).closest<HTMLButtonElement>('button[data-day]');
-    if (!b) return;
+  function applyVisa() {
+    for (const card of cards) {
+      const badge = card.querySelector<HTMLElement>('.visa');
+      if (!badge) continue;
+      const s = visa[pp.value]?.[card.dataset.country!]?.status;
+      badge.textContent = s ? tx[s] ?? s : tx.check;
+      badge.classList.toggle('ok', !!s);
+    }
+  }
+
+  const pick = (id: string, attr: string, fn: (b: HTMLButtonElement) => void) =>
+    document.getElementById(id)!.addEventListener('click', (e) => {
+      const b = (e.target as HTMLElement).closest<HTMLButtonElement>(`button[${attr}]`);
+      if (b) { fn(b); apply(); }
+    });
+
+  pick('dayChips', 'data-day', (b) => {
     day = Number(b.dataset.day);
     document.querySelectorAll('#dayChips .chip').forEach((c) => c.classList.toggle('on', c === b));
-    apply();
   });
-
-  document.getElementById('vibeChips')!.addEventListener('click', (e) => {
-    const b = (e.target as HTMLElement).closest<HTMLButtonElement>('button[data-vibe]');
-    if (!b) return;
+  pick('vibeChips', 'data-vibe', (b) => {
     const v = b.dataset.vibe!;
     vibes.has(v) ? vibes.delete(v) : vibes.add(v);
     b.classList.toggle('on', vibes.has(v));
-    apply();
+  });
+  pick('countryChips', 'data-country', (b) => {
+    country = b.dataset.country!;
+    document.querySelectorAll('#countryChips .chip').forEach((c) => c.classList.toggle('on', c === b));
+  });
+
+  try { pp.value = localStorage.getItem('passport') ?? ''; } catch {}
+  pp.addEventListener('change', () => {
+    try { localStorage.setItem('passport', pp.value); } catch {}
+    applyVisa();
   });
 
   apply();
+  applyVisa();
 </script>
