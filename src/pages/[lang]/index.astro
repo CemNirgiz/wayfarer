@@ -2,7 +2,8 @@
 import Base from '../../layouts/Base.astro';
 import Ph from '../../components/Ph.astro';
 import cities from '../../data/cities.json';
-import { guides, passports, monthYear } from '../../lib/guide';
+import top from '../../data/top-cities.json';
+import { guides, passports } from '../../lib/guide';
 import { languages, t, loc, fmt, url, type Lang } from '../../i18n/ui';
 
 export function getStaticPaths() {
@@ -11,12 +12,6 @@ export function getStaticPaths() {
 
 const lang = Astro.params.lang as Lang;
 const live = cities.filter((c) => c.live && guides[c.slug]);
-const first = live[0];
-
-// Sayılar verinin kendisinden gelir; şehir eklendikçe kendiliğinden güncellenir.
-const nRoutes = live.reduce((n, c) => n + guides[c.slug].days.length, 0);
-const nStops = live.reduce((n, c) => n + Object.keys(guides[c.slug].places).length, 0);
-const checked = live.map((c) => guides[c.slug].checked).sort().at(-1)!;
 
 // Her şehrin ilk iki günü, şehirler sırayla karışık.
 const routes = [0, 1].flatMap((i) =>
@@ -27,57 +22,39 @@ const tastes = [0, 1, 2].flatMap((i) =>
   live.map((c) => ({ city: c, e: guides[c.slug].eat[i] })).filter((x) => x.e),
 );
 
-const steps = [1, 2, 3].map((i) => ({ n: i, title: t(lang, `step${i}T`), text: t(lang, `step${i}`) }));
-const trust = [1, 2, 3].map((i) => ({ title: t(lang, `trust${i}T`), text: t(lang, `trust${i}`) }));
+const region = new Intl.DisplayNames([lang], { type: 'region' });
+const million = new Intl.NumberFormat(lang, { notation: 'compact', maximumFractionDigits: 1 });
+const liveSlugs = new Set(live.map((c) => c.slug));
+const tones = ['#0B2545', '#0B7F8C', '#C2410C', '#B0306B'];
 ---
 
 <Base lang={lang} title={`Wayfarer · ${t(lang, 'homeTitle')}`} description={t(lang, 'metaHome')}>
   <section class="home-hero">
     <div class="stack">
-      <span class="label">{t(lang, 'homeKicker')}</span>
       <h1>{t(lang, 'homeTitle')}</h1>
       <p class="lead muted">{t(lang, 'homeSub')}</p>
-      <div class="row">
-        <a class="btn" href={url(`${lang}/destinations/`)}>{t(lang, 'ctaFind')}</a>
-        <a class="chip" href={url(`${lang}/${first.slug}/`)}>{fmt(t(lang, 'ctaGuide'), { city: loc(first.name, lang) })}</a>
-      </div>
+      <form class="quick" method="get" action={url(`${lang}/destinations/`)}>
+        <label class="field">
+          <span class="label">{t(lang, 'passport')}</span>
+          <select name="passport" id="qPassport">
+            <option value="">{t(lang, 'choosePassport')}</option>
+            {passports(lang).map((p) => <option value={p.code}>{p.name}</option>)}
+          </select>
+        </label>
+        <label class="field narrow">
+          <span class="label">{t(lang, 'days')}</span>
+          <select name="days">
+            {['1', '2', '3', '4', '5'].map((d) => <option value={d} selected={d === '3'}>{d === '5' ? '5+' : d}</option>)}
+          </select>
+        </label>
+        <button class="btn" type="submit">{t(lang, 'showMatches')}</button>
+      </form>
     </div>
     <Ph label={t(lang, 'phHero')} ratio="5/4" tone="#0B2545" class="hero-ph" />
   </section>
 
-  <form class="card quick" method="get" action={url(`${lang}/destinations/`)}>
-    <strong class="quick-title">{t(lang, 'quickTitle')}</strong>
-    <label class="field">
-      <span class="label">{t(lang, 'passport')}</span>
-      <select name="passport" id="qPassport">
-        <option value="">{t(lang, 'choosePassport')}</option>
-        {passports(lang).map((p) => <option value={p.code}>{p.name}</option>)}
-      </select>
-    </label>
-    <label class="field">
-      <span class="label">{t(lang, 'howManyDays')}</span>
-      <select name="days">
-        {['1', '2', '3', '4', '5'].map((d) => <option value={d} selected={d === '3'}>{d === '5' ? '5+' : d}</option>)}
-      </select>
-    </label>
-    <button class="btn" type="submit">{t(lang, 'showMatches')}</button>
-  </form>
-
-  <section class="numbers">
-    <div><strong>{live.length}</strong><span>{t(lang, 'statCities')}</span></div>
-    <div><strong>{nRoutes}</strong><span>{t(lang, 'statRoutes')}</span></div>
-    <div><strong>{nStops}</strong><span>{t(lang, 'statStops')}</span></div>
-    <div><strong>{monthYear(checked, lang)}</strong><span>{t(lang, 'statChecked')}</span></div>
-  </section>
-
   <section class="stack">
-    <div class="row between end-y">
-      <div class="stack tight">
-        <h2>{t(lang, 'featured')}</h2>
-        <p class="muted" style="margin:0">{t(lang, 'featuredSub')}</p>
-      </div>
-      <a class="link" href={url(`${lang}/destinations/`)}>{t(lang, 'seeAll')}</a>
-    </div>
+    <h2>{t(lang, 'featured')}</h2>
     <div class="grid cols-300">
       {
         live.map((c) => (
@@ -102,16 +79,30 @@ const trust = [1, 2, 3].map((i) => ({ title: t(lang, `trust${i}T`), text: t(lang
   </section>
 
   <section class="stack">
-    <h2>{t(lang, 'howTitle')}</h2>
-    <ol class="steps">
+    <div class="stack tight">
+      <h2>{t(lang, 'topTitle')}</h2>
+      <p class="muted small" style="margin:0">{fmt(t(lang, 'topNote'), { y: top.year })}</p>
+    </div>
+    <ol class="top10">
       {
-        steps.map((s) => (
-          <li class="card pad">
-            <span class="step-n">{s.n}</span>
-            <h3>{s.title}</h3>
-            <p class="muted">{s.text}</p>
-          </li>
-        ))
+        top.cities.map((c, i) => {
+          const ready = !!c.slug && liveSlugs.has(c.slug);
+          const Tag = ready ? 'a' : 'div';
+          return (
+            <li>
+              <Tag class="card topcity" href={ready ? url(`${lang}/${c.slug}/`) : undefined}>
+                <Ph label={loc(c.name, lang)} ratio="4/3" tone={tones[i % tones.length]} />
+                <span class="rank">{i + 1}</span>
+                <div class="body">
+                  <strong>{loc(c.name, lang)}</strong>
+                  <span class="muted small">{region.of(c.country)}</span>
+                  <span class="small">{fmt(t(lang, 'visitors'), { n: million.format(c.arrivals * 1e6) })}</span>
+                  <span class:list={['pill', { ok: ready }]}>{ready ? t(lang, 'guideReady') : t(lang, 'soon')}</span>
+                </div>
+              </Tag>
+            </li>
+          );
+        })
       }
     </ol>
   </section>
@@ -135,10 +126,7 @@ const trust = [1, 2, 3].map((i) => ({ title: t(lang, `trust${i}T`), text: t(lang
   </section>
 
   <section class="stack">
-    <div class="stack tight">
-      <h2>{t(lang, 'tasteTitle')}</h2>
-      <p class="muted" style="margin:0">{t(lang, 'tasteSub')}</p>
-    </div>
+    <h2>{t(lang, 'tasteTitle')}</h2>
     <div class="grid cols-180">
       {
         tastes.map(({ city, e }) => (
@@ -152,21 +140,6 @@ const trust = [1, 2, 3].map((i) => ({ title: t(lang, `trust${i}T`), text: t(lang
         ))
       }
     </div>
-  </section>
-
-  <section class="card stack trust">
-    <h2>{t(lang, 'trustTitle')}</h2>
-    <div class="trust-grid">
-      {
-        trust.map((x) => (
-          <div class="stack tight">
-            <strong>{x.title}</strong>
-            <p>{x.text}</p>
-          </div>
-        ))
-      }
-    </div>
-    <a class="chip" href={url(`${lang}/about/`)}>{t(lang, 'readMore')}</a>
   </section>
 </Base>
 

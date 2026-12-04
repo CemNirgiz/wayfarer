@@ -1,0 +1,16 @@
+{
+  "_source": "Euromonitor International, Top 100 City Destinations Index 2025 (Dec 2025): international arrivals in 2025, millions. Press coverage: Statista, Time Out. 2026 figures not published yet.",
+  "year": 2025,
+  "cities": [
+    { "name": { "en": "Bangkok", "tr": "Bangkok", "ru": "Бангкок" }, "country": "TH", "arrivals": 30.3 },
+    { "name": { "en": "Hong Kong", "tr": "Hong Kong", "ru": "Гонконг" }, "country": "CN", "arrivals": 23.2 },
+    { "name": { "en": "London", "tr": "Londra", "ru": "Лондон" }, "country": "GB", "arrivals": 22.7 },
+    { "name": { "en": "Macao", "tr": "Makao", "ru": "Макао" }, "country": "CN", "arrivals": 20.4 },
+    { "name": { "en": "Istanbul", "tr": "İstanbul", "ru": "Стамбул" }, "country": "TR", "arrivals": 19.7, "slug": "istanbul" },
+    { "name": { "en": "Dubai", "tr": "Dubai", "ru": "Дубай" }, "country": "AE", "arrivals": 19.5 },
+    { "name": { "en": "Mecca", "tr": "Mekke", "ru": "Мекка" }, "country": "SA", "arrivals": 18.7 },
+    { "name": { "en": "Antalya", "tr": "Antalya", "ru": "Анталья" }, "country": "TR", "arrivals": 18.6 },
+    { "name": { "en": "Paris", "tr": "Paris", "ru": "Париж" }, "country": "FR", "arrivals": 18.3, "slug": "paris" },
+    { "name": { "en": "Kuala Lumpur", "tr": "Kuala Lumpur", "ru": "Куала-Лумпур" }, "country": "MY", "arrivals": 17.3 }
+  ]
+}
