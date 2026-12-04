@@ -3,17 +3,19 @@
 // Şehir sayfasında tüm günlerle (sekmeli), gün sayfasında tek günle kullanılır.
 import { t, fmt, type Lang } from '../i18n/ui';
 
-export interface Place { name: string; info: string; lat: number; lng: number; tips: string[] }
+export interface Place { name: string; info: string; lat: number; lng: number; tips: string[]; img: string }
 interface Props {
   lang: Lang;
   places: Record<string, Place>;
   days: { title: string; stops: { id: string; time: string }[] }[];
   tabs?: boolean;
   gmaps?: string[];
+  center?: number[];
 }
-const { lang, places, days, tabs = true, gmaps = [] } = Astro.props;
+const { lang, places, days, tabs = true, gmaps = [], center = [41.015, 28.97] } = Astro.props;
 const data = {
   places,
+  center,
   days: days.map((d) => d.stops.map((s) => s.id)),
   text: { next: t(lang, 'nextStop'), last: t(lang, 'lastStop') },
 };
@@ -42,6 +44,7 @@ const data = {
               <li>
                 <button type="button" class="stop" data-id={s.id} data-day={i} data-idx={j}>
                   <span class="n">{j + 1}</span>
+                  <img class="thumb" src={places[s.id].img} alt="" width="56" height="38" loading="lazy" />
                   {places[s.id].name}
                   <span class="time">{s.time}</span>
                 </button>
@@ -59,6 +62,7 @@ const data = {
 
   <dialog class="place">
     <button type="button" class="x" data-close aria-label={t(lang, 'close')}>×</button>
+    <img class="hero-img" data-f="img" alt="" width="600" height="400" />
     <div class="in">
       <span class="label" data-f="label"></span>
       <h2 data-f="name"></h2>
@@ -85,14 +89,14 @@ const data = {
     iconSize: [25, 41], iconAnchor: [12, 41], tooltipAnchor: [16, -28], shadowSize: [41, 41],
   });
 
-  type P = { name: string; info: string; lat: number; lng: number; tips: string[] };
+  type P = { name: string; info: string; lat: number; lng: number; tips: string[]; img: string };
   const fill = (s: string, v: string) => s.replace('{s}', v);
 
   document.querySelectorAll<HTMLElement>('.routemap').forEach((root) => {
-    const { places, days, text } = JSON.parse(root.dataset.route!) as {
-      places: Record<string, P>; days: string[][]; text: { next: string; last: string };
+    const { places, days, text, center } = JSON.parse(root.dataset.route!) as {
+      places: Record<string, P>; days: string[][]; text: { next: string; last: string }; center: [number, number];
     };
-    const map = L.map(root.querySelector<HTMLElement>('.map')!, { scrollWheelZoom: false }).setView([41.015, 28.97], 13);
+    const map = L.map(root.querySelector<HTMLElement>('.map')!, { scrollWheelZoom: false }).setView(center, 13);
     L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', { attribution: '© OpenStreetMap', maxZoom: 19 }).addTo(map);
     const layer = L.layerGroup().addTo(map);
 
@@ -104,6 +108,9 @@ const data = {
       cur = { day, idx };
       const p = places[days[day][idx]];
       f('label').textContent = `${idx + 1} / ${days[day].length}`;
+      const im = f('img') as HTMLImageElement;
+      im.src = p.img;
+      im.alt = p.name;
       f('name').textContent = p.name;
       f('info').textContent = p.info;
       f('tips').replaceChildren(...p.tips.map((tip) => Object.assign(document.createElement('span'), { className: 'pill', textContent: tip })));

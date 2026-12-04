@@ -6,3 +6,4 @@ dist/
 .env.*
 npm-debug.log*
 wayfarer-local.zip
+__pycache__/

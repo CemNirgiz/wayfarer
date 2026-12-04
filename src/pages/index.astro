@@ -1,14 +1,20 @@
 ---
-// Kök adres varsayılan dile (İngilizce) yönlendirir.
-const target = `${import.meta.env.BASE_URL.replace(/\/?$/, '/')}en/`;
+// Kök adres: tarayıcı dili Türkçe veya Rusçaysa o dile, değilse İngilizceye yönlendirir.
+const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
+const target = `${base}en/`;
 ---
 <!doctype html>
 <html lang="en">
   <head>
     <meta charset="utf-8" />
-    <meta http-equiv="refresh" content={`0; url=${target}`} />
-    <link rel="canonical" href={target} />
     <title>Wayfarer</title>
+    <meta name="robots" content="noindex" />
+    <link rel="canonical" href={target} />
+    <script is:inline define:vars={{ base }}>
+      var l = (navigator.language || 'en').slice(0, 2).toLowerCase();
+      location.replace(base + (l === 'tr' || l === 'ru' ? l : 'en') + '/');
+    </script>
+    <noscript><meta http-equiv="refresh" content={`0; url=${target}`} /></noscript>
   </head>
   <body><a href={target}>Wayfarer</a></body>
 </html>

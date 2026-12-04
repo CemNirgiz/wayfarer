@@ -1,7 +1,4 @@
----
-const { label } = Astro.props;
----
-<svg viewBox="0 0 560 420" role="img" aria-label={label} class="skyline">
+<svg viewBox="0 0 560 420" role="img" aria-label="Istanbul skyline at sunset" xmlns="http://www.w3.org/2000/svg">
 <rect width="560" height="420" fill="#0B2545"></rect>
 <circle cx="400" cy="150" r="70" fill="#F2A65A"></circle>
 <path d="M0 300 Q140 120 260 300Z" fill="#0F3158"></path>

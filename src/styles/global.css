@@ -167,3 +167,33 @@ dialog .row .btn { margin: 0; }
   .follow, .dark, .pad, .filters { padding: 24px; }
   .routemap .map { height: 320px; }
 }
+
+/* ---- Görseller ve yayın öncesi eklemeler ---- */
+img { max-width: 100%; }
+.cover { width: 100%; height: 150px; object-fit: cover; display: block; }
+.cover.tall { height: 200px; }
+.dest .banner { height: auto; min-height: 76px; }
+.routecard .title { font: 800 1.35rem 'Plus Jakarta Sans', sans-serif; color: var(--navy); line-height: 1.2; }
+.thumb { width: 56px; height: 38px; border-radius: 8px; object-fit: cover; flex: none; }
+.food { width: 96px; height: 64px; border-radius: 12px; object-fit: cover; flex: none; }
+.line .link { margin-top: 4px; }
+dialog { overflow: hidden; }
+dialog .hero-img { width: 100%; height: 220px; object-fit: cover; display: block; }
+.badge.no, .pill.no { background: #fbe5dc; color: #8a2b0e; }
+.sources h3 { font-size: 1.1rem; }
+.sources ul { margin: 0; padding-left: 20px; color: var(--muted); font-size: 14px; display: flex; flex-direction: column; gap: 4px; }
+.sources a { text-decoration: underline; }
+.prose { max-width: 720px; display: flex; flex-direction: column; gap: 16px; }
+.prose h2 { font-size: 1.5rem; margin-top: 16px; }
+.prose p { margin: 0; line-height: 1.7; }
+.prose .lead { font-size: 1.2rem; color: #3a4756; }
+.prose a { text-decoration: underline; color: var(--orange); }
+footer { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+footer a { text-decoration: underline; }
+.skip { position: absolute; left: -999px; top: 8px; background: #fff; padding: 8px 12px; border-radius: 8px; z-index: 10; }
+.skip:focus { left: 8px; }
+:focus-visible { outline: 3px solid var(--orange); outline-offset: 2px; }
+@media (max-width: 560px) {
+  .food { width: 72px; height: 48px; }
+  .thumb { display: none; }
+}

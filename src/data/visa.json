@@ -1,27 +1,143 @@
 {
-  "_readme": "Vize verisi: pasaport ülkesi -> gidilen ülke kodu. Resmî kaynaktan doldur. status: 'visa-free' | 'e-visa' | 'visa'. maxDays: sayı. checked: son kontrol tarihi (YYYY-AA-GG). url: resmî kaynak. status boş olan kayıtlar sitede 'Henüz kontrol edilmedi' olarak görünür.",
+  "_readme": "Pasaport -> gidilen ülke. status: visa-free | e-visa | visa | eu | home. maxDays: 180 gün içinde kalınabilecek gün. checked: son kontrol. Kaynaklar: mfa.gov.tr, france-visas.gouv.fr, ikincil kaynaklar (passportindex.org bu ortamdan açılamadı). Seyahatten önce resmî kaynaktan kontrol edilmelidir.",
   "RU": {
     "TR": {
-      "status": "",
+      "status": "visa-free",
+      "maxDays": 60,
+      "checked": "2026-12-04",
+      "url": "https://www.mfa.gov.tr/visa-information-for-foreigners.en.mfa"
+    },
+    "FR": {
+      "status": "visa",
       "maxDays": null,
-      "checked": "",
-      "url": ""
-    }
-  },
-  "GB": {
-    "TR": {
-      "status": "",
-      "maxDays": null,
-      "checked": "",
-      "url": ""
+      "checked": "2026-12-04",
+      "url": "https://france-visas.gouv.fr/"
     }
   },
   "TR": {
     "TR": {
-      "status": "",
+      "status": "home",
       "maxDays": null,
-      "checked": "",
+      "checked": "2026-12-04",
       "url": ""
+    },
+    "FR": {
+      "status": "visa",
+      "maxDays": null,
+      "checked": "2026-12-04",
+      "url": "https://france-visas.gouv.fr/"
+    }
+  },
+  "GB": {
+    "TR": {
+      "status": "visa-free",
+      "maxDays": 90,
+      "checked": "2026-12-04",
+      "url": "https://www.mfa.gov.tr/visa-information-for-foreigners.en.mfa"
+    },
+    "FR": {
+      "status": "visa-free",
+      "maxDays": 90,
+      "checked": "2026-12-04",
+      "url": "https://france-visas.gouv.fr/"
+    }
+  },
+  "US": {
+    "TR": {
+      "status": "visa-free",
+      "maxDays": 90,
+      "checked": "2026-12-04",
+      "url": "https://www.mfa.gov.tr/visa-information-for-foreigners.en.mfa"
+    },
+    "FR": {
+      "status": "visa-free",
+      "maxDays": 90,
+      "checked": "2026-12-04",
+      "url": "https://france-visas.gouv.fr/"
+    }
+  },
+  "DE": {
+    "TR": {
+      "status": "visa-free",
+      "maxDays": 90,
+      "checked": "2026-12-04",
+      "url": "https://www.mfa.gov.tr/visa-information-for-foreigners.en.mfa"
+    },
+    "FR": {
+      "status": "eu",
+      "maxDays": null,
+      "checked": "2026-12-04",
+      "url": "https://france-visas.gouv.fr/"
+    }
+  },
+  "UA": {
+    "TR": {
+      "status": "visa-free",
+      "maxDays": 90,
+      "checked": "2026-12-04",
+      "url": "https://www.mfa.gov.tr/visa-information-for-foreigners.en.mfa"
+    },
+    "FR": {
+      "status": "visa-free",
+      "maxDays": 90,
+      "checked": "2026-12-04",
+      "url": "https://france-visas.gouv.fr/"
+    }
+  },
+  "KZ": {
+    "TR": {
+      "status": "visa-free",
+      "maxDays": 90,
+      "checked": "2026-12-04",
+      "url": "https://www.mfa.gov.tr/visa-information-for-foreigners.en.mfa"
+    },
+    "FR": {
+      "status": "visa",
+      "maxDays": null,
+      "checked": "2026-12-04",
+      "url": "https://france-visas.gouv.fr/"
+    }
+  },
+  "AZ": {
+    "TR": {
+      "status": "visa-free",
+      "maxDays": 90,
+      "checked": "2026-12-04",
+      "url": "https://www.mfa.gov.tr/visa-information-for-foreigners.en.mfa"
+    },
+    "FR": {
+      "status": "visa",
+      "maxDays": null,
+      "checked": "2026-12-04",
+      "url": "https://france-visas.gouv.fr/"
+    }
+  },
+  "IN": {
+    "TR": {
+      "status": "e-visa",
+      "maxDays": 30,
+      "checked": "2026-12-04",
+      "url": "https://www.mfa.gov.tr/visa-information-for-foreigners.en.mfa"
+    },
+    "FR": {
+      "status": "visa",
+      "maxDays": null,
+      "checked": "2026-12-04",
+      "url": "https://france-visas.gouv.fr/"
+    }
+  },
+  "CN": {
+    "TR": {
+      "status": "visa-free",
+      "maxDays": 90,
+      "checked": "2026-12-04",
+      "url": "https://www.mfa.gov.tr/visa-information-for-foreigners.en.mfa"
+    },
+    "FR": {
+      "status": "visa",
+      "maxDays": null,
+      "checked": "2026-12-04",
+      "url": "https://france-visas.gouv.fr/"
     }
   }
 }

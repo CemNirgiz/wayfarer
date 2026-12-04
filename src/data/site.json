@@ -1,8 +1,18 @@
 {
-  "_readme": "Sosyal medya linklerini buraya ekle. Boş bırakılan link sitede tıklanamaz görünür.",
+  "_readme": "Sosyal medya linkleri ve iletişim e-postası. Boş link sitede tıklanamaz görünür; boş e-posta gösterilmez.",
   "social": [
-    { "name": "Instagram", "url": "" },
-    { "name": "TikTok", "url": "" },
-    { "name": "YouTube", "url": "" }
-  ]
+    {
+      "name": "Instagram",
+      "url": ""
+    },
+    {
+      "name": "TikTok",
+      "url": ""
+    },
+    {
+      "name": "YouTube",
+      "url": ""
+    }
+  ],
+  "email": ""
 }

@@ -3,7 +3,7 @@ import Base from '../../../layouts/Base.astro';
 import RouteMap from '../../../components/RouteMap.astro';
 import cities from '../../../data/cities.json';
 import { guides, localPlaces, localDays, gmapsRoute } from '../../../lib/guide';
-import { languages, t, loc, url, type Lang } from '../../../i18n/ui';
+import { languages, t, loc, fmt, url, type Lang } from '../../../i18n/ui';
 
 export function getStaticPaths() {
   return languages.flatMap((lang) =>
@@ -23,9 +23,10 @@ const days = localDays(g, lang);
 const day = days[i];
 const title = `${t(lang, 'day')} ${i + 1} · ${day.title}`;
 const total = g.days.length;
+const description = fmt(t(lang, 'metaDay'), { title, city: name });
 ---
 
-<Base lang={lang} title={`${title} · ${name} · Wayfarer`} path={`${slug}/day-${i + 1}/`}>
+<Base lang={lang} title={`${title} · ${name} · Wayfarer`} description={description} path={`${slug}/day-${i + 1}/`} image={`og-${slug}.png`}>
   <nav class="crumbs muted" aria-label="Breadcrumb">
     <a href={url(`${lang}/`)}>Wayfarer</a><span>›</span>
     <a href={url(`${lang}/${slug}/`)}>{name}</a><span>›</span>
@@ -35,7 +36,7 @@ const total = g.days.length;
   <section class="stack">
     <span class="label">{loc(g.days[i].duration, lang)}</span>
     <h1>{title}</h1>
-    <RouteMap lang={lang} places={localPlaces(g, lang)} days={[day]} tabs={false} gmaps={[gmapsRoute(g, i)]} />
+    <RouteMap lang={lang} places={localPlaces(slug, g, lang)} days={[day]} tabs={false} gmaps={[gmapsRoute(g, i)]} center={g.center} />
   </section>
 
   <nav class="row" aria-label={t(lang, 'allRoutes')}>

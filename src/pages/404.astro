@@ -1,0 +1,18 @@
+---
+import Base from '../layouts/Base.astro';
+import { t, url } from '../i18n/ui';
+const lang = 'en';
+---
+
+<Base lang={lang} title={`${t(lang, 'notFound')} · Wayfarer`} noindex>
+  <section class="stack" style="padding:48px 0">
+    <span class="label">404</span>
+    <h1>{t(lang, 'notFound')}</h1>
+    <p class="muted">{t(lang, 'notFoundSub')} · {t('tr', 'notFoundSub')} · {t('ru', 'notFoundSub')}</p>
+    <div class="row">
+      <a class="btn" href={url('en/')}>{t('en', 'homeLink')}</a>
+      <a class="chip" href={url('tr/')}>{t('tr', 'homeLink')}</a>
+      <a class="chip" href={url('ru/')}>{t('ru', 'homeLink')}</a>
+    </div>
+  </section>
+</Base>

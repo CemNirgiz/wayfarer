@@ -37,35 +37,52 @@ npm run build
 ## Klasörler
 
 ```
-src/data/cities.json      Ana sayfadaki şehir kartları (countryCode vize için kullanılır)
-src/data/istanbul.json    İstanbul: duraklar, günler, maliyet, ulaşım, güvenlik, etkinlikler,
-                          kalacak yerler, turlar, araç kiralama
-src/data/visa.json        Vize verisi (pasaport -> ülke). Boşsa "Henüz kontrol edilmedi" görünür
-src/data/site.json        Sosyal medya linkleri
-src/lib/guide.ts          Rehber listesi ve yardımcılar (yeni şehir buraya eklenir)
-src/i18n/ui.ts            Arayüz metinleri (en, tr, ru)
-src/components/           Harita/rota, sosyal medya bandı, şehir çizimi
-src/pages/[lang]/         Ana sayfa, şehir sayfası ve gün sayfaları (/tr/istanbul/day-1/)
+src/data/cities.json        Ana sayfadaki şehir kartları (countryCode vize için kullanılır)
+src/data/istanbul.json      Şehir rehberleri (ELLE DÜZENLEME: scripts/content/ içinden üretilir)
+src/data/paris.json
+src/data/visa.json          Vize verisi (pasaport -> ülke), kontrol tarihi ve resmî kaynaklar
+src/data/site.json          Sosyal medya linkleri ve iletişim e-postası
+src/lib/guide.ts            Rehber listesi ve yardımcılar (yeni şehir buraya eklenir)
+src/i18n/ui.ts              Arayüz metinleri (en, tr, ru)
+src/pages/[lang]/           Ana sayfa, şehir, gün sayfaları, hakkında/açıklama sayfası
+scripts/content/            Şehir içerikleri (Python) -> src/data/*.json
+scripts/illustrations.py    Çizimler -> public/img/<şehir>/*.svg
+scripts/og-images.cjs       Paylaşım görselleri -> public/og*.png
 ```
+
+## İçeriği güncellemek
+
+```bash
+python3 scripts/content/build.py
+```
+
+```bash
+PYTHONPATH=scripts python3 scripts/illustrations.py
+```
+
+```bash
+node scripts/og-images.cjs
+```
+
+İlki JSON verisini, ikincisi SVG çizimleri, üçüncüsü paylaşım görsellerini (Playwright gerekir) yeniden üretir.
 
 ## Yeni şehir eklemek
 
-1. `src/data/<sehir>.json` oluştur (istanbul.json ile aynı yapı).
-2. `src/lib/guide.ts` içindeki `guides` listesine ekle.
-3. `cities.json` içinde şehri `"live": true` yap.
+1. `scripts/content/<sehir>.py` oluştur (paris.py ile aynı yapı), `build.py` listesine ekle.
+2. Çizimleri `scripts/illustrations.py` içine ekle (her durak ve yemek için bir SVG).
+3. `src/lib/guide.ts` içindeki `guides` listesine ekle, `cities.json` içinde `"live": true` yap.
 
 ## Affiliate linkleri
 
-`istanbul.json` içinde `areas[].link`, `tours[].link` ve `car.link` alanları boş.
-Link eklendiğinde kart tıklanabilir olur ve link `rel="sponsored"` ile işaretlenir.
-Link yoksa "Rezervasyon linkleri yakında" yazar.
+`areas[].link` (Booking, semt filtreli), `tours[].link` (GetYourGuide) ve `car.link` (Discover Cars)
+şu an genel linkler, affiliate kimliği yok. Programlara katıldıktan sonra kendi linklerinle değiştir.
+Tüm dış ticari linkler `rel="sponsored noopener"` ile işaretlenir; açıklama sayfası `/<dil>/about/#affiliate`.
 
-## Henüz yapılmayanlar
+## Yayından önce kontrol
 
-- `[PRICE]`, `[TIME]`, `[WHERE]` gibi yer tutucular: gerçek ve tarihli verilerle doldur.
-- Vize verisi boş: resmî kaynaklardan doldur ve kontrol tarihini yaz.
-- Güvenlik, etkinlik ve "bilmekte fayda var" bilgilerini yayından önce doğrula.
+- Fiyatlar Aralık 2026 tarihli; TL fiyatları hızlı değişir, birkaç ayda bir güncelle (`checked` alanı).
+- Vize verisi resmî ve ikincil kaynaklardan derlendi; yayından önce resmî sitelerden doğrula.
 - Rusça ve Türkçe metinleri ana dili konuşan biri kontrol etmeli.
-- Koordinatlar yaklaşıktır, yayından önce haritada kontrol et.
-- Tasarımdaki KidZania kartı eklenmedi (açık olup olmadığı doğrulanamadı).
-- Durak penceresindeki fotoğraf alanı eklenmedi (gerçek fotoğraf yok).
+- Koordinatlar yaklaşıktır.
+- Görseller özgün vektör çizimlerdir (fotoğraf değil); istersen gerçek fotoğraflarla değiştirebilirsin.
+- GitHub Pages ticari kullanım için uygun değil: affiliate gelir başlamadan Cloudflare Pages'e taşı.

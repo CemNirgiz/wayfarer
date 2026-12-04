@@ -1,0 +1,69 @@
+---
+import Base from '../../layouts/Base.astro';
+import site from '../../data/site.json';
+import { languages, t, type Lang } from '../../i18n/ui';
+
+export function getStaticPaths() {
+  return languages.map((lang) => ({ params: { lang } }));
+}
+const lang = Astro.params.lang as Lang;
+
+// Bu sayfanın metinleri burada tutulur (yalnızca burada kullanılıyor).
+const C = {
+  en: {
+    title: 'About Wayfarer',
+    intro: 'Wayfarer is a small, independent travel guide. We make short, practical city plans: day-by-day routes, real prices and the things we wish we had known before.',
+    h1: 'How we check information',
+    p1: 'Prices, fares and rules come from official websites and recent travel sources, listed at the bottom of each guide with the month we checked them. Prices change often, especially in Türkiye, so always check before you book or travel. Visa information is a quick guide only: the official government website is always the final word.',
+    h2: 'Affiliate disclosure',
+    p2: 'Some links on this site (for example to hotel, tour or car rental websites) may be affiliate links. If you book through them, we may earn a small commission at no extra cost to you. This never changes what we recommend. Paid links are marked with rel="sponsored".',
+    h3: 'Privacy',
+    p3: 'We do not use cookies, ads or tracking. If you choose a passport, it is saved only in your own browser (localStorage) so the site remembers it. Maps are loaded from OpenStreetMap, which receives your IP address when map tiles load. External sites you visit through our links have their own privacy policies.',
+    h4: 'Illustrations',
+    p4: 'All illustrations on this site are original vector drawings made for Wayfarer. They are not photos.',
+    contact: 'Contact',
+  },
+  tr: {
+    title: 'Wayfarer hakkında',
+    intro: 'Wayfarer küçük ve bağımsız bir gezi rehberi. Kısa ve kullanışlı şehir planları hazırlıyoruz: günlük rotalar, gerçek fiyatlar ve gitmeden önce bilmek isteyeceğin şeyler.',
+    h1: 'Bilgileri nasıl kontrol ediyoruz',
+    p1: 'Fiyatlar, ulaşım ücretleri ve kurallar resmî sitelerden ve güncel gezi kaynaklarından gelir; her rehberin sonunda, kontrol ettiğimiz ayla birlikte listelenir. Fiyatlar, özellikle Türkiye\'de, sık değişir; rezervasyon veya seyahatten önce mutlaka kontrol et. Vize bilgileri yalnızca hızlı bir rehberdir: son söz her zaman resmî devlet sitesinindir.',
+    h2: 'Affiliate (ortaklık) açıklaması',
+    p2: 'Bu sitedeki bazı linkler (örneğin otel, tur veya araç kiralama sitelerine) affiliate linki olabilir. Bu linklerden rezervasyon yaparsan, sana ek maliyet olmadan küçük bir komisyon kazanabiliriz. Bu, önerilerimizi asla değiştirmez. Ücretli linkler rel="sponsored" ile işaretlenir.',
+    h3: 'Gizlilik',
+    p3: 'Çerez, reklam veya takip kullanmıyoruz. Bir pasaport seçersen, site hatırlasın diye yalnızca kendi tarayıcında (localStorage) saklanır. Haritalar OpenStreetMap\'ten yüklenir; harita parçaları yüklenirken OpenStreetMap IP adresini görür. Linklerimizle gittiğin dış sitelerin kendi gizlilik politikaları vardır.',
+    h4: 'Çizimler',
+    p4: 'Bu sitedeki tüm çizimler Wayfarer için hazırlanmış özgün vektör çizimlerdir. Fotoğraf değildir.',
+    contact: 'İletişim',
+  },
+  ru: {
+    title: 'О Wayfarer',
+    intro: 'Wayfarer — небольшой независимый путеводитель. Мы делаем короткие практичные планы поездок: маршруты по дням, реальные цены и то, что полезно знать заранее.',
+    h1: 'Как мы проверяем информацию',
+    p1: 'Цены, тарифы и правила берутся с официальных сайтов и из свежих источников; они перечислены внизу каждого путеводителя с месяцем проверки. Цены часто меняются, особенно в Турции, поэтому проверяйте их перед бронированием или поездкой. Информация о визах — лишь краткая справка: окончательное слово всегда за официальным государственным сайтом.',
+    h2: 'Партнёрские ссылки',
+    p2: 'Некоторые ссылки на сайте (например, на сайты отелей, экскурсий или проката авто) могут быть партнёрскими. Если вы бронируете через них, мы можем получить небольшую комиссию без доплаты с вашей стороны. Это не влияет на наши рекомендации. Платные ссылки помечены rel="sponsored".',
+    h3: 'Конфиденциальность',
+    p3: 'Мы не используем cookie, рекламу и трекеры. Если вы выбираете паспорт, он сохраняется только в вашем браузере (localStorage). Карты загружаются с OpenStreetMap, который видит ваш IP-адрес при загрузке карты. У внешних сайтов, на которые ведут наши ссылки, свои правила конфиденциальности.',
+    h4: 'Иллюстрации',
+    p4: 'Все иллюстрации на сайте — оригинальные векторные рисунки, сделанные для Wayfarer. Это не фотографии.',
+    contact: 'Контакты',
+  },
+}[lang];
+---
+
+<Base lang={lang} title={`${C.title} · Wayfarer`} description={C.intro} path="about/">
+  <article class="prose">
+    <h1>{C.title}</h1>
+    <p class="lead">{C.intro}</p>
+    <h2>{C.h1}</h2>
+    <p>{C.p1}</p>
+    <h2 id="affiliate">{C.h2}</h2>
+    <p>{C.p2}</p>
+    <h2 id="privacy">{C.h3}</h2>
+    <p>{C.p3}</p>
+    <h2>{C.h4}</h2>
+    <p>{C.p4}</p>
+    {site.email && (<><h2>{C.contact}</h2><p><a href={`mailto:${site.email}`}>{site.email}</a></p></>)}
+  </article>
+</Base>

@@ -1,0 +1,1518 @@
+{
+  "checked": "2026-12",
+  "center": [
+    48.8566,
+    2.3522
+  ],
+  "places": {
+    "notre-dame": {
+      "name": {
+        "en": "Notre-Dame",
+        "tr": "Notre-Dame Katedrali",
+        "ru": "Собор Парижской Богоматери"
+      },
+      "info": {
+        "en": "The Gothic cathedral reopened in December 2024 after the 2019 fire.",
+        "tr": "Gotik katedral, 2019 yangınından sonra Aralık 2024'te yeniden açıldı.",
+        "ru": "Готический собор вновь открылся в декабре 2024 года после пожара 2019 года."
+      },
+      "lat": 48.853,
+      "lng": 2.3499,
+      "tips": [
+        {
+          "en": "Free",
+          "tr": "Ücretsiz",
+          "ru": "Бесплатно"
+        },
+        {
+          "en": "Expect a queue",
+          "tr": "Kuyruk olabilir",
+          "ru": "Возможна очередь"
+        }
+      ]
+    },
+    "sainte-chapelle": {
+      "name": {
+        "en": "Sainte-Chapelle",
+        "tr": "Sainte-Chapelle",
+        "ru": "Сент-Шапель"
+      },
+      "info": {
+        "en": "A 13th-century royal chapel with walls made almost entirely of stained glass.",
+        "tr": "Duvarları neredeyse tamamen vitraydan oluşan 13. yüzyıl kraliyet şapeli.",
+        "ru": "Королевская капелла XIII века, стены которой почти целиком из витражей."
+      },
+      "lat": 48.8554,
+      "lng": 2.345,
+      "tips": [
+        {
+          "en": "€22 non-EU · €16 EU",
+          "tr": "AB dışı 22 € · AB 16 €",
+          "ru": "22 € вне ЕС · 16 € ЕС"
+        },
+        {
+          "en": "Security line",
+          "tr": "Güvenlik kontrolü",
+          "ru": "Досмотр на входе"
+        }
+      ]
+    },
+    "louvre": {
+      "name": {
+        "en": "Louvre",
+        "tr": "Louvre Müzesi",
+        "ru": "Лувр"
+      },
+      "info": {
+        "en": "The world's most visited museum: the Mona Lisa, the Venus de Milo and the glass pyramid.",
+        "tr": "Dünyanın en çok ziyaret edilen müzesi: Mona Lisa, Milo Venüsü ve cam piramit.",
+        "ru": "Самый посещаемый музей мира: «Мона Лиза», Венера Милосская и стеклянная пирамида."
+      },
+      "lat": 48.8606,
+      "lng": 2.3376,
+      "tips": [
+        {
+          "en": "€32 non-EU · €22 EU",
+          "tr": "AB dışı 32 € · AB 22 €",
+          "ru": "32 € вне ЕС · 22 € ЕС"
+        },
+        {
+          "en": "Book a time slot",
+          "tr": "Saatli bilet al",
+          "ru": "Бронируйте время"
+        },
+        {
+          "en": "Closed Tuesdays",
+          "tr": "Salı kapalı",
+          "ru": "Во вторник закрыт"
+        }
+      ]
+    },
+    "tuileries": {
+      "name": {
+        "en": "Tuileries Garden",
+        "tr": "Tuileries Bahçesi",
+        "ru": "Сад Тюильри"
+      },
+      "info": {
+        "en": "A formal garden between the Louvre and Place de la Concorde, with ponds and green chairs.",
+        "tr": "Louvre ile Concorde Meydanı arasında, havuzlu ve yeşil sandalyeli düzenli bahçe.",
+        "ru": "Регулярный сад между Лувром и площадью Согласия, с прудами и зелёными стульями."
+      },
+      "lat": 48.8635,
+      "lng": 2.327,
+      "tips": [
+        {
+          "en": "Free",
+          "tr": "Ücretsiz",
+          "ru": "Бесплатно"
+        }
+      ]
+    },
+    "arc-de-triomphe": {
+      "name": {
+        "en": "Arc de Triomphe",
+        "tr": "Zafer Takı",
+        "ru": "Триумфальная арка"
+      },
+      "info": {
+        "en": "Napoleon's arch at the top of the Champs-Élysées. 284 steps to the roof terrace.",
+        "tr": "Champs-Élysées'nin ucunda Napolyon'un takı. Terasa 284 basamak.",
+        "ru": "Арка Наполеона в начале Елисейских Полей. 284 ступени до смотровой площадки."
+      },
+      "lat": 48.8738,
+      "lng": 2.295,
+      "tips": [
+        {
+          "en": "€16–22 (by season)",
+          "tr": "16–22 € (mevsime göre)",
+          "ru": "16–22 € (по сезону)"
+        },
+        {
+          "en": "Use the underpass",
+          "tr": "Alt geçidi kullan",
+          "ru": "Идите по подземному переходу"
+        }
+      ]
+    },
+    "trocadero": {
+      "name": {
+        "en": "Trocadéro",
+        "tr": "Trocadéro",
+        "ru": "Трокадеро"
+      },
+      "info": {
+        "en": "The terrace with the classic view of the Eiffel Tower across the river.",
+        "tr": "Nehrin karşısından klasik Eyfel Kulesi manzaralı teras.",
+        "ru": "Терраса с классическим видом на Эйфелеву башню через реку."
+      },
+      "lat": 48.862,
+      "lng": 2.288,
+      "tips": [
+        {
+          "en": "Free",
+          "tr": "Ücretsiz",
+          "ru": "Бесплатно"
+        },
+        {
+          "en": "Best early morning",
+          "tr": "En iyisi sabah erken",
+          "ru": "Лучше рано утром"
+        }
+      ]
+    },
+    "eiffel-tower": {
+      "name": {
+        "en": "Eiffel Tower",
+        "tr": "Eyfel Kulesi",
+        "ru": "Эйфелева башня"
+      },
+      "info": {
+        "en": "The 330 m iron tower from 1889. Take the stairs or the lift to the top.",
+        "tr": "1889'dan kalma 330 m'lik demir kule. Merdivenle ya da asansörle zirveye çık.",
+        "ru": "330-метровая железная башня 1889 года. Поднимитесь по лестнице или на лифте."
+      },
+      "lat": 48.8584,
+      "lng": 2.2945,
+      "tips": [
+        {
+          "en": "≈ €15 stairs (2nd floor)",
+          "tr": "≈ 15 € merdiven (2. kat)",
+          "ru": "≈ 15 € лестница (2-й этаж)"
+        },
+        {
+          "en": "≈ €37 lift to the top",
+          "tr": "≈ 37 € zirveye asansör",
+          "ru": "≈ 37 € лифт на вершину"
+        },
+        {
+          "en": "Book a time slot",
+          "tr": "Saatli bilet al",
+          "ru": "Бронируйте время"
+        }
+      ]
+    },
+    "musee-orsay": {
+      "name": {
+        "en": "Musée d'Orsay",
+        "tr": "Orsay Müzesi",
+        "ru": "Музей Орсе"
+      },
+      "info": {
+        "en": "Impressionist masterpieces (Monet, Van Gogh, Renoir) in a former railway station.",
+        "tr": "Eski bir tren garında izlenimci başyapıtlar (Monet, Van Gogh, Renoir).",
+        "ru": "Шедевры импрессионистов (Моне, Ван Гог, Ренуар) в бывшем вокзале."
+      },
+      "lat": 48.86,
+      "lng": 2.3266,
+      "tips": [
+        {
+          "en": "≈ €16",
+          "tr": "≈ 16 €",
+          "ru": "≈ 16 €"
+        },
+        {
+          "en": "Closed Mondays",
+          "tr": "Pazartesi kapalı",
+          "ru": "В понедельник закрыт"
+        }
+      ]
+    },
+    "sacre-coeur": {
+      "name": {
+        "en": "Sacré-Cœur",
+        "tr": "Sacré-Cœur Bazilikası",
+        "ru": "Сакре-Кёр"
+      },
+      "info": {
+        "en": "The white basilica on Montmartre hill, with one of the widest views of Paris.",
+        "tr": "Montmartre tepesindeki beyaz bazilika; Paris'in en geniş manzaralarından biri.",
+        "ru": "Белая базилика на холме Монмартр с одним из лучших видов на Париж."
+      },
+      "lat": 48.8867,
+      "lng": 2.3431,
+      "tips": [
+        {
+          "en": "Free",
+          "tr": "Ücretsiz",
+          "ru": "Бесплатно"
+        },
+        {
+          "en": "Ignore bracelet sellers",
+          "tr": "Bileklik satıcılarına aldırma",
+          "ru": "Не обращайте внимания на продавцов браслетов"
+        }
+      ]
+    },
+    "place-du-tertre": {
+      "name": {
+        "en": "Place du Tertre",
+        "tr": "Place du Tertre",
+        "ru": "Площадь Тертр"
+      },
+      "info": {
+        "en": "A small square where artists paint and sell portraits and street views.",
+        "tr": "Ressamların portre ve sokak resimleri yapıp sattığı küçük meydan.",
+        "ru": "Маленькая площадь, где художники пишут и продают портреты и виды."
+      },
+      "lat": 48.8865,
+      "lng": 2.3408,
+      "tips": [
+        {
+          "en": "Free",
+          "tr": "Ücretsiz",
+          "ru": "Бесплатно"
+        },
+        {
+          "en": "Agree on a portrait price first",
+          "tr": "Portre fiyatını önce konuş",
+          "ru": "Сначала договоритесь о цене портрета"
+        }
+      ]
+    },
+    "moulin-rouge": {
+      "name": {
+        "en": "Moulin Rouge",
+        "tr": "Moulin Rouge",
+        "ru": "Мулен Руж"
+      },
+      "info": {
+        "en": "The famous cabaret from 1889 with its red windmill, at the foot of Montmartre.",
+        "tr": "Montmartre'ın eteğinde, kırmızı yel değirmeniyle 1889'dan beri ünlü kabare.",
+        "ru": "Знаменитое кабаре 1889 года с красной мельницей у подножия Монмартра."
+      },
+      "lat": 48.8841,
+      "lng": 2.3322,
+      "tips": [
+        {
+          "en": "Photo from outside is free",
+          "tr": "Dışarıdan fotoğraf ücretsiz",
+          "ru": "Фото снаружи бесплатно"
+        },
+        {
+          "en": "Show tickets extra",
+          "tr": "Gösteri bileti ayrı",
+          "ru": "Билеты на шоу отдельно"
+        }
+      ]
+    },
+    "place-des-vosges": {
+      "name": {
+        "en": "Place des Vosges",
+        "tr": "Place des Vosges",
+        "ru": "Площадь Вогезов"
+      },
+      "info": {
+        "en": "The oldest planned square in Paris (1612), in the heart of the Marais.",
+        "tr": "Marais'nin kalbinde, Paris'in en eski planlı meydanı (1612).",
+        "ru": "Старейшая спланированная площадь Парижа (1612) в сердце Маре."
+      },
+      "lat": 48.8556,
+      "lng": 2.3655,
+      "tips": [
+        {
+          "en": "Free",
+          "tr": "Ücretsiz",
+          "ru": "Бесплатно"
+        }
+      ]
+    },
+    "pantheon": {
+      "name": {
+        "en": "Panthéon",
+        "tr": "Panthéon",
+        "ru": "Пантеон"
+      },
+      "info": {
+        "en": "A neoclassical monument in the Latin Quarter where Voltaire, Victor Hugo and Marie Curie rest.",
+        "tr": "Latin Mahallesi'nde Voltaire, Victor Hugo ve Marie Curie'nin yattığı neoklasik anıt.",
+        "ru": "Неоклассический памятник в Латинском квартале, где покоятся Вольтер, Гюго и Мария Кюри."
+      },
+      "lat": 48.8462,
+      "lng": 2.3464,
+      "tips": [
+        {
+          "en": "Ticket needed",
+          "tr": "Bilet gerekli",
+          "ru": "Нужен билет"
+        }
+      ]
+    },
+    "luxembourg": {
+      "name": {
+        "en": "Luxembourg Gardens",
+        "tr": "Lüksemburg Bahçesi",
+        "ru": "Люксембургский сад"
+      },
+      "info": {
+        "en": "A park around the Senate palace, with toy sailboats on the pond and green chairs.",
+        "tr": "Senato sarayının çevresinde, havuzunda oyuncak yelkenliler olan park.",
+        "ru": "Парк у дворца Сената с игрушечными парусниками на пруду и зелёными стульями."
+      },
+      "lat": 48.8462,
+      "lng": 2.3372,
+      "tips": [
+        {
+          "en": "Free",
+          "tr": "Ücretsiz",
+          "ru": "Бесплатно"
+        }
+      ]
+    }
+  },
+  "days": [
+    {
+      "title": {
+        "en": "Islands & Louvre",
+        "tr": "Adalar ve Louvre",
+        "ru": "Острова и Лувр"
+      },
+      "color": "#0B2545",
+      "duration": {
+        "en": "≈ 7 h · walking",
+        "tr": "≈ 7 sa · yürüyüş",
+        "ru": "≈ 7 ч · пешком"
+      },
+      "stops": [
+        {
+          "id": "notre-dame",
+          "time": "09:00"
+        },
+        {
+          "id": "sainte-chapelle",
+          "time": "10:30"
+        },
+        {
+          "id": "louvre",
+          "time": "13:00"
+        },
+        {
+          "id": "tuileries",
+          "time": "17:00"
+        }
+      ]
+    },
+    {
+      "title": {
+        "en": "Eiffel & Seine",
+        "tr": "Eyfel ve Sen",
+        "ru": "Эйфелева башня и Сена"
+      },
+      "color": "#C2410C",
+      "duration": {
+        "en": "≈ 8 h · walk + metro",
+        "tr": "≈ 8 sa · yürüyüş + metro",
+        "ru": "≈ 8 ч · пешком + метро"
+      },
+      "stops": [
+        {
+          "id": "arc-de-triomphe",
+          "time": "09:30"
+        },
+        {
+          "id": "trocadero",
+          "time": "11:00"
+        },
+        {
+          "id": "eiffel-tower",
+          "time": "12:00"
+        },
+        {
+          "id": "musee-orsay",
+          "time": "16:00"
+        }
+      ]
+    },
+    {
+      "title": {
+        "en": "Montmartre",
+        "tr": "Montmartre",
+        "ru": "Монмартр"
+      },
+      "color": "#0B7F8C",
+      "duration": {
+        "en": "≈ 4 h · hilly",
+        "tr": "≈ 4 sa · yokuşlu",
+        "ru": "≈ 4 ч · холмы"
+      },
+      "stops": [
+        {
+          "id": "sacre-coeur",
+          "time": "10:00"
+        },
+        {
+          "id": "place-du-tertre",
+          "time": "11:30"
+        },
+        {
+          "id": "moulin-rouge",
+          "time": "14:00"
+        }
+      ]
+    },
+    {
+      "title": {
+        "en": "Marais & Latin Quarter",
+        "tr": "Marais ve Latin Mahallesi",
+        "ru": "Маре и Латинский квартал"
+      },
+      "color": "#B0306B",
+      "duration": {
+        "en": "≈ 6 h · relaxed",
+        "tr": "≈ 6 sa · sakin",
+        "ru": "≈ 6 ч · спокойно"
+      },
+      "stops": [
+        {
+          "id": "place-des-vosges",
+          "time": "10:00"
+        },
+        {
+          "id": "pantheon",
+          "time": "13:00"
+        },
+        {
+          "id": "luxembourg",
+          "time": "15:00"
+        }
+      ]
+    }
+  ],
+  "stats": [
+    {
+      "value": {
+        "en": "4 days",
+        "tr": "4 gün",
+        "ru": "4 дня"
+      },
+      "label": {
+        "en": "Full but doable",
+        "tr": "Dolu ama yapılabilir",
+        "ru": "Насыщенно, но реально"
+      }
+    },
+    {
+      "value": "stops",
+      "label": {
+        "en": "Hand-picked",
+        "tr": "Özenle seçildi",
+        "ru": "Тщательно отобраны"
+      }
+    },
+    {
+      "value": {
+        "en": "Walk + metro",
+        "tr": "Yürüyüş + metro",
+        "ru": "Пешком + метро"
+      },
+      "label": {
+        "en": "No car needed",
+        "tr": "Araba gerekmez",
+        "ru": "Машина не нужна"
+      }
+    },
+    {
+      "value": {
+        "en": "Apr–Jun",
+        "tr": "Nis–Haz",
+        "ru": "Апр–Июн"
+      },
+      "label": {
+        "en": "Best season (also Sep–Oct)",
+        "tr": "En iyi mevsim (Eyl–Eki de)",
+        "ru": "Лучший сезон (и сен–окт)"
+      }
+    }
+  ],
+  "budget": {
+    "level": 3,
+    "title": {
+      "en": "Expensive",
+      "tr": "Pahalı",
+      "ru": "Дорого"
+    },
+    "note": {
+      "en": "Hotels are the biggest cost: the median double room was €192 a night in July 2026.",
+      "tr": "En büyük gider otel: Temmuz 2026'da ortalama çift kişilik oda gecelik 192 €.",
+      "ru": "Главная статья расходов — отель: медианная цена двухместного номера в июле 2026 — 192 €."
+    }
+  },
+  "costs": [
+    {
+      "k": {
+        "en": "Hotel, median double room",
+        "tr": "Otel, ortalama çift kişilik oda",
+        "ru": "Отель, медианный двухместный номер"
+      },
+      "v": "≈ €190"
+    },
+    {
+      "k": {
+        "en": "Metro or RER ride (in Paris)",
+        "tr": "Metro veya RER (Paris içi)",
+        "ru": "Поездка на метро или RER (в Париже)"
+      },
+      "v": "€2.55"
+    },
+    {
+      "k": {
+        "en": "Bus or tram ride",
+        "tr": "Otobüs veya tramvay",
+        "ru": "Автобус или трамвай"
+      },
+      "v": "€2.05"
+    },
+    {
+      "k": {
+        "en": "Set lunch (formule)",
+        "tr": "Öğle menüsü (formule)",
+        "ru": "Комплексный обед (formule)"
+      },
+      "v": "≈ €17–20"
+    },
+    {
+      "k": {
+        "en": "Espresso at the bar",
+        "tr": "Barda espresso",
+        "ru": "Эспрессо у стойки"
+      },
+      "v": "€2–2.50"
+    },
+    {
+      "k": {
+        "en": "Coffee on a terrace",
+        "tr": "Terasta kahve",
+        "ru": "Кофе на террасе"
+      },
+      "v": "€3.50–5"
+    }
+  ],
+  "transport": {
+    "airports": [
+      {
+        "icon": "CDG",
+        "name": {
+          "en": "Charles de Gaulle: RER B",
+          "tr": "Charles de Gaulle: RER B",
+          "ru": "Шарль-де-Голль: RER B"
+        },
+        "detail": {
+          "en": "To the centre · ≈ 35 min · €14",
+          "tr": "Merkeze · ≈ 35 dk · 14 €",
+          "ru": "До центра · ≈ 35 мин · 14 €"
+        }
+      },
+      {
+        "icon": "ORY",
+        "name": {
+          "en": "Orly: metro line 14",
+          "tr": "Orly: 14 numaralı metro",
+          "ru": "Орли: метро линии 14"
+        },
+        "detail": {
+          "en": "Direct to the centre · ≈ 30 min · €14",
+          "tr": "Merkeze direkt · ≈ 30 dk · 14 €",
+          "ru": "Прямо в центр · ≈ 30 мин · 14 €"
+        }
+      },
+      {
+        "icon": "TAXI",
+        "name": {
+          "en": "Taxi from CDG (fixed)",
+          "tr": "CDG'den taksi (sabit)",
+          "ru": "Такси из CDG (фикс.)"
+        },
+        "detail": {
+          "en": "€56 Right Bank · €65 Left Bank",
+          "tr": "Sağ yaka 56 € · Sol yaka 65 €",
+          "ru": "Правый берег 56 € · Левый 65 €"
+        }
+      },
+      {
+        "icon": "TAXI",
+        "name": {
+          "en": "Taxi from Orly (fixed)",
+          "tr": "Orly'den taksi (sabit)",
+          "ru": "Такси из Орли (фикс.)"
+        },
+        "detail": {
+          "en": "€45 Right Bank · €36 Left Bank",
+          "tr": "Sağ yaka 45 € · Sol yaka 36 €",
+          "ru": "Правый берег 45 € · Левый 36 €"
+        }
+      }
+    ],
+    "card": {
+      "name": "Navigo Easy",
+      "note": {
+        "en": "Paper tickets are gone. Load rides on this card or use the official app.",
+        "tr": "Kâğıt bilet kalktı. Biniş hakkını bu karta yükle ya da resmî uygulamayı kullan.",
+        "ru": "Бумажных билетов больше нет. Загружайте поездки на карту или в официальное приложение."
+      },
+      "rows": [
+        {
+          "k": {
+            "en": "Where to buy",
+            "tr": "Nereden alınır",
+            "ru": "Где купить"
+          },
+          "v": {
+            "en": "Station machines and desks",
+            "tr": "İstasyon makineleri ve gişeler",
+            "ru": "Автоматы и кассы на станциях"
+          }
+        },
+        {
+          "k": {
+            "en": "Card price",
+            "tr": "Kart fiyatı",
+            "ru": "Цена карты"
+          },
+          "v": "€2"
+        },
+        {
+          "k": {
+            "en": "Metro / RER ride",
+            "tr": "Metro / RER",
+            "ru": "Метро / RER"
+          },
+          "v": "€2.55"
+        },
+        {
+          "k": {
+            "en": "Airport ticket",
+            "tr": "Havalimanı bileti",
+            "ru": "Билет в аэропорт"
+          },
+          "v": "€14"
+        }
+      ]
+    }
+  },
+  "longStay": {
+    "en": "5+ days? Add a day trip to Versailles, Giverny or the Loire Valley castles.",
+    "tr": "5 günden fazla mı? Versailles, Giverny ya da Loire şatolarına günübirlik gezi ekle.",
+    "ru": "Больше 5 дней? Добавьте поездку в Версаль, Живерни или замки Луары."
+  },
+  "eat": [
+    {
+      "id": "croissant",
+      "name": {
+        "en": "Croissant",
+        "tr": "Kruvasan",
+        "ru": "Круассан"
+      },
+      "note": {
+        "en": "Buttery breakfast from any good boulangerie.",
+        "tr": "İyi bir fırından tereyağlı kahvaltı.",
+        "ru": "Масляный завтрак из любой хорошей булочной."
+      },
+      "spot": "Du Pain et des Idées"
+    },
+    {
+      "id": "baguette",
+      "name": {
+        "en": "Jambon-beurre",
+        "tr": "Jambon-beurre",
+        "ru": "Жамбон-бёр"
+      },
+      "note": {
+        "en": "Ham and butter baguette: the cheapest good lunch.",
+        "tr": "Jambonlu ve tereyağlı baget: en ucuz iyi öğle yemeği.",
+        "ru": "Багет с ветчиной и маслом — самый дешёвый вкусный обед."
+      },
+      "spot": "boulangerie"
+    },
+    {
+      "id": "crepe",
+      "name": {
+        "en": "Crêpe",
+        "tr": "Krep",
+        "ru": "Блин (крêpe)"
+      },
+      "note": {
+        "en": "Sweet crêpes and savoury buckwheat galettes.",
+        "tr": "Tatlı krepler ve tuzlu karabuğday galetleri.",
+        "ru": "Сладкие блины и солёные гречневые галеты."
+      },
+      "spot": "Breizh Café"
+    },
+    {
+      "id": "steak-frites",
+      "name": {
+        "en": "Steak-frites",
+        "tr": "Steak-frites",
+        "ru": "Стейк с картошкой фри"
+      },
+      "note": {
+        "en": "Bistro classic: steak with fries and sauce.",
+        "tr": "Bistro klasiği: patates kızartmalı ve soslu biftek.",
+        "ru": "Классика бистро: стейк с картофелем фри и соусом."
+      },
+      "spot": "Le Relais de l'Entrecôte"
+    },
+    {
+      "id": "macarons",
+      "name": {
+        "en": "Macarons",
+        "tr": "Makaron",
+        "ru": "Макаруны"
+      },
+      "note": {
+        "en": "Colourful almond cookies with a soft filling.",
+        "tr": "Yumuşak dolgulu, renkli bademli kurabiyeler.",
+        "ru": "Яркое миндальное печенье с нежной начинкой."
+      },
+      "spot": "Pierre Hermé"
+    }
+  ],
+  "buy": [
+    {
+      "id": "cheese",
+      "name": {
+        "en": "French cheese",
+        "tr": "Fransız peyniri",
+        "ru": "Французский сыр"
+      },
+      "note": {
+        "en": "Ask the shop to vacuum-pack it for travel.",
+        "tr": "Yolculuk için vakumlamalarını iste.",
+        "ru": "Попросите упаковать в вакуум для поездки."
+      },
+      "spot": "Fromagerie Laurent Dubois"
+    },
+    {
+      "id": "wine",
+      "name": {
+        "en": "Wine",
+        "tr": "Şarap",
+        "ru": "Вино"
+      },
+      "note": {
+        "en": "Check your airline's liquid rules before packing.",
+        "tr": "Bavula koymadan önce havayolunun sıvı kurallarına bak.",
+        "ru": "Проверьте правила авиакомпании для жидкостей."
+      },
+      "spot": "Lavinia Paris"
+    },
+    {
+      "id": "perfume",
+      "name": {
+        "en": "Perfume",
+        "tr": "Parfüm",
+        "ru": "Духи"
+      },
+      "note": {
+        "en": "Big department stores offer tax-free shopping for non-EU visitors.",
+        "tr": "Büyük mağazalarda AB dışı ziyaretçilere vergisiz alışveriş var.",
+        "ru": "В универмагах для гостей из-за пределов ЕС есть tax-free."
+      },
+      "spot": "Galeries Lafayette Haussmann"
+    },
+    {
+      "id": "prints",
+      "name": {
+        "en": "Prints and old books",
+        "tr": "Baskılar ve eski kitaplar",
+        "ru": "Гравюры и старые книги"
+      },
+      "note": {
+        "en": "From the green bookstalls along the Seine.",
+        "tr": "Sen kıyısındaki yeşil kitap tezgâhlarından.",
+        "ru": "С зелёных книжных лотков вдоль Сены."
+      },
+      "spot": "Bouquinistes de Paris"
+    }
+  ],
+  "safety": {
+    "level": 3,
+    "title": {
+      "en": "Mostly safe",
+      "tr": "Genel olarak güvenli",
+      "ru": "В целом безопасно"
+    },
+    "note": {
+      "en": "Pickpockets are the main risk, especially in the metro and at big sights.",
+      "tr": "Asıl risk yankesiciler; özellikle metroda ve büyük turistik yerlerde.",
+      "ru": "Главный риск — карманники, особенно в метро и у достопримечательностей."
+    },
+    "traps": [
+      {
+        "icon": "P",
+        "name": {
+          "en": "Pickpockets",
+          "tr": "Yankesiciler",
+          "ru": "Карманники"
+        },
+        "note": {
+          "en": "Metro line 1, Eiffel Tower, Louvre: keep bags closed",
+          "tr": "Metro 1. hat, Eyfel, Louvre: çantanı kapalı tut",
+          "ru": "Линия метро 1, Эйфелева башня, Лувр: держите сумку закрытой"
+        },
+        "tag": "common"
+      },
+      {
+        "icon": "C",
+        "name": {
+          "en": "Clipboard petition",
+          "tr": "İmza kampanyası",
+          "ru": "Сбор подписей"
+        },
+        "note": {
+          "en": "A 'charity' signature, then a demand for money",
+          "tr": "'Yardım' imzası, ardından para talebi",
+          "ru": "«Благотворительная» подпись, потом требуют деньги"
+        },
+        "tag": "common"
+      },
+      {
+        "icon": "B",
+        "name": {
+          "en": "Friendship bracelet",
+          "tr": "Arkadaşlık bilekliği",
+          "ru": "Браслет дружбы"
+        },
+        "note": {
+          "en": "Tied on your wrist at Sacré-Cœur, then you must pay",
+          "tr": "Sacré-Cœur'de bileğine bağlanır, sonra para istenir",
+          "ru": "Завязывают на руку у Сакре-Кёр, потом требуют плату"
+        },
+        "tag": "common"
+      },
+      {
+        "icon": "R",
+        "name": {
+          "en": "'Found' gold ring",
+          "tr": "'Bulunan' altın yüzük",
+          "ru": "«Найденное» золотое кольцо"
+        },
+        "note": {
+          "en": "A fake ring 'found' on the ground, offered for cash",
+          "tr": "Yerde 'bulunan' sahte yüzük, para karşılığı teklif edilir",
+          "ru": "Поддельное кольцо «находят» на земле и предлагают купить"
+        },
+        "tag": "watch"
+      }
+    ]
+  },
+  "facts": [
+    {
+      "label": {
+        "en": "Power plug",
+        "tr": "Priz",
+        "ru": "Розетка"
+      },
+      "value": "Type C / E",
+      "note": {
+        "en": "230 V, 50 Hz",
+        "tr": "230 V, 50 Hz",
+        "ru": "230 В, 50 Гц"
+      }
+    },
+    {
+      "label": {
+        "en": "Emergency",
+        "tr": "Acil durum",
+        "ru": "Экстренный номер"
+      },
+      "value": "112",
+      "note": {
+        "en": "Police, ambulance, fire",
+        "tr": "Polis, ambulans, itfaiye",
+        "ru": "Полиция, скорая, пожарные"
+      }
+    },
+    {
+      "label": {
+        "en": "Money",
+        "tr": "Para",
+        "ru": "Деньги"
+      },
+      "value": "€ EUR",
+      "note": {
+        "en": "Cards and contactless everywhere",
+        "tr": "Kart ve temassız ödeme her yerde",
+        "ru": "Карты и бесконтакт везде"
+      }
+    },
+    {
+      "label": {
+        "en": "Tipping",
+        "tr": "Bahşiş",
+        "ru": "Чаевые"
+      },
+      "value": {
+        "en": "Included",
+        "tr": "Dahil",
+        "ru": "Включены"
+      },
+      "note": {
+        "en": "Service is included; round up if you like",
+        "tr": "Servis dahil; istersen yukarı yuvarla",
+        "ru": "Обслуживание включено; можно округлить"
+      }
+    },
+    {
+      "label": {
+        "en": "Water",
+        "tr": "Su",
+        "ru": "Вода"
+      },
+      "value": {
+        "en": "Tap is safe",
+        "tr": "Musluk suyu güvenli",
+        "ru": "Из-под крана"
+      },
+      "note": {
+        "en": "Ask for a free 'carafe d'eau'",
+        "tr": "Ücretsiz 'carafe d'eau' iste",
+        "ru": "Попросите бесплатный «carafe d'eau»"
+      }
+    },
+    {
+      "label": {
+        "en": "Entry system",
+        "tr": "Giriş sistemi",
+        "ru": "Система въезда"
+      },
+      "value": "EES",
+      "note": {
+        "en": "Non-EU visitors are registered at the border (since April 2026)",
+        "tr": "AB dışı ziyaretçiler sınırda kayda alınır (Nisan 2026'dan beri)",
+        "ru": "Граждан стран вне ЕС регистрируют на границе (с апреля 2026)"
+      }
+    }
+  ],
+  "events": [
+    {
+      "month": 4,
+      "name": {
+        "en": "Paris Marathon",
+        "tr": "Paris Maratonu",
+        "ru": "Парижский марафон"
+      },
+      "note": {
+        "en": "Streets close along the route",
+        "tr": "Güzergâhtaki yollar kapanır",
+        "ru": "Улицы на маршруте перекрывают"
+      },
+      "tag": {
+        "en": "Sport",
+        "tr": "Spor",
+        "ru": "Спорт"
+      }
+    },
+    {
+      "month": 6,
+      "name": {
+        "en": "Nuit Blanche",
+        "tr": "Nuit Blanche",
+        "ru": "Белая ночь"
+      },
+      "note": {
+        "en": "Free all-night art across the city (early June)",
+        "tr": "Şehir genelinde ücretsiz gece boyu sanat (Haziran başı)",
+        "ru": "Бесплатное искусство всю ночь (начало июня)"
+      },
+      "tag": {
+        "en": "Art",
+        "tr": "Sanat",
+        "ru": "Искусство"
+      }
+    },
+    {
+      "month": 6,
+      "day": 21,
+      "name": {
+        "en": "Fête de la Musique",
+        "tr": "Fête de la Musique",
+        "ru": "Праздник музыки"
+      },
+      "note": {
+        "en": "Free concerts on every street",
+        "tr": "Her sokakta ücretsiz konser",
+        "ru": "Бесплатные концерты на каждой улице"
+      },
+      "tag": {
+        "en": "Music",
+        "tr": "Müzik",
+        "ru": "Музыка"
+      }
+    },
+    {
+      "month": 7,
+      "day": 14,
+      "name": {
+        "en": "Bastille Day",
+        "tr": "Bastille Günü",
+        "ru": "День взятия Бастилии"
+      },
+      "note": {
+        "en": "Parade on the Champs-Élysées and fireworks at the Eiffel Tower",
+        "tr": "Champs-Élysées'de geçit töreni ve Eyfel'de havai fişek",
+        "ru": "Парад на Елисейских Полях и салют у Эйфелевой башни"
+      },
+      "tag": {
+        "en": "Public holiday",
+        "tr": "Resmî tatil",
+        "ru": "Праздник"
+      }
+    },
+    {
+      "month": 9,
+      "name": {
+        "en": "Heritage Days",
+        "tr": "Miras Günleri",
+        "ru": "Дни наследия"
+      },
+      "note": {
+        "en": "Free entry to many closed buildings (3rd weekend)",
+        "tr": "Kapalı birçok binaya ücretsiz giriş (3. hafta sonu)",
+        "ru": "Бесплатный вход во многие здания (3-и выходные)"
+      },
+      "tag": {
+        "en": "Culture",
+        "tr": "Kültür",
+        "ru": "Культура"
+      }
+    },
+    {
+      "month": 12,
+      "name": {
+        "en": "Christmas markets",
+        "tr": "Noel pazarları",
+        "ru": "Рождественские ярмарки"
+      },
+      "note": {
+        "en": "Lights on the Champs-Élysées and market stalls",
+        "tr": "Champs-Élysées'de ışıklar ve pazar tezgâhları",
+        "ru": "Огни на Елисейских Полях и ярмарки"
+      },
+      "tag": {
+        "en": "Season",
+        "tr": "Sezon",
+        "ru": "Сезон"
+      }
+    }
+  ],
+  "eventsNote": {
+    "en": "Exact dates change every year. Check before you go.",
+    "tr": "Kesin tarihler her yıl değişir. Gitmeden önce kontrol et.",
+    "ru": "Точные даты меняются каждый год. Проверяйте перед поездкой."
+  },
+  "areas": [
+    {
+      "name": {
+        "en": "Le Marais",
+        "tr": "Le Marais",
+        "ru": "Маре"
+      },
+      "sub": {
+        "en": "3rd & 4th",
+        "tr": "3. ve 4. bölge",
+        "ru": "3-й и 4-й округа"
+      },
+      "color": "#0B2545",
+      "price": "€€€",
+      "tags": [
+        {
+          "en": "Historical",
+          "tr": "Tarihi",
+          "ru": "Историческое"
+        },
+        {
+          "en": "Cafés",
+          "tr": "Kafeler",
+          "ru": "Кафе"
+        },
+        {
+          "en": "Walkable",
+          "tr": "Yürünebilir",
+          "ru": "Пешком"
+        }
+      ],
+      "note": {
+        "en": "Central and lively. Closest to Days 1 and 4.",
+        "tr": "Merkezi ve canlı. 1. ve 4. güne en yakın.",
+        "ru": "Центр и жизнь. Ближе всего к 1-му и 4-му дню."
+      },
+      "link": "https://www.booking.com/searchresults.html?ss=Le+Marais%2C+Paris"
+    },
+    {
+      "name": {
+        "en": "Saint-Germain",
+        "tr": "Saint-Germain",
+        "ru": "Сен-Жермен"
+      },
+      "sub": {
+        "en": "6th",
+        "tr": "6. bölge",
+        "ru": "6-й округ"
+      },
+      "color": "#C2410C",
+      "price": "€€€€",
+      "tags": [
+        {
+          "en": "Elegant",
+          "tr": "Şık",
+          "ru": "Элегантно"
+        },
+        {
+          "en": "Shops",
+          "tr": "Mağazalar",
+          "ru": "Магазины"
+        },
+        {
+          "en": "Quiet",
+          "tr": "Sakin",
+          "ru": "Тихо"
+        }
+      ],
+      "note": {
+        "en": "Classic Left Bank, near Orsay and Luxembourg.",
+        "tr": "Klasik Sol Yaka; Orsay ve Lüksemburg'a yakın.",
+        "ru": "Классический Левый берег, рядом Орсе и Люксембургский сад."
+      },
+      "link": "https://www.booking.com/searchresults.html?ss=Saint-Germain-des-Pres%2C+Paris"
+    },
+    {
+      "name": {
+        "en": "Latin Quarter",
+        "tr": "Latin Mahallesi",
+        "ru": "Латинский квартал"
+      },
+      "sub": {
+        "en": "5th",
+        "tr": "5. bölge",
+        "ru": "5-й округ"
+      },
+      "color": "#0B7F8C",
+      "price": "€€",
+      "tags": [
+        {
+          "en": "Students",
+          "tr": "Öğrenci",
+          "ru": "Студенты"
+        },
+        {
+          "en": "Bistros",
+          "tr": "Bistrolar",
+          "ru": "Бистро"
+        },
+        {
+          "en": "Central",
+          "tr": "Merkezi",
+          "ru": "Центр"
+        }
+      ],
+      "note": {
+        "en": "Good value for the centre. Walk to Notre-Dame.",
+        "tr": "Merkez için uygun. Notre-Dame'a yürüme mesafesi.",
+        "ru": "Выгодно для центра. Пешком до Нотр-Дама."
+      },
+      "link": "https://www.booking.com/searchresults.html?ss=Latin+Quarter%2C+Paris"
+    },
+    {
+      "name": {
+        "en": "Montmartre",
+        "tr": "Montmartre",
+        "ru": "Монмартр"
+      },
+      "sub": {
+        "en": "18th",
+        "tr": "18. bölge",
+        "ru": "18-й округ"
+      },
+      "color": "#B0306B",
+      "price": "€€",
+      "tags": [
+        {
+          "en": "Artsy",
+          "tr": "Sanatsal",
+          "ru": "Богемно"
+        },
+        {
+          "en": "Views",
+          "tr": "Manzara",
+          "ru": "Виды"
+        },
+        {
+          "en": "Hilly",
+          "tr": "Yokuşlu",
+          "ru": "Холмы"
+        }
+      ],
+      "note": {
+        "en": "Often cheaper; 20 min by metro to the centre.",
+        "tr": "Genelde daha ucuz; merkeze metroyla 20 dk.",
+        "ru": "Обычно дешевле; 20 минут на метро до центра."
+      },
+      "link": "https://www.booking.com/searchresults.html?ss=Montmartre%2C+Paris"
+    }
+  ],
+  "areasNote": {
+    "en": "€ = price level. The city median was €192 a night in July 2026.",
+    "tr": "€ = fiyat seviyesi. Şehir ortalaması Temmuz 2026'da gecelik 192 € idi.",
+    "ru": "€ — уровень цен. Медиана по городу в июле 2026 — 192 € за ночь."
+  },
+  "tours": [
+    {
+      "img": "trocadero",
+      "tag": {
+        "en": "Most popular",
+        "tr": "En popüler",
+        "ru": "Самое популярное"
+      },
+      "name": {
+        "en": "Seine river cruise",
+        "tr": "Sen nehri turu",
+        "ru": "Круиз по Сене"
+      },
+      "chips": [
+        {
+          "en": "Boat",
+          "tr": "Tekne",
+          "ru": "Лодка"
+        },
+        {
+          "en": "Views",
+          "tr": "Manzara",
+          "ru": "Виды"
+        }
+      ],
+      "fits": {
+        "en": "Fits Day 2 evening",
+        "tr": "2. gün akşamına uyar",
+        "ru": "Ко 2-му вечеру"
+      },
+      "duration": {
+        "en": "≈ 1 h",
+        "tr": "≈ 1 sa",
+        "ru": "≈ 1 ч"
+      },
+      "link": "https://www.getyourguide.com/s/?q=Seine+river+cruise+Paris"
+    },
+    {
+      "img": "louvre",
+      "tag": {
+        "en": "Museum",
+        "tr": "Müze",
+        "ru": "Музей"
+      },
+      "name": {
+        "en": "Louvre guided tour",
+        "tr": "Rehberli Louvre turu",
+        "ru": "Экскурсия по Лувру"
+      },
+      "chips": [
+        {
+          "en": "Guide",
+          "tr": "Rehberli",
+          "ru": "С гидом"
+        },
+        {
+          "en": "Timed entry",
+          "tr": "Saatli giriş",
+          "ru": "Вход по времени"
+        }
+      ],
+      "fits": {
+        "en": "Fits Day 1",
+        "tr": "1. güne uyar",
+        "ru": "К 1-му дню"
+      },
+      "duration": {
+        "en": "≈ 2–3 h",
+        "tr": "≈ 2–3 sa",
+        "ru": "≈ 2–3 ч"
+      },
+      "link": "https://www.getyourguide.com/s/?q=Louvre+guided+tour"
+    },
+    {
+      "img": "eiffel-tower",
+      "tag": {
+        "en": "Icon",
+        "tr": "Simge",
+        "ru": "Символ"
+      },
+      "name": {
+        "en": "Eiffel Tower summit",
+        "tr": "Eyfel zirvesi",
+        "ru": "Вершина Эйфелевой башни"
+      },
+      "chips": [
+        {
+          "en": "Lift",
+          "tr": "Asansör",
+          "ru": "Лифт"
+        },
+        {
+          "en": "Views",
+          "tr": "Manzara",
+          "ru": "Виды"
+        }
+      ],
+      "fits": {
+        "en": "Fits Day 2",
+        "tr": "2. güne uyar",
+        "ru": "Ко 2-му дню"
+      },
+      "duration": {
+        "en": "≈ 2 h",
+        "tr": "≈ 2 sa",
+        "ru": "≈ 2 ч"
+      },
+      "link": "https://www.getyourguide.com/s/?q=Eiffel+Tower+summit+ticket"
+    },
+    {
+      "img": "sacre-coeur",
+      "tag": {
+        "en": "Walking",
+        "tr": "Yürüyüş",
+        "ru": "Пешком"
+      },
+      "name": {
+        "en": "Montmartre walking tour",
+        "tr": "Montmartre yürüyüş turu",
+        "ru": "Пешая экскурсия по Монмартру"
+      },
+      "chips": [
+        {
+          "en": "Guide",
+          "tr": "Rehberli",
+          "ru": "С гидом"
+        },
+        {
+          "en": "Stories",
+          "tr": "Hikâyeler",
+          "ru": "Истории"
+        }
+      ],
+      "fits": {
+        "en": "Fits Day 3",
+        "tr": "3. güne uyar",
+        "ru": "К 3-му дню"
+      },
+      "duration": {
+        "en": "≈ 2 h",
+        "tr": "≈ 2 sa",
+        "ru": "≈ 2 ч"
+      },
+      "link": "https://www.getyourguide.com/s/?q=Montmartre+walking+tour"
+    }
+  ],
+  "car": {
+    "need": 1,
+    "title": {
+      "en": "Not in the city",
+      "tr": "Şehir içinde hayır",
+      "ru": "Не в городе"
+    },
+    "note": {
+      "en": "The metro is faster and parking is very expensive. A car helps for Normandy or the Loire Valley.",
+      "tr": "Metro daha hızlı, park çok pahalı. Araba Normandiya ya da Loire Vadisi için işe yarar.",
+      "ru": "Метро быстрее, парковка очень дорогая. Машина нужна для Нормандии или долины Луары."
+    },
+    "rows": [
+      {
+        "k": {
+          "en": "Licence",
+          "tr": "Ehliyet",
+          "ru": "Права"
+        },
+        "v": {
+          "en": "EU licence OK; IDP recommended for others",
+          "tr": "AB ehliyeti geçerli; diğerlerine uluslararası ehliyet önerilir",
+          "ru": "Права ЕС подходят; остальным — международные"
+        }
+      },
+      {
+        "k": {
+          "en": "Minimum age",
+          "tr": "Asgari yaş",
+          "ru": "Минимальный возраст"
+        },
+        "v": {
+          "en": "Usually 21+ (young-driver fee)",
+          "tr": "Genelde 21+ (genç sürücü ücreti)",
+          "ru": "Обычно 21+ (доплата для молодых)"
+        }
+      },
+      {
+        "k": {
+          "en": "Economy car",
+          "tr": "Ekonomik araç",
+          "ru": "Эконом-класс"
+        },
+        "v": {
+          "en": "≈ $35–60 / day",
+          "tr": "≈ 35–60 $ / gün",
+          "ru": "≈ 35–60 $ / день"
+        }
+      },
+      {
+        "k": {
+          "en": "Pick-up",
+          "tr": "Teslim alma",
+          "ru": "Получение"
+        },
+        "v": {
+          "en": "CDG · Orly · train stations",
+          "tr": "CDG · Orly · tren garları",
+          "ru": "CDG · Орли · вокзалы"
+        }
+      },
+      {
+        "k": {
+          "en": "Low-emission zone",
+          "tr": "Düşük emisyon bölgesi",
+          "ru": "Зона низких выбросов"
+        },
+        "v": {
+          "en": "Crit'Air sticker needed",
+          "tr": "Crit'Air etiketi gerekli",
+          "ru": "Нужна наклейка Crit'Air"
+        }
+      },
+      {
+        "k": {
+          "en": "Motorway tolls",
+          "tr": "Otoyol ücreti",
+          "ru": "Платные трассы"
+        },
+        "v": {
+          "en": "Pay by card at the booth",
+          "tr": "Gişede kartla ödenir",
+          "ru": "Оплата картой на пункте"
+        }
+      }
+    ],
+    "link": "https://www.discovercars.com/france/paris"
+  },
+  "sources": [
+    {
+      "name": "Paris metro fares 2026 (lesfrenchiestravel.com)",
+      "url": "https://lesfrenchiestravel.com/paris-metro/"
+    },
+    {
+      "name": "Airport transfers 2026 (city-paris.fr)",
+      "url": "https://www.city-paris.fr/en/paris-airport-transfers-shuttle-rer-bus-taxi-prices-and-schedules-for-2026/"
+    },
+    {
+      "name": "Daily costs 2026 (radicalstorage.com)",
+      "url": "https://radicalstorage.com/travel/is-paris-expensive/"
+    },
+    {
+      "name": "Hotel prices July 2026 (lavie.maison)",
+      "url": "https://lavie.maison/blog/hotel-paris-prices/"
+    },
+    {
+      "name": "Museum prices 2026 (stillinparis.com)",
+      "url": "https://stillinparis.com/what-to-do-in-paris/paris-museums/"
+    },
+    {
+      "name": "Visas for France (france-visas.gouv.fr)",
+      "url": "https://france-visas.gouv.fr/"
+    }
+  ]
+}
